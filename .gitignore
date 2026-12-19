@@ -2,5 +2,6 @@
 /test/
 /node_modules/
 /.build/
+/_site/
 .agents
 AGENTS.md
