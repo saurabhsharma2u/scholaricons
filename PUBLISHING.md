@@ -56,8 +56,8 @@ never installs dependencies or runs build code.
 
 1. Confirm committed artifacts match a fresh build:
    `pnpm run build && pnpm run deploy && pnpm run verify`.
-2. Bump `version` in `package.json`, update version strings in `docs/index.html`,
-   and commit via PR.
+2. Bump `version` in `package.json`, update version strings in `docs/index.html`
+   and the pinned jsDelivr URLs in `README.md`, and commit via PR.
 3. Either:
    - push the matching tag:
 
