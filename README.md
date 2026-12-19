@@ -16,6 +16,18 @@ ScholarIcons is a maintained fork of the [Academicons](https://github.com/jpswal
 pnpm add @scholaricons/icons
 ```
 
+### CDN (jsDelivr)
+
+Load the stylesheet directly from [jsDelivr](https://www.jsdelivr.com/package/npm/@scholaricons/icons):
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@scholaricons/icons@1.0.1/css/scholaricons.min.css"/>
+```
+
+The font files resolve relative to the stylesheet, so no extra configuration is
+needed. Pin the version (as above) for stable builds, or use
+`@scholaricons/icons@latest` to follow the latest release.
+
 ### Manual
 
 Copy the `css/` and `fonts/` directories into your project and link the stylesheet:
@@ -69,6 +81,14 @@ contains every icon as a `<symbol id="ai-<name>">`:
 ```html
 <svg aria-hidden="true" width="24" height="24">
   <use href="/path/to/sprite.svg#ai-orcid"></use>
+</svg>
+```
+
+Both the sprite and individual SVGs are also available from jsDelivr:
+
+```html
+<svg aria-hidden="true" width="24" height="24">
+  <use href="https://cdn.jsdelivr.net/npm/@scholaricons/icons@1.0.1/sprite.svg#ai-orcid"></use>
 </svg>
 ```
 
