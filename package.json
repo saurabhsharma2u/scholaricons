@@ -1,7 +1,7 @@
 {
   "name": "@scholaricons/icons",
   "version": "1.0.1",
-  "description": "ScholarIcons is a specialist icon font for academics. It contains icons for websites and organisations related to academia that are often missing from mainstream font packages.",
+  "description": "Open-source academic icon font and tree-shakable SVG set with 164 icons (ORCID, Google Scholar, arXiv, Zenodo, OSF). Maintained successor to Academicons.",
   "main": "css/scholaricons.css",
   "exports": {
     ".": "./css/scholaricons.css",
@@ -53,6 +53,7 @@
     "build:css": "pnpm run icons && node scripts/build-css.js",
     "build:modern": "node scripts/build-modern.js",
     "build:iconify": "node scripts/build-iconify.js",
+    "build:docs": "node scripts/build-docs.js --out _site --copy-assets",
     "build": "pnpm run build:css && pnpm run build:modern && pnpm run build:iconify",
     "verify:codepoints": "node scripts/compare-classes.js",
     "verify:geometry": "python3 scripts/compare-geometry.py",
@@ -69,14 +70,25 @@
     "url": "git+https://github.com/saurabhsharma2u/scholaricons.git"
   },
   "keywords": [
+    "scholaricons",
+    "academicons",
     "academic",
+    "scholarly",
     "icons",
+    "icon-font",
+    "svg",
+    "iconify",
     "orcid",
     "google-scholar",
-    "icon-font",
-    "svg"
+    "arxiv",
+    "zenodo",
+    "research",
+    "open-science"
   ],
-  "author": "Saurabh Sharma",
+  "author": {
+    "name": "Saurabh Sharma",
+    "url": "https://saurabh.app/"
+  },
   "license": "OFL-1.1 AND MIT",
   "publishConfig": {
     "access": "public",
@@ -86,7 +98,7 @@
   "bugs": {
     "url": "https://github.com/saurabhsharma2u/scholaricons/issues"
   },
-  "homepage": "https://github.com/saurabhsharma2u/scholaricons",
+  "homepage": "https://saurabh.app/scholaricons/",
   "devDependencies": {
     "@twbs/fantasticon": "^3.1.0",
     "svgo": "^4.1.0"

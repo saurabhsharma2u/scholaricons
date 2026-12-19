@@ -226,15 +226,15 @@ jobs:
         with:
           ref: master
           persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
       - name: Assemble and push to gh-pages
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          mkdir -p _site
-          cp docs/index.html _site/index.html
-          cp -r css fonts svg icons sprite.svg iconify.json codepoints.json _site/
-          node -e "const fs=require('node:fs');const pkg=require('./package.json');fs.writeFileSync('_site/version.json',JSON.stringify({name:pkg.name,version:pkg.version})+'\n');"
+          node scripts/build-docs.js --out _site --copy-assets
           cd _site
           git init
           git config user.name 'github-actions[bot]'
