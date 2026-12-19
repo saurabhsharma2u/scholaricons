@@ -32,7 +32,7 @@
       --surface-3: #e2e8f0;
       --text: #0f172a;
       --text-soft: #334155;
-      --muted: #64748b;
+      --muted: #475569;
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
       --accent: #2563eb;
@@ -51,14 +51,14 @@
       --header-bg: rgba(246, 248, 252, 0.85);
     }
     @media (prefers-color-scheme: dark) {
-      :root {
+      :root:not([data-theme="light"]) {
         --bg: #0b1120;
         --surface: #131c31;
         --surface-2: #1e293b;
         --surface-3: #334155;
         --text: #f8fafc;
         --text-soft: #cbd5e1;
-        --muted: #94a3b8;
+        --muted: #a8b8d0;
         --border: #223049;
         --border-strong: #334155;
         --accent: #60a5fa;
@@ -76,6 +76,31 @@
         --toast-text: #0f172a;
         --header-bg: rgba(11, 17, 32, 0.85);
       }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1e293b;
+      --surface-3: #334155;
+      --text: #f8fafc;
+      --text-soft: #cbd5e1;
+      --muted: #a8b8d0;
+      --border: #223049;
+      --border-strong: #334155;
+      --accent: #60a5fa;
+      --accent-2: #a78bfa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-contrast: #0b1120;
+      --glow-1: rgba(59, 130, 246, 0.17);
+      --glow-2: rgba(139, 92, 246, 0.14);
+      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --hover-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.7);
+      --code-bg: #050b16;
+      --code-text: #e2e8f0;
+      --code-muted: #94a3b8;
+      --toast-bg: #f8fafc;
+      --toast-text: #0f172a;
+      --header-bg: rgba(11, 17, 32, 0.85);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -229,10 +254,10 @@
     .site-footer {
       max-width: 1180px;
       margin: 4rem auto 0;
-      padding: 1.75rem 1.25rem 3rem;
+      padding: 2rem 1.25rem 3rem;
       border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.84rem;
+      color: var(--text-soft);
+      font-size: 0.94rem;
     }
     .footer-top {
       display: flex;
@@ -241,9 +266,30 @@
       flex-wrap: wrap;
       margin-bottom: 1rem;
     }
-    .footer-brand { color: var(--text); font-weight: 750; font-size: 0.95rem; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; font-weight: 600; }
-    .credit { max-width: 900px; margin: 0.4rem 0 0; line-height: 1.7; }
+    .footer-brand { color: var(--text); font-weight: 750; font-size: 1rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 0.45rem 1.1rem; font-weight: 600; }
+    .credit { max-width: 920px; margin: 0.5rem 0 0; line-height: 1.7; color: var(--text-soft); }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    .table-wrap table.data-table { border: none; border-radius: 0; min-width: 600px; }
+    th.col-highlight, td.col-highlight {
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+    .chk { color: #16a34a; font-weight: 700; margin-right: 0.3rem; }
+    .crs { color: #dc2626; font-weight: 700; margin-right: 0.3rem; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .chk { color: #4ade80; }
+      :root:not([data-theme="light"]) .crs { color: #f87171; }
+    }
+    :root[data-theme="dark"] .chk { color: #4ade80; }
+    :root[data-theme="dark"] .crs { color: #f87171; }
     .toast {
       position: fixed;
       left: 50%;
@@ -489,22 +535,27 @@
     .size-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
-      gap: 0.85rem;
+      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+      gap: 0.65rem;
+    }
+    .grid.hide-squares .icon-card[data-square="true"] {
+      display: none;
     }
     .icon-card {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      min-height: 158px;
-      padding: 0.9rem 0.65rem 0.8rem;
-      border-radius: 14px;
+      min-height: 116px;
+      padding: 0.7rem 0.5rem 0.6rem;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
       box-shadow: var(--card-shadow);
       transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
       text-align: center;
+      content-visibility: auto;
+      contain-intrinsic-size: 116px;
     }
     .icon-card:hover {
       transform: translateY(-2px);
@@ -521,24 +572,68 @@
       background: transparent;
       color: var(--text);
       cursor: pointer;
-      padding: 0.25rem 0;
+      padding: 0.15rem 0;
     }
     .icon-preview {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 76px;
-      font-size: var(--icon-size, 64px);
+      height: 52px;
+      font-size: var(--icon-size, 36px);
       line-height: 1;
     }
     .icon-name {
-      font-size: 0.8rem;
+      display: block;
+      max-width: 100%;
+      font-size: 0.78rem;
       font-weight: 650;
       color: var(--text);
-      word-break: break-word;
-      margin-top: 0.35rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 0.3rem;
     }
-    .icon-code { font-size: 0.72rem; color: var(--muted); font-family: ui-monospace, monospace; }
+    .icon-code { font-size: 0.72rem; color: var(--text-soft); font-family: ui-monospace, monospace; }
+    .migration-banner {
+      max-width: 1180px;
+      margin: 0 auto 0.5rem;
+      padding: 0 1.25rem;
+    }
+    .migration-banner-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      flex-wrap: wrap;
+      padding: 0.85rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      font-size: 0.92rem;
+    }
+    .migration-banner-inner a { font-weight: 700; white-space: nowrap; }
+    .chip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .chip-btn {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-soft);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn:hover { border-color: var(--accent); color: var(--text); }
+    .chip-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+    }
     .empty {
       max-width: 1180px;
       margin: 1rem auto 2rem;
@@ -655,13 +750,31 @@ import { googleScholar } from '@scholaricons/icons/icons';</code></pre>
       </aside>
     </section>
 
+    <div class="migration-banner" role="region" aria-label="Academicons migration">
+      <div class="migration-banner-inner">
+        <span><strong>Coming from Academicons?</strong> Keep your <code>ai ai-*</code> classes and switch in one line.</span>
+        <a href="migrate-from-academicons/">Migration guide &rarr;</a>
+      </div>
+    </div>
+
     <section class="browser" id="icons" aria-labelledby="icons-title">
       <div class="browser-head">
         <div>
           <h2 id="icons-title">Browse all 164 icons</h2>
           <p>Click an icon to copy its class, Iconify name, ESM import or SVG. Click the icon name for its dedicated page.</p>
         </div>
-        <div class="count" id="count" aria-live="polite">164 icons</div>
+        <div class="count" id="count" aria-live="polite">82 icons (164 with square variants)</div>
+      </div>
+
+      <div class="chip-bar" role="group" aria-label="Filter by category">
+        <button type="button" class="chip-btn active" data-cat="all" aria-pressed="true">All</button>
+        <button type="button" class="chip-btn" data-cat="Identifiers & Credentials" aria-pressed="false">Identity</button>
+        <button type="button" class="chip-btn" data-cat="Research Profiles" aria-pressed="false">Profiles</button>
+        <button type="button" class="chip-btn" data-cat="Preprints & Repositories" aria-pressed="false">Repositories</button>
+        <button type="button" class="chip-btn" data-cat="Publishers & Societies" aria-pressed="false">Publishers</button>
+        <button type="button" class="chip-btn" data-cat="Open Science & Badges" aria-pressed="false">Open Science</button>
+        <button type="button" class="chip-btn" data-cat="Research Communities" aria-pressed="false">Communities</button>
+        <button type="button" class="chip-btn" data-cat="Tools & Platforms" aria-pressed="false">Tools</button>
       </div>
 
       <div class="toolbar">
@@ -672,6 +785,7 @@ import { googleScholar } from '@scholaricons/icons/icons';</code></pre>
           </svg>
           <input type="search" id="search" placeholder="Filter 164 icons by name… (press /)" autocomplete="off" spellcheck="false" aria-label="Filter icons by name">
         </div>
+        <button type="button" class="copy-btn" id="squareToggle" aria-pressed="false">Show square variants</button>
         <div class="copy-control" role="group" aria-label="Copy format">
           <span>Copy</span>
           <button type="button" class="copy-btn active" data-format="class" aria-pressed="true">Class</button>
@@ -680,1163 +794,1163 @@ import { googleScholar } from '@scholaricons/icons/icons';</code></pre>
           <button type="button" class="copy-btn" data-format="svg" aria-pressed="false">SVG</button>
         </div>
         <div class="size-control" role="group" aria-label="Icon preview size">
-          <span>Preview size</span>
+          <span>Size</span>
           <button type="button" class="size-btn" data-size="24" aria-pressed="false">24</button>
-          <button type="button" class="size-btn" data-size="36" aria-pressed="false">36</button>
+          <button type="button" class="size-btn active" data-size="36" aria-pressed="true">36</button>
           <button type="button" class="size-btn" data-size="48" aria-pressed="false">48</button>
-          <button type="button" class="size-btn active" data-size="64" aria-pressed="true">64</button>
+          <button type="button" class="size-btn" data-size="64" aria-pressed="false">64</button>
         </div>
       </div>
 
       <noscript><p>JavaScript is disabled. All 164 icons are listed below; click any icon name to view copyable HTML, ESM, SVG and Iconify snippets.</p></noscript>
 
-      <div class="grid" id="iconGrid" style="--icon-size: 64px">
-        <div class="icon-card" data-name="academia" data-category="Research Profiles" data-class="ai ai-academia">
+      <div class="grid hide-squares" id="iconGrid" style="--icon-size: 36px">
+        <div class="icon-card" data-name="academia" data-category="Research Profiles" data-square="false" data-class="ai ai-academia">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-academia&quot;" aria-label="Copy class ai ai-academia">
             <span class="icon-preview"><i class="ai ai-academia" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/academia/" title="Academia.edu icon details">academia</a>
+          <a class="icon-name" href="icons/academia/" title="academia — Academia.edu">academia</a>
           <span class="icon-code">U+E9AF</span>
         </div>
-        <div class="icon-card" data-name="academia-square" data-category="Research Profiles" data-class="ai ai-academia-square">
+        <div class="icon-card" data-name="academia-square" data-category="Research Profiles" data-square="true" data-class="ai ai-academia-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-academia-square&quot;" aria-label="Copy class ai ai-academia-square">
             <span class="icon-preview"><i class="ai ai-academia-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/academia-square/" title="Academia.edu (Square) icon details">academia-square</a>
+          <a class="icon-name" href="icons/academia-square/" title="academia-square — Academia.edu (Square)">academia-square</a>
           <span class="icon-code">U+E93D</span>
         </div>
-        <div class="icon-card" data-name="acclaim" data-category="Identifiers &amp; Credentials" data-class="ai ai-acclaim">
+        <div class="icon-card" data-name="acclaim" data-category="Identifiers &amp; Credentials" data-square="false" data-class="ai ai-acclaim">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-acclaim&quot;" aria-label="Copy class ai ai-acclaim">
             <span class="icon-preview"><i class="ai ai-acclaim" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/acclaim/" title="Acclaim (Credly) icon details">acclaim</a>
+          <a class="icon-name" href="icons/acclaim/" title="acclaim — Acclaim (Credly)">acclaim</a>
           <span class="icon-code">U+E92E</span>
         </div>
-        <div class="icon-card" data-name="acclaim-square" data-category="Identifiers &amp; Credentials" data-class="ai ai-acclaim-square">
+        <div class="icon-card" data-name="acclaim-square" data-category="Identifiers &amp; Credentials" data-square="true" data-class="ai ai-acclaim-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-acclaim-square&quot;" aria-label="Copy class ai ai-acclaim-square">
             <span class="icon-preview"><i class="ai ai-acclaim-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/acclaim-square/" title="Acclaim (Credly) (Square) icon details">acclaim-square</a>
+          <a class="icon-name" href="icons/acclaim-square/" title="acclaim-square — Acclaim (Credly) (Square)">acclaim-square</a>
           <span class="icon-code">U+E93A</span>
         </div>
-        <div class="icon-card" data-name="acm" data-category="Publishers &amp; Societies" data-class="ai ai-acm">
+        <div class="icon-card" data-name="acm" data-category="Publishers &amp; Societies" data-square="false" data-class="ai ai-acm">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-acm&quot;" aria-label="Copy class ai ai-acm">
             <span class="icon-preview"><i class="ai ai-acm" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/acm/" title="ACM icon details">acm</a>
+          <a class="icon-name" href="icons/acm/" title="acm — ACM">acm</a>
           <span class="icon-code">U+E93C</span>
         </div>
-        <div class="icon-card" data-name="acm-square" data-category="Publishers &amp; Societies" data-class="ai ai-acm-square">
+        <div class="icon-card" data-name="acm-square" data-category="Publishers &amp; Societies" data-square="true" data-class="ai ai-acm-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-acm-square&quot;" aria-label="Copy class ai ai-acm-square">
             <span class="icon-preview"><i class="ai ai-acm-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/acm-square/" title="ACM (Square) icon details">acm-square</a>
+          <a class="icon-name" href="icons/acm-square/" title="acm-square — ACM (Square)">acm-square</a>
           <span class="icon-code">U+E95D</span>
         </div>
-        <div class="icon-card" data-name="acmdl" data-category="Publishers &amp; Societies" data-class="ai ai-acmdl">
+        <div class="icon-card" data-name="acmdl" data-category="Publishers &amp; Societies" data-square="false" data-class="ai ai-acmdl">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-acmdl&quot;" aria-label="Copy class ai ai-acmdl">
             <span class="icon-preview"><i class="ai ai-acmdl" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/acmdl/" title="ACM Digital Library icon details">acmdl</a>
+          <a class="icon-name" href="icons/acmdl/" title="acmdl — ACM Digital Library">acmdl</a>
           <span class="icon-code">U+E96A</span>
         </div>
-        <div class="icon-card" data-name="acmdl-square" data-category="Publishers &amp; Societies" data-class="ai ai-acmdl-square">
+        <div class="icon-card" data-name="acmdl-square" data-category="Publishers &amp; Societies" data-square="true" data-class="ai ai-acmdl-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-acmdl-square&quot;" aria-label="Copy class ai ai-acmdl-square">
             <span class="icon-preview"><i class="ai ai-acmdl-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/acmdl-square/" title="ACM Digital Library (Square) icon details">acmdl-square</a>
+          <a class="icon-name" href="icons/acmdl-square/" title="acmdl-square — ACM Digital Library (Square)">acmdl-square</a>
           <span class="icon-code">U+E9D3</span>
         </div>
-        <div class="icon-card" data-name="ads" data-category="Preprints &amp; Repositories" data-class="ai ai-ads">
+        <div class="icon-card" data-name="ads" data-category="Preprints &amp; Repositories" data-square="false" data-class="ai ai-ads">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-ads&quot;" aria-label="Copy class ai ai-ads">
             <span class="icon-preview"><i class="ai ai-ads" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/ads/" title="NASA ADS icon details">ads</a>
+          <a class="icon-name" href="icons/ads/" title="ads — NASA ADS">ads</a>
           <span class="icon-code">U+E9CB</span>
         </div>
-        <div class="icon-card" data-name="ads-square" data-category="Preprints &amp; Repositories" data-class="ai ai-ads-square">
+        <div class="icon-card" data-name="ads-square" data-category="Preprints &amp; Repositories" data-square="true" data-class="ai ai-ads-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-ads-square&quot;" aria-label="Copy class ai ai-ads-square">
             <span class="icon-preview"><i class="ai ai-ads-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/ads-square/" title="NASA ADS (Square) icon details">ads-square</a>
+          <a class="icon-name" href="icons/ads-square/" title="ads-square — NASA ADS (Square)">ads-square</a>
           <span class="icon-code">U+E94A</span>
         </div>
-        <div class="icon-card" data-name="africarxiv" data-category="Preprints &amp; Repositories" data-class="ai ai-africarxiv">
+        <div class="icon-card" data-name="africarxiv" data-category="Preprints &amp; Repositories" data-square="false" data-class="ai ai-africarxiv">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-africarxiv&quot;" aria-label="Copy class ai ai-africarxiv">
             <span class="icon-preview"><i class="ai ai-africarxiv" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/africarxiv/" title="AfricArXiv icon details">africarxiv</a>
+          <a class="icon-name" href="icons/africarxiv/" title="africarxiv — AfricArXiv">africarxiv</a>
           <span class="icon-code">U+E91B</span>
         </div>
-        <div class="icon-card" data-name="africarxiv-square" data-category="Preprints &amp; Repositories" data-class="ai ai-africarxiv-square">
+        <div class="icon-card" data-name="africarxiv-square" data-category="Preprints &amp; Repositories" data-square="true" data-class="ai ai-africarxiv-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-africarxiv-square&quot;" aria-label="Copy class ai ai-africarxiv-square">
             <span class="icon-preview"><i class="ai ai-africarxiv-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/africarxiv-square/" title="AfricArXiv (Square) icon details">africarxiv-square</a>
+          <a class="icon-name" href="icons/africarxiv-square/" title="africarxiv-square — AfricArXiv (Square)">africarxiv-square</a>
           <span class="icon-code">U+E90B</span>
         </div>
-        <div class="icon-card" data-name="archive" data-category="Preprints &amp; Repositories" data-class="ai ai-archive">
+        <div class="icon-card" data-name="archive" data-category="Preprints &amp; Repositories" data-square="false" data-class="ai ai-archive">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-archive&quot;" aria-label="Copy class ai ai-archive">
             <span class="icon-preview"><i class="ai ai-archive" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/archive/" title="Internet Archive icon details">archive</a>
+          <a class="icon-name" href="icons/archive/" title="archive — Internet Archive">archive</a>
           <span class="icon-code">U+E955</span>
         </div>
-        <div class="icon-card" data-name="archive-square" data-category="Preprints &amp; Repositories" data-class="ai ai-archive-square">
+        <div class="icon-card" data-name="archive-square" data-category="Preprints &amp; Repositories" data-square="true" data-class="ai ai-archive-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-archive-square&quot;" aria-label="Copy class ai ai-archive-square">
             <span class="icon-preview"><i class="ai ai-archive-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/archive-square/" title="Internet Archive (Square) icon details">archive-square</a>
+          <a class="icon-name" href="icons/archive-square/" title="archive-square — Internet Archive (Square)">archive-square</a>
           <span class="icon-code">U+E956</span>
         </div>
-        <div class="icon-card" data-name="arxiv" data-category="Preprints &amp; Repositories" data-class="ai ai-arxiv">
+        <div class="icon-card" data-name="arxiv" data-category="Preprints &amp; Repositories" data-square="false" data-class="ai ai-arxiv">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-arxiv&quot;" aria-label="Copy class ai ai-arxiv">
             <span class="icon-preview"><i class="ai ai-arxiv" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/arxiv/" title="arXiv icon details">arxiv</a>
+          <a class="icon-name" href="icons/arxiv/" title="arxiv — arXiv">arxiv</a>
           <span class="icon-code">U+E974</span>
         </div>
-        <div class="icon-card" data-name="arxiv-square" data-category="Preprints &amp; Repositories" data-class="ai ai-arxiv-square">
+        <div class="icon-card" data-name="arxiv-square" data-category="Preprints &amp; Repositories" data-square="true" data-class="ai ai-arxiv-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-arxiv-square&quot;" aria-label="Copy class ai ai-arxiv-square">
             <span class="icon-preview"><i class="ai ai-arxiv-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/arxiv-square/" title="arXiv (Square) icon details">arxiv-square</a>
+          <a class="icon-name" href="icons/arxiv-square/" title="arxiv-square — arXiv (Square)">arxiv-square</a>
           <span class="icon-code">U+E9A6</span>
         </div>
-        <div class="icon-card" data-name="biorxiv" data-category="Preprints &amp; Repositories" data-class="ai ai-biorxiv">
+        <div class="icon-card" data-name="biorxiv" data-category="Preprints &amp; Repositories" data-square="false" data-class="ai ai-biorxiv">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-biorxiv&quot;" aria-label="Copy class ai ai-biorxiv">
             <span class="icon-preview"><i class="ai ai-biorxiv" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/biorxiv/" title="bioRxiv icon details">biorxiv</a>
+          <a class="icon-name" href="icons/biorxiv/" title="biorxiv — bioRxiv">biorxiv</a>
           <span class="icon-code">U+E9A2</span>
         </div>
-        <div class="icon-card" data-name="biorxiv-square" data-category="Preprints &amp; Repositories" data-class="ai ai-biorxiv-square">
+        <div class="icon-card" data-name="biorxiv-square" data-category="Preprints &amp; Repositories" data-square="true" data-class="ai ai-biorxiv-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-biorxiv-square&quot;" aria-label="Copy class ai ai-biorxiv-square">
             <span class="icon-preview"><i class="ai ai-biorxiv-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/biorxiv-square/" title="bioRxiv (Square) icon details">biorxiv-square</a>
+          <a class="icon-name" href="icons/biorxiv-square/" title="biorxiv-square — bioRxiv (Square)">biorxiv-square</a>
           <span class="icon-code">U+E98B</span>
         </div>
-        <div class="icon-card" data-name="ceur" data-category="Publishers &amp; Societies" data-class="ai ai-ceur">
+        <div class="icon-card" data-name="ceur" data-category="Publishers &amp; Societies" data-square="false" data-class="ai ai-ceur">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-ceur&quot;" aria-label="Copy class ai ai-ceur">
             <span class="icon-preview"><i class="ai ai-ceur" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/ceur/" title="CEUR-WS icon details">ceur</a>
+          <a class="icon-name" href="icons/ceur/" title="ceur — CEUR-WS">ceur</a>
           <span class="icon-code">U+E96D</span>
         </div>
-        <div class="icon-card" data-name="ceur-square" data-category="Publishers &amp; Societies" data-class="ai ai-ceur-square">
+        <div class="icon-card" data-name="ceur-square" data-category="Publishers &amp; Societies" data-square="true" data-class="ai ai-ceur-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-ceur-square&quot;" aria-label="Copy class ai ai-ceur-square">
             <span class="icon-preview"><i class="ai ai-ceur-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/ceur-square/" title="CEUR-WS (Square) icon details">ceur-square</a>
+          <a class="icon-name" href="icons/ceur-square/" title="ceur-square — CEUR-WS (Square)">ceur-square</a>
           <span class="icon-code">U+E92F</span>
         </div>
-        <div class="icon-card" data-name="ciencia-vitae" data-category="Research Profiles" data-class="ai ai-ciencia-vitae">
+        <div class="icon-card" data-name="ciencia-vitae" data-category="Research Profiles" data-square="false" data-class="ai ai-ciencia-vitae">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-ciencia-vitae&quot;" aria-label="Copy class ai ai-ciencia-vitae">
             <span class="icon-preview"><i class="ai ai-ciencia-vitae" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/ciencia-vitae/" title="Ciência Vitae icon details">ciencia-vitae</a>
+          <a class="icon-name" href="icons/ciencia-vitae/" title="ciencia-vitae — Ciência Vitae">ciencia-vitae</a>
           <span class="icon-code">U+E912</span>
         </div>
-        <div class="icon-card" data-name="ciencia-vitae-square" data-category="Research Profiles" data-class="ai ai-ciencia-vitae-square">
+        <div class="icon-card" data-name="ciencia-vitae-square" data-category="Research Profiles" data-square="true" data-class="ai ai-ciencia-vitae-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-ciencia-vitae-square&quot;" aria-label="Copy class ai ai-ciencia-vitae-square">
             <span class="icon-preview"><i class="ai ai-ciencia-vitae-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/ciencia-vitae-square/" title="Ciência Vitae (Square) icon details">ciencia-vitae-square</a>
+          <a class="icon-name" href="icons/ciencia-vitae-square/" title="ciencia-vitae-square — Ciência Vitae (Square)">ciencia-vitae-square</a>
           <span class="icon-code">U+E913</span>
         </div>
-        <div class="icon-card" data-name="clarivate" data-category="Publishers &amp; Societies" data-class="ai ai-clarivate">
+        <div class="icon-card" data-name="clarivate" data-category="Publishers &amp; Societies" data-square="false" data-class="ai ai-clarivate">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-clarivate&quot;" aria-label="Copy class ai ai-clarivate">
             <span class="icon-preview"><i class="ai ai-clarivate" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/clarivate/" title="Clarivate icon details">clarivate</a>
+          <a class="icon-name" href="icons/clarivate/" title="clarivate — Clarivate">clarivate</a>
           <span class="icon-code">U+E924</span>
         </div>
-        <div class="icon-card" data-name="clarivate-square" data-category="Publishers &amp; Societies" data-class="ai ai-clarivate-square">
+        <div class="icon-card" data-name="clarivate-square" data-category="Publishers &amp; Societies" data-square="true" data-class="ai ai-clarivate-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-clarivate-square&quot;" aria-label="Copy class ai ai-clarivate-square">
             <span class="icon-preview"><i class="ai ai-clarivate-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/clarivate-square/" title="Clarivate (Square) icon details">clarivate-square</a>
+          <a class="icon-name" href="icons/clarivate-square/" title="clarivate-square — Clarivate (Square)">clarivate-square</a>
           <span class="icon-code">U+E925</span>
         </div>
-        <div class="icon-card" data-name="closed-access" data-category="Open Science &amp; Badges" data-class="ai ai-closed-access">
+        <div class="icon-card" data-name="closed-access" data-category="Open Science &amp; Badges" data-square="false" data-class="ai ai-closed-access">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-closed-access&quot;" aria-label="Copy class ai ai-closed-access">
             <span class="icon-preview"><i class="ai ai-closed-access" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/closed-access/" title="Closed Access icon details">closed-access</a>
+          <a class="icon-name" href="icons/closed-access/" title="closed-access — Closed Access">closed-access</a>
           <span class="icon-code">U+E942</span>
         </div>
-        <div class="icon-card" data-name="closed-access-square" data-category="Open Science &amp; Badges" data-class="ai ai-closed-access-square">
+        <div class="icon-card" data-name="closed-access-square" data-category="Open Science &amp; Badges" data-square="true" data-class="ai ai-closed-access-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-closed-access-square&quot;" aria-label="Copy class ai ai-closed-access-square">
             <span class="icon-preview"><i class="ai ai-closed-access-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/closed-access-square/" title="Closed Access (Square) icon details">closed-access-square</a>
+          <a class="icon-name" href="icons/closed-access-square/" title="closed-access-square — Closed Access (Square)">closed-access-square</a>
           <span class="icon-code">U+E943</span>
         </div>
-        <div class="icon-card" data-name="conversation" data-category="Research Communities" data-class="ai ai-conversation">
+        <div class="icon-card" data-name="conversation" data-category="Research Communities" data-square="false" data-class="ai ai-conversation">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-conversation&quot;" aria-label="Copy class ai ai-conversation">
             <span class="icon-preview"><i class="ai ai-conversation" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/conversation/" title="The Conversation icon details">conversation</a>
+          <a class="icon-name" href="icons/conversation/" title="conversation — The Conversation">conversation</a>
           <span class="icon-code">U+E94C</span>
         </div>
-        <div class="icon-card" data-name="conversation-square" data-category="Research Communities" data-class="ai ai-conversation-square">
+        <div class="icon-card" data-name="conversation-square" data-category="Research Communities" data-square="true" data-class="ai ai-conversation-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-conversation-square&quot;" aria-label="Copy class ai ai-conversation-square">
             <span class="icon-preview"><i class="ai ai-conversation-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/conversation-square/" title="The Conversation (Square) icon details">conversation-square</a>
+          <a class="icon-name" href="icons/conversation-square/" title="conversation-square — The Conversation (Square)">conversation-square</a>
           <span class="icon-code">U+E915</span>
         </div>
-        <div class="icon-card" data-name="coursera" data-category="Tools &amp; Platforms" data-class="ai ai-coursera">
+        <div class="icon-card" data-name="coursera" data-category="Tools &amp; Platforms" data-square="false" data-class="ai ai-coursera">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-coursera&quot;" aria-label="Copy class ai ai-coursera">
             <span class="icon-preview"><i class="ai ai-coursera" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/coursera/" title="Coursera icon details">coursera</a>
+          <a class="icon-name" href="icons/coursera/" title="coursera — Coursera">coursera</a>
           <span class="icon-code">U+E95F</span>
         </div>
-        <div class="icon-card" data-name="coursera-square" data-category="Tools &amp; Platforms" data-class="ai ai-coursera-square">
+        <div class="icon-card" data-name="coursera-square" data-category="Tools &amp; Platforms" data-square="true" data-class="ai ai-coursera-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-coursera-square&quot;" aria-label="Copy class ai ai-coursera-square">
             <span class="icon-preview"><i class="ai ai-coursera-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/coursera-square/" title="Coursera (Square) icon details">coursera-square</a>
+          <a class="icon-name" href="icons/coursera-square/" title="coursera-square — Coursera (Square)">coursera-square</a>
           <span class="icon-code">U+E97F</span>
         </div>
-        <div class="icon-card" data-name="crossref" data-category="Identifiers &amp; Credentials" data-class="ai ai-crossref">
+        <div class="icon-card" data-name="crossref" data-category="Identifiers &amp; Credentials" data-square="false" data-class="ai ai-crossref">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-crossref&quot;" aria-label="Copy class ai ai-crossref">
             <span class="icon-preview"><i class="ai ai-crossref" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/crossref/" title="Crossref icon details">crossref</a>
+          <a class="icon-name" href="icons/crossref/" title="crossref — Crossref">crossref</a>
           <span class="icon-code">U+E918</span>
         </div>
-        <div class="icon-card" data-name="crossref-square" data-category="Identifiers &amp; Credentials" data-class="ai ai-crossref-square">
+        <div class="icon-card" data-name="crossref-square" data-category="Identifiers &amp; Credentials" data-square="true" data-class="ai ai-crossref-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-crossref-square&quot;" aria-label="Copy class ai ai-crossref-square">
             <span class="icon-preview"><i class="ai ai-crossref-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/crossref-square/" title="Crossref (Square) icon details">crossref-square</a>
+          <a class="icon-name" href="icons/crossref-square/" title="crossref-square — Crossref (Square)">crossref-square</a>
           <span class="icon-code">U+E919</span>
         </div>
-        <div class="icon-card" data-name="cv" data-category="Research Profiles" data-class="ai ai-cv">
+        <div class="icon-card" data-name="cv" data-category="Research Profiles" data-square="false" data-class="ai ai-cv">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-cv&quot;" aria-label="Copy class ai ai-cv">
             <span class="icon-preview"><i class="ai ai-cv" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/cv/" title="Curriculum Vitae (CV) icon details">cv</a>
+          <a class="icon-name" href="icons/cv/" title="cv — Curriculum Vitae (CV)">cv</a>
           <span class="icon-code">U+E9A5</span>
         </div>
-        <div class="icon-card" data-name="cv-square" data-category="Research Profiles" data-class="ai ai-cv-square">
+        <div class="icon-card" data-name="cv-square" data-category="Research Profiles" data-square="true" data-class="ai ai-cv-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-cv-square&quot;" aria-label="Copy class ai ai-cv-square">
             <span class="icon-preview"><i class="ai ai-cv-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/cv-square/" title="Curriculum Vitae (CV) (Square) icon details">cv-square</a>
+          <a class="icon-name" href="icons/cv-square/" title="cv-square — Curriculum Vitae (CV) (Square)">cv-square</a>
           <span class="icon-code">U+E90A</span>
         </div>
-        <div class="icon-card" data-name="datacite" data-category="Identifiers &amp; Credentials" data-class="ai ai-datacite">
+        <div class="icon-card" data-name="datacite" data-category="Identifiers &amp; Credentials" data-square="false" data-class="ai ai-datacite">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-datacite&quot;" aria-label="Copy class ai ai-datacite">
             <span class="icon-preview"><i class="ai ai-datacite" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/datacite/" title="DataCite icon details">datacite</a>
+          <a class="icon-name" href="icons/datacite/" title="datacite — DataCite">datacite</a>
           <span class="icon-code">U+E91C</span>
         </div>
-        <div class="icon-card" data-name="datacite-square" data-category="Identifiers &amp; Credentials" data-class="ai ai-datacite-square">
+        <div class="icon-card" data-name="datacite-square" data-category="Identifiers &amp; Credentials" data-square="true" data-class="ai ai-datacite-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-datacite-square&quot;" aria-label="Copy class ai ai-datacite-square">
             <span class="icon-preview"><i class="ai ai-datacite-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/datacite-square/" title="DataCite (Square) icon details">datacite-square</a>
+          <a class="icon-name" href="icons/datacite-square/" title="datacite-square — DataCite (Square)">datacite-square</a>
           <span class="icon-code">U+E91D</span>
         </div>
-        <div class="icon-card" data-name="dataverse" data-category="Preprints &amp; Repositories" data-class="ai ai-dataverse">
+        <div class="icon-card" data-name="dataverse" data-category="Preprints &amp; Repositories" data-square="false" data-class="ai ai-dataverse">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-dataverse&quot;" aria-label="Copy class ai ai-dataverse">
             <span class="icon-preview"><i class="ai ai-dataverse" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/dataverse/" title="Dataverse icon details">dataverse</a>
+          <a class="icon-name" href="icons/dataverse/" title="dataverse — Dataverse">dataverse</a>
           <span class="icon-code">U+E9F7</span>
         </div>
-        <div class="icon-card" data-name="dataverse-square" data-category="Preprints &amp; Repositories" data-class="ai ai-dataverse-square">
+        <div class="icon-card" data-name="dataverse-square" data-category="Preprints &amp; Repositories" data-square="true" data-class="ai ai-dataverse-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-dataverse-square&quot;" aria-label="Copy class ai ai-dataverse-square">
             <span class="icon-preview"><i class="ai ai-dataverse-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/dataverse-square/" title="Dataverse (Square) icon details">dataverse-square</a>
+          <a class="icon-name" href="icons/dataverse-square/" title="dataverse-square — Dataverse (Square)">dataverse-square</a>
           <span class="icon-code">U+E9E4</span>
         </div>
-        <div class="icon-card" data-name="dblp" data-category="Publishers &amp; Societies" data-class="ai ai-dblp">
+        <div class="icon-card" data-name="dblp" data-category="Publishers &amp; Societies" data-square="false" data-class="ai ai-dblp">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-dblp&quot;" aria-label="Copy class ai ai-dblp">
             <span class="icon-preview"><i class="ai ai-dblp" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/dblp/" title="dblp icon details">dblp</a>
+          <a class="icon-name" href="icons/dblp/" title="dblp — dblp">dblp</a>
           <span class="icon-code">U+E94F</span>
         </div>
-        <div class="icon-card" data-name="dblp-square" data-category="Publishers &amp; Societies" data-class="ai ai-dblp-square">
+        <div class="icon-card" data-name="dblp-square" data-category="Publishers &amp; Societies" data-square="true" data-class="ai ai-dblp-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-dblp-square&quot;" aria-label="Copy class ai ai-dblp-square">
             <span class="icon-preview"><i class="ai ai-dblp-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/dblp-square/" title="dblp (Square) icon details">dblp-square</a>
+          <a class="icon-name" href="icons/dblp-square/" title="dblp-square — dblp (Square)">dblp-square</a>
           <span class="icon-code">U+E93F</span>
         </div>
-        <div class="icon-card" data-name="depsy" data-category="Tools &amp; Platforms" data-class="ai ai-depsy">
+        <div class="icon-card" data-name="depsy" data-category="Tools &amp; Platforms" data-square="false" data-class="ai ai-depsy">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-depsy&quot;" aria-label="Copy class ai ai-depsy">
             <span class="icon-preview"><i class="ai ai-depsy" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/depsy/" title="Depsy icon details">depsy</a>
+          <a class="icon-name" href="icons/depsy/" title="depsy — Depsy">depsy</a>
           <span class="icon-code">U+E97A</span>
         </div>
-        <div class="icon-card" data-name="depsy-square" data-category="Tools &amp; Platforms" data-class="ai ai-depsy-square">
+        <div class="icon-card" data-name="depsy-square" data-category="Tools &amp; Platforms" data-square="true" data-class="ai ai-depsy-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-depsy-square&quot;" aria-label="Copy class ai ai-depsy-square">
             <span class="icon-preview"><i class="ai ai-depsy-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/depsy-square/" title="Depsy (Square) icon details">depsy-square</a>
+          <a class="icon-name" href="icons/depsy-square/" title="depsy-square — Depsy (Square)">depsy-square</a>
           <span class="icon-code">U+E94B</span>
         </div>
-        <div class="icon-card" data-name="doi" data-category="Identifiers &amp; Credentials" data-class="ai ai-doi">
+        <div class="icon-card" data-name="doi" data-category="Identifiers &amp; Credentials" data-square="false" data-class="ai ai-doi">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-doi&quot;" aria-label="Copy class ai ai-doi">
             <span class="icon-preview"><i class="ai ai-doi" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/doi/" title="DOI icon details">doi</a>
+          <a class="icon-name" href="icons/doi/" title="doi — DOI">doi</a>
           <span class="icon-code">U+E97E</span>
         </div>
-        <div class="icon-card" data-name="doi-square" data-category="Identifiers &amp; Credentials" data-class="ai ai-doi-square">
+        <div class="icon-card" data-name="doi-square" data-category="Identifiers &amp; Credentials" data-square="true" data-class="ai ai-doi-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-doi-square&quot;" aria-label="Copy class ai ai-doi-square">
             <span class="icon-preview"><i class="ai ai-doi-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/doi-square/" title="DOI (Square) icon details">doi-square</a>
+          <a class="icon-name" href="icons/doi-square/" title="doi-square — DOI (Square)">doi-square</a>
           <span class="icon-code">U+E98F</span>
         </div>
-        <div class="icon-card" data-name="dryad" data-category="Preprints &amp; Repositories" data-class="ai ai-dryad">
+        <div class="icon-card" data-name="dryad" data-category="Preprints &amp; Repositories" data-square="false" data-class="ai ai-dryad">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-dryad&quot;" aria-label="Copy class ai ai-dryad">
             <span class="icon-preview"><i class="ai ai-dryad" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/dryad/" title="Dryad icon details">dryad</a>
+          <a class="icon-name" href="icons/dryad/" title="dryad — Dryad">dryad</a>
           <span class="icon-code">U+E97C</span>
         </div>
-        <div class="icon-card" data-name="dryad-square" data-category="Preprints &amp; Repositories" data-class="ai ai-dryad-square">
+        <div class="icon-card" data-name="dryad-square" data-category="Preprints &amp; Repositories" data-square="true" data-class="ai ai-dryad-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-dryad-square&quot;" aria-label="Copy class ai ai-dryad-square">
             <span class="icon-preview"><i class="ai ai-dryad-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/dryad-square/" title="Dryad (Square) icon details">dryad-square</a>
+          <a class="icon-name" href="icons/dryad-square/" title="dryad-square — Dryad (Square)">dryad-square</a>
           <span class="icon-code">U+E98C</span>
         </div>
-        <div class="icon-card" data-name="elsevier" data-category="Publishers &amp; Societies" data-class="ai ai-elsevier">
+        <div class="icon-card" data-name="elsevier" data-category="Publishers &amp; Societies" data-square="false" data-class="ai ai-elsevier">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-elsevier&quot;" aria-label="Copy class ai ai-elsevier">
             <span class="icon-preview"><i class="ai ai-elsevier" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/elsevier/" title="Elsevier icon details">elsevier</a>
+          <a class="icon-name" href="icons/elsevier/" title="elsevier — Elsevier">elsevier</a>
           <span class="icon-code">U+E961</span>
         </div>
-        <div class="icon-card" data-name="elsevier-square" data-category="Publishers &amp; Societies" data-class="ai ai-elsevier-square">
+        <div class="icon-card" data-name="elsevier-square" data-category="Publishers &amp; Societies" data-square="true" data-class="ai ai-elsevier-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-elsevier-square&quot;" aria-label="Copy class ai ai-elsevier-square">
             <span class="icon-preview"><i class="ai ai-elsevier-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/elsevier-square/" title="Elsevier (Square) icon details">elsevier-square</a>
+          <a class="icon-name" href="icons/elsevier-square/" title="elsevier-square — Elsevier (Square)">elsevier-square</a>
           <span class="icon-code">U+E910</span>
         </div>
-        <div class="icon-card" data-name="figshare" data-category="Preprints &amp; Repositories" data-class="ai ai-figshare">
+        <div class="icon-card" data-name="figshare" data-category="Preprints &amp; Repositories" data-square="false" data-class="ai ai-figshare">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-figshare&quot;" aria-label="Copy class ai ai-figshare">
             <span class="icon-preview"><i class="ai ai-figshare" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/figshare/" title="figshare icon details">figshare</a>
+          <a class="icon-name" href="icons/figshare/" title="figshare — figshare">figshare</a>
           <span class="icon-code">U+E981</span>
         </div>
-        <div class="icon-card" data-name="figshare-square" data-category="Preprints &amp; Repositories" data-class="ai ai-figshare-square">
+        <div class="icon-card" data-name="figshare-square" data-category="Preprints &amp; Repositories" data-square="true" data-class="ai ai-figshare-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-figshare-square&quot;" aria-label="Copy class ai ai-figshare-square">
             <span class="icon-preview"><i class="ai ai-figshare-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/figshare-square/" title="figshare (Square) icon details">figshare-square</a>
+          <a class="icon-name" href="icons/figshare-square/" title="figshare-square — figshare (Square)">figshare-square</a>
           <span class="icon-code">U+E9E7</span>
         </div>
-        <div class="icon-card" data-name="google-scholar" data-category="Research Profiles" data-class="ai ai-google-scholar">
+        <div class="icon-card" data-name="google-scholar" data-category="Research Profiles" data-square="false" data-class="ai ai-google-scholar">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-google-scholar&quot;" aria-label="Copy class ai ai-google-scholar">
             <span class="icon-preview"><i class="ai ai-google-scholar" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/google-scholar/" title="Google Scholar icon details">google-scholar</a>
+          <a class="icon-name" href="icons/google-scholar/" title="google-scholar — Google Scholar">google-scholar</a>
           <span class="icon-code">U+E9D4</span>
         </div>
-        <div class="icon-card" data-name="google-scholar-square" data-category="Research Profiles" data-class="ai ai-google-scholar-square">
+        <div class="icon-card" data-name="google-scholar-square" data-category="Research Profiles" data-square="true" data-class="ai ai-google-scholar-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-google-scholar-square&quot;" aria-label="Copy class ai ai-google-scholar-square">
             <span class="icon-preview"><i class="ai ai-google-scholar-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/google-scholar-square/" title="Google Scholar (Square) icon details">google-scholar-square</a>
+          <a class="icon-name" href="icons/google-scholar-square/" title="google-scholar-square — Google Scholar (Square)">google-scholar-square</a>
           <span class="icon-code">U+E9F9</span>
         </div>
-        <div class="icon-card" data-name="hal" data-category="Preprints &amp; Repositories" data-class="ai ai-hal">
+        <div class="icon-card" data-name="hal" data-category="Preprints &amp; Repositories" data-square="false" data-class="ai ai-hal">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-hal&quot;" aria-label="Copy class ai ai-hal">
             <span class="icon-preview"><i class="ai ai-hal" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/hal/" title="HAL icon details">hal</a>
+          <a class="icon-name" href="icons/hal/" title="hal — HAL">hal</a>
           <span class="icon-code">U+E92C</span>
         </div>
-        <div class="icon-card" data-name="hal-square" data-category="Preprints &amp; Repositories" data-class="ai ai-hal-square">
+        <div class="icon-card" data-name="hal-square" data-category="Preprints &amp; Repositories" data-square="true" data-class="ai ai-hal-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-hal-square&quot;" aria-label="Copy class ai ai-hal-square">
             <span class="icon-preview"><i class="ai ai-hal-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/hal-square/" title="HAL (Square) icon details">hal-square</a>
+          <a class="icon-name" href="icons/hal-square/" title="hal-square — HAL (Square)">hal-square</a>
           <span class="icon-code">U+E92D</span>
         </div>
-        <div class="icon-card" data-name="hypothesis" data-category="Tools &amp; Platforms" data-class="ai ai-hypothesis">
+        <div class="icon-card" data-name="hypothesis" data-category="Tools &amp; Platforms" data-square="false" data-class="ai ai-hypothesis">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-hypothesis&quot;" aria-label="Copy class ai ai-hypothesis">
             <span class="icon-preview"><i class="ai ai-hypothesis" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/hypothesis/" title="Hypothes.is icon details">hypothesis</a>
+          <a class="icon-name" href="icons/hypothesis/" title="hypothesis — Hypothes.is">hypothesis</a>
           <span class="icon-code">U+E95A</span>
         </div>
-        <div class="icon-card" data-name="hypothesis-square" data-category="Tools &amp; Platforms" data-class="ai ai-hypothesis-square">
+        <div class="icon-card" data-name="hypothesis-square" data-category="Tools &amp; Platforms" data-square="true" data-class="ai ai-hypothesis-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-hypothesis-square&quot;" aria-label="Copy class ai ai-hypothesis-square">
             <span class="icon-preview"><i class="ai ai-hypothesis-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/hypothesis-square/" title="Hypothes.is (Square) icon details">hypothesis-square</a>
+          <a class="icon-name" href="icons/hypothesis-square/" title="hypothesis-square — Hypothes.is (Square)">hypothesis-square</a>
           <span class="icon-code">U+E95B</span>
         </div>
-        <div class="icon-card" data-name="ideas-repec" data-category="Preprints &amp; Repositories" data-class="ai ai-ideas-repec">
+        <div class="icon-card" data-name="ideas-repec" data-category="Preprints &amp; Repositories" data-square="false" data-class="ai ai-ideas-repec">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-ideas-repec&quot;" aria-label="Copy class ai ai-ideas-repec">
             <span class="icon-preview"><i class="ai ai-ideas-repec" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/ideas-repec/" title="IDEAS / RePEc icon details">ideas-repec</a>
+          <a class="icon-name" href="icons/ideas-repec/" title="ideas-repec — IDEAS / RePEc">ideas-repec</a>
           <span class="icon-code">U+E9ED</span>
         </div>
-        <div class="icon-card" data-name="ideas-repec-square" data-category="Preprints &amp; Repositories" data-class="ai ai-ideas-repec-square">
+        <div class="icon-card" data-name="ideas-repec-square" data-category="Preprints &amp; Repositories" data-square="true" data-class="ai ai-ideas-repec-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-ideas-repec-square&quot;" aria-label="Copy class ai ai-ideas-repec-square">
             <span class="icon-preview"><i class="ai ai-ideas-repec-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/ideas-repec-square/" title="IDEAS / RePEc (Square) icon details">ideas-repec-square</a>
+          <a class="icon-name" href="icons/ideas-repec-square/" title="ideas-repec-square — IDEAS / RePEc (Square)">ideas-repec-square</a>
           <span class="icon-code">U+E9F8</span>
         </div>
-        <div class="icon-card" data-name="ieee" data-category="Publishers &amp; Societies" data-class="ai ai-ieee">
+        <div class="icon-card" data-name="ieee" data-category="Publishers &amp; Societies" data-square="false" data-class="ai ai-ieee">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-ieee&quot;" aria-label="Copy class ai ai-ieee">
             <span class="icon-preview"><i class="ai ai-ieee" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/ieee/" title="IEEE icon details">ieee</a>
+          <a class="icon-name" href="icons/ieee/" title="ieee — IEEE">ieee</a>
           <span class="icon-code">U+E929</span>
         </div>
-        <div class="icon-card" data-name="ieee-square" data-category="Publishers &amp; Societies" data-class="ai ai-ieee-square">
+        <div class="icon-card" data-name="ieee-square" data-category="Publishers &amp; Societies" data-square="true" data-class="ai ai-ieee-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-ieee-square&quot;" aria-label="Copy class ai ai-ieee-square">
             <span class="icon-preview"><i class="ai ai-ieee-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/ieee-square/" title="IEEE (Square) icon details">ieee-square</a>
+          <a class="icon-name" href="icons/ieee-square/" title="ieee-square — IEEE (Square)">ieee-square</a>
           <span class="icon-code">U+E9B9</span>
         </div>
-        <div class="icon-card" data-name="impactstory" data-category="Research Profiles" data-class="ai ai-impactstory">
+        <div class="icon-card" data-name="impactstory" data-category="Research Profiles" data-square="false" data-class="ai ai-impactstory">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-impactstory&quot;" aria-label="Copy class ai ai-impactstory">
             <span class="icon-preview"><i class="ai ai-impactstory" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/impactstory/" title="Impactstory icon details">impactstory</a>
+          <a class="icon-name" href="icons/impactstory/" title="impactstory — Impactstory">impactstory</a>
           <span class="icon-code">U+E9CF</span>
         </div>
-        <div class="icon-card" data-name="impactstory-square" data-category="Research Profiles" data-class="ai ai-impactstory-square">
+        <div class="icon-card" data-name="impactstory-square" data-category="Research Profiles" data-square="true" data-class="ai ai-impactstory-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-impactstory-square&quot;" aria-label="Copy class ai ai-impactstory-square">
             <span class="icon-preview"><i class="ai ai-impactstory-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/impactstory-square/" title="Impactstory (Square) icon details">impactstory-square</a>
+          <a class="icon-name" href="icons/impactstory-square/" title="impactstory-square — Impactstory (Square)">impactstory-square</a>
           <span class="icon-code">U+E9AA</span>
         </div>
-        <div class="icon-card" data-name="inaturalist" data-category="Research Communities" data-class="ai ai-inaturalist">
+        <div class="icon-card" data-name="inaturalist" data-category="Research Communities" data-square="false" data-class="ai ai-inaturalist">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-inaturalist&quot;" aria-label="Copy class ai ai-inaturalist">
             <span class="icon-preview"><i class="ai ai-inaturalist" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/inaturalist/" title="iNaturalist icon details">inaturalist</a>
+          <a class="icon-name" href="icons/inaturalist/" title="inaturalist — iNaturalist">inaturalist</a>
           <span class="icon-code">U+E900</span>
         </div>
-        <div class="icon-card" data-name="inaturalist-square" data-category="Research Communities" data-class="ai ai-inaturalist-square">
+        <div class="icon-card" data-name="inaturalist-square" data-category="Research Communities" data-square="true" data-class="ai ai-inaturalist-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-inaturalist-square&quot;" aria-label="Copy class ai ai-inaturalist-square">
             <span class="icon-preview"><i class="ai ai-inaturalist-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/inaturalist-square/" title="iNaturalist (Square) icon details">inaturalist-square</a>
+          <a class="icon-name" href="icons/inaturalist-square/" title="inaturalist-square — iNaturalist (Square)">inaturalist-square</a>
           <span class="icon-code">U+E901</span>
         </div>
-        <div class="icon-card" data-name="inpn" data-category="Preprints &amp; Repositories" data-class="ai ai-inpn">
+        <div class="icon-card" data-name="inpn" data-category="Preprints &amp; Repositories" data-square="false" data-class="ai ai-inpn">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-inpn&quot;" aria-label="Copy class ai ai-inpn">
             <span class="icon-preview"><i class="ai ai-inpn" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/inpn/" title="INPN icon details">inpn</a>
+          <a class="icon-name" href="icons/inpn/" title="inpn — INPN">inpn</a>
           <span class="icon-code">U+E902</span>
         </div>
-        <div class="icon-card" data-name="inpn-square" data-category="Preprints &amp; Repositories" data-class="ai ai-inpn-square">
+        <div class="icon-card" data-name="inpn-square" data-category="Preprints &amp; Repositories" data-square="true" data-class="ai ai-inpn-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-inpn-square&quot;" aria-label="Copy class ai ai-inpn-square">
             <span class="icon-preview"><i class="ai ai-inpn-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/inpn-square/" title="INPN (Square) icon details">inpn-square</a>
+          <a class="icon-name" href="icons/inpn-square/" title="inpn-square — INPN (Square)">inpn-square</a>
           <span class="icon-code">U+E903</span>
         </div>
-        <div class="icon-card" data-name="inspire" data-category="Preprints &amp; Repositories" data-class="ai ai-inspire">
+        <div class="icon-card" data-name="inspire" data-category="Preprints &amp; Repositories" data-square="false" data-class="ai ai-inspire">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-inspire&quot;" aria-label="Copy class ai ai-inspire">
             <span class="icon-preview"><i class="ai ai-inspire" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/inspire/" title="INSPIRE-HEP icon details">inspire</a>
+          <a class="icon-name" href="icons/inspire/" title="inspire — INSPIRE-HEP">inspire</a>
           <span class="icon-code">U+E9E9</span>
         </div>
-        <div class="icon-card" data-name="inspire-square" data-category="Preprints &amp; Repositories" data-class="ai ai-inspire-square">
+        <div class="icon-card" data-name="inspire-square" data-category="Preprints &amp; Repositories" data-square="true" data-class="ai ai-inspire-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-inspire-square&quot;" aria-label="Copy class ai ai-inspire-square">
             <span class="icon-preview"><i class="ai ai-inspire-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/inspire-square/" title="INSPIRE-HEP (Square) icon details">inspire-square</a>
+          <a class="icon-name" href="icons/inspire-square/" title="inspire-square — INSPIRE-HEP (Square)">inspire-square</a>
           <span class="icon-code">U+E9FE</span>
         </div>
-        <div class="icon-card" data-name="isidore" data-category="Preprints &amp; Repositories" data-class="ai ai-isidore">
+        <div class="icon-card" data-name="isidore" data-category="Preprints &amp; Repositories" data-square="false" data-class="ai ai-isidore">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-isidore&quot;" aria-label="Copy class ai ai-isidore">
             <span class="icon-preview"><i class="ai ai-isidore" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/isidore/" title="ISIDORE icon details">isidore</a>
+          <a class="icon-name" href="icons/isidore/" title="isidore — ISIDORE">isidore</a>
           <span class="icon-code">U+E936</span>
         </div>
-        <div class="icon-card" data-name="isidore-square" data-category="Preprints &amp; Repositories" data-class="ai ai-isidore-square">
+        <div class="icon-card" data-name="isidore-square" data-category="Preprints &amp; Repositories" data-square="true" data-class="ai ai-isidore-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-isidore-square&quot;" aria-label="Copy class ai ai-isidore-square">
             <span class="icon-preview"><i class="ai ai-isidore-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/isidore-square/" title="ISIDORE (Square) icon details">isidore-square</a>
+          <a class="icon-name" href="icons/isidore-square/" title="isidore-square — ISIDORE (Square)">isidore-square</a>
           <span class="icon-code">U+E954</span>
         </div>
-        <div class="icon-card" data-name="isni" data-category="Identifiers &amp; Credentials" data-class="ai ai-isni">
+        <div class="icon-card" data-name="isni" data-category="Identifiers &amp; Credentials" data-square="false" data-class="ai ai-isni">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-isni&quot;" aria-label="Copy class ai ai-isni">
             <span class="icon-preview"><i class="ai ai-isni" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/isni/" title="ISNI icon details">isni</a>
+          <a class="icon-name" href="icons/isni/" title="isni — ISNI">isni</a>
           <span class="icon-code">U+E957</span>
         </div>
-        <div class="icon-card" data-name="isni-square" data-category="Identifiers &amp; Credentials" data-class="ai ai-isni-square">
+        <div class="icon-card" data-name="isni-square" data-category="Identifiers &amp; Credentials" data-square="true" data-class="ai ai-isni-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-isni-square&quot;" aria-label="Copy class ai ai-isni-square">
             <span class="icon-preview"><i class="ai ai-isni-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/isni-square/" title="ISNI (Square) icon details">isni-square</a>
+          <a class="icon-name" href="icons/isni-square/" title="isni-square — ISNI (Square)">isni-square</a>
           <span class="icon-code">U+E958</span>
         </div>
-        <div class="icon-card" data-name="jstor" data-category="Publishers &amp; Societies" data-class="ai ai-jstor">
+        <div class="icon-card" data-name="jstor" data-category="Publishers &amp; Societies" data-square="false" data-class="ai ai-jstor">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-jstor&quot;" aria-label="Copy class ai ai-jstor">
             <span class="icon-preview"><i class="ai ai-jstor" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/jstor/" title="JSTOR icon details">jstor</a>
+          <a class="icon-name" href="icons/jstor/" title="jstor — JSTOR">jstor</a>
           <span class="icon-code">U+E938</span>
         </div>
-        <div class="icon-card" data-name="jstor-square" data-category="Publishers &amp; Societies" data-class="ai ai-jstor-square">
+        <div class="icon-card" data-name="jstor-square" data-category="Publishers &amp; Societies" data-square="true" data-class="ai ai-jstor-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-jstor-square&quot;" aria-label="Copy class ai ai-jstor-square">
             <span class="icon-preview"><i class="ai ai-jstor-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/jstor-square/" title="JSTOR (Square) icon details">jstor-square</a>
+          <a class="icon-name" href="icons/jstor-square/" title="jstor-square — JSTOR (Square)">jstor-square</a>
           <span class="icon-code">U+E944</span>
         </div>
-        <div class="icon-card" data-name="lattes" data-category="Research Profiles" data-class="ai ai-lattes">
+        <div class="icon-card" data-name="lattes" data-category="Research Profiles" data-square="false" data-class="ai ai-lattes">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-lattes&quot;" aria-label="Copy class ai ai-lattes">
             <span class="icon-preview"><i class="ai ai-lattes" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/lattes/" title="Plataforma Lattes icon details">lattes</a>
+          <a class="icon-name" href="icons/lattes/" title="lattes — Plataforma Lattes">lattes</a>
           <span class="icon-code">U+E9B3</span>
         </div>
-        <div class="icon-card" data-name="lattes-square" data-category="Research Profiles" data-class="ai ai-lattes-square">
+        <div class="icon-card" data-name="lattes-square" data-category="Research Profiles" data-square="true" data-class="ai ai-lattes-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-lattes-square&quot;" aria-label="Copy class ai ai-lattes-square">
             <span class="icon-preview"><i class="ai ai-lattes-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/lattes-square/" title="Plataforma Lattes (Square) icon details">lattes-square</a>
+          <a class="icon-name" href="icons/lattes-square/" title="lattes-square — Plataforma Lattes (Square)">lattes-square</a>
           <span class="icon-code">U+E99C</span>
         </div>
-        <div class="icon-card" data-name="mathoverflow" data-category="Research Communities" data-class="ai ai-mathoverflow">
+        <div class="icon-card" data-name="mathoverflow" data-category="Research Communities" data-square="false" data-class="ai ai-mathoverflow">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-mathoverflow&quot;" aria-label="Copy class ai ai-mathoverflow">
             <span class="icon-preview"><i class="ai ai-mathoverflow" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/mathoverflow/" title="MathOverflow icon details">mathoverflow</a>
+          <a class="icon-name" href="icons/mathoverflow/" title="mathoverflow — MathOverflow">mathoverflow</a>
           <span class="icon-code">U+E9F6</span>
         </div>
-        <div class="icon-card" data-name="mathoverflow-square" data-category="Research Communities" data-class="ai ai-mathoverflow-square">
+        <div class="icon-card" data-name="mathoverflow-square" data-category="Research Communities" data-square="true" data-class="ai ai-mathoverflow-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-mathoverflow-square&quot;" aria-label="Copy class ai ai-mathoverflow-square">
             <span class="icon-preview"><i class="ai ai-mathoverflow-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/mathoverflow-square/" title="MathOverflow (Square) icon details">mathoverflow-square</a>
+          <a class="icon-name" href="icons/mathoverflow-square/" title="mathoverflow-square — MathOverflow (Square)">mathoverflow-square</a>
           <span class="icon-code">U+E97B</span>
         </div>
-        <div class="icon-card" data-name="mendeley" data-category="Tools &amp; Platforms" data-class="ai ai-mendeley">
+        <div class="icon-card" data-name="mendeley" data-category="Tools &amp; Platforms" data-square="false" data-class="ai ai-mendeley">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-mendeley&quot;" aria-label="Copy class ai ai-mendeley">
             <span class="icon-preview"><i class="ai ai-mendeley" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/mendeley/" title="Mendeley icon details">mendeley</a>
+          <a class="icon-name" href="icons/mendeley/" title="mendeley — Mendeley">mendeley</a>
           <span class="icon-code">U+E9F0</span>
         </div>
-        <div class="icon-card" data-name="mendeley-square" data-category="Tools &amp; Platforms" data-class="ai ai-mendeley-square">
+        <div class="icon-card" data-name="mendeley-square" data-category="Tools &amp; Platforms" data-square="true" data-class="ai ai-mendeley-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-mendeley-square&quot;" aria-label="Copy class ai ai-mendeley-square">
             <span class="icon-preview"><i class="ai ai-mendeley-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/mendeley-square/" title="Mendeley (Square) icon details">mendeley-square</a>
+          <a class="icon-name" href="icons/mendeley-square/" title="mendeley-square — Mendeley (Square)">mendeley-square</a>
           <span class="icon-code">U+E9F3</span>
         </div>
-        <div class="icon-card" data-name="moodle" data-category="Tools &amp; Platforms" data-class="ai ai-moodle">
+        <div class="icon-card" data-name="moodle" data-category="Tools &amp; Platforms" data-square="false" data-class="ai ai-moodle">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-moodle&quot;" aria-label="Copy class ai ai-moodle">
             <span class="icon-preview"><i class="ai ai-moodle" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/moodle/" title="Moodle icon details">moodle</a>
+          <a class="icon-name" href="icons/moodle/" title="moodle — Moodle">moodle</a>
           <span class="icon-code">U+E907</span>
         </div>
-        <div class="icon-card" data-name="moodle-square" data-category="Tools &amp; Platforms" data-class="ai ai-moodle-square">
+        <div class="icon-card" data-name="moodle-square" data-category="Tools &amp; Platforms" data-square="true" data-class="ai ai-moodle-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-moodle-square&quot;" aria-label="Copy class ai ai-moodle-square">
             <span class="icon-preview"><i class="ai ai-moodle-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/moodle-square/" title="Moodle (Square) icon details">moodle-square</a>
+          <a class="icon-name" href="icons/moodle-square/" title="moodle-square — Moodle (Square)">moodle-square</a>
           <span class="icon-code">U+E908</span>
         </div>
-        <div class="icon-card" data-name="mtmt" data-category="Research Profiles" data-class="ai ai-mtmt">
+        <div class="icon-card" data-name="mtmt" data-category="Research Profiles" data-square="false" data-class="ai ai-mtmt">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-mtmt&quot;" aria-label="Copy class ai ai-mtmt">
             <span class="icon-preview"><i class="ai ai-mtmt" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/mtmt/" title="MTMT icon details">mtmt</a>
+          <a class="icon-name" href="icons/mtmt/" title="mtmt — MTMT">mtmt</a>
           <span class="icon-code">U+E950</span>
         </div>
-        <div class="icon-card" data-name="mtmt-square" data-category="Research Profiles" data-class="ai ai-mtmt-square">
+        <div class="icon-card" data-name="mtmt-square" data-category="Research Profiles" data-square="true" data-class="ai ai-mtmt-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-mtmt-square&quot;" aria-label="Copy class ai ai-mtmt-square">
             <span class="icon-preview"><i class="ai ai-mtmt-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/mtmt-square/" title="MTMT (Square) icon details">mtmt-square</a>
+          <a class="icon-name" href="icons/mtmt-square/" title="mtmt-square — MTMT (Square)">mtmt-square</a>
           <span class="icon-code">U+E951</span>
         </div>
-        <div class="icon-card" data-name="nakala" data-category="Preprints &amp; Repositories" data-class="ai ai-nakala">
+        <div class="icon-card" data-name="nakala" data-category="Preprints &amp; Repositories" data-square="false" data-class="ai ai-nakala">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-nakala&quot;" aria-label="Copy class ai ai-nakala">
             <span class="icon-preview"><i class="ai ai-nakala" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/nakala/" title="NAKALA icon details">nakala</a>
+          <a class="icon-name" href="icons/nakala/" title="nakala — NAKALA">nakala</a>
           <span class="icon-code">U+E940</span>
         </div>
-        <div class="icon-card" data-name="nakala-square" data-category="Preprints &amp; Repositories" data-class="ai ai-nakala-square">
+        <div class="icon-card" data-name="nakala-square" data-category="Preprints &amp; Repositories" data-square="true" data-class="ai ai-nakala-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-nakala-square&quot;" aria-label="Copy class ai ai-nakala-square">
             <span class="icon-preview"><i class="ai ai-nakala-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/nakala-square/" title="NAKALA (Square) icon details">nakala-square</a>
+          <a class="icon-name" href="icons/nakala-square/" title="nakala-square — NAKALA (Square)">nakala-square</a>
           <span class="icon-code">U+E941</span>
         </div>
-        <div class="icon-card" data-name="obp" data-category="Publishers &amp; Societies" data-class="ai ai-obp">
+        <div class="icon-card" data-name="obp" data-category="Publishers &amp; Societies" data-square="false" data-class="ai ai-obp">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-obp&quot;" aria-label="Copy class ai ai-obp">
             <span class="icon-preview"><i class="ai ai-obp" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/obp/" title="Open Book Publishers icon details">obp</a>
+          <a class="icon-name" href="icons/obp/" title="obp — Open Book Publishers">obp</a>
           <span class="icon-code">U+E92A</span>
         </div>
-        <div class="icon-card" data-name="obp-square" data-category="Publishers &amp; Societies" data-class="ai ai-obp-square">
+        <div class="icon-card" data-name="obp-square" data-category="Publishers &amp; Societies" data-square="true" data-class="ai ai-obp-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-obp-square&quot;" aria-label="Copy class ai ai-obp-square">
             <span class="icon-preview"><i class="ai ai-obp-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/obp-square/" title="Open Book Publishers (Square) icon details">obp-square</a>
+          <a class="icon-name" href="icons/obp-square/" title="obp-square — Open Book Publishers (Square)">obp-square</a>
           <span class="icon-code">U+E92B</span>
         </div>
-        <div class="icon-card" data-name="open-access" data-category="Open Science &amp; Badges" data-class="ai ai-open-access">
+        <div class="icon-card" data-name="open-access" data-category="Open Science &amp; Badges" data-square="false" data-class="ai ai-open-access">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-open-access&quot;" aria-label="Copy class ai ai-open-access">
             <span class="icon-preview"><i class="ai ai-open-access" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/open-access/" title="Open Access icon details">open-access</a>
+          <a class="icon-name" href="icons/open-access/" title="open-access — Open Access">open-access</a>
           <span class="icon-code">U+E939</span>
         </div>
-        <div class="icon-card" data-name="open-access-square" data-category="Open Science &amp; Badges" data-class="ai ai-open-access-square">
+        <div class="icon-card" data-name="open-access-square" data-category="Open Science &amp; Badges" data-square="true" data-class="ai ai-open-access-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-open-access-square&quot;" aria-label="Copy class ai ai-open-access-square">
             <span class="icon-preview"><i class="ai ai-open-access-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/open-access-square/" title="Open Access (Square) icon details">open-access-square</a>
+          <a class="icon-name" href="icons/open-access-square/" title="open-access-square — Open Access (Square)">open-access-square</a>
           <span class="icon-code">U+E9F4</span>
         </div>
-        <div class="icon-card" data-name="open-data" data-category="Open Science &amp; Badges" data-class="ai ai-open-data">
+        <div class="icon-card" data-name="open-data" data-category="Open Science &amp; Badges" data-square="false" data-class="ai ai-open-data">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-open-data&quot;" aria-label="Copy class ai ai-open-data">
             <span class="icon-preview"><i class="ai ai-open-data" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/open-data/" title="Open Data icon details">open-data</a>
+          <a class="icon-name" href="icons/open-data/" title="open-data — Open Data">open-data</a>
           <span class="icon-code">U+E966</span>
         </div>
-        <div class="icon-card" data-name="open-data-square" data-category="Open Science &amp; Badges" data-class="ai ai-open-data-square">
+        <div class="icon-card" data-name="open-data-square" data-category="Open Science &amp; Badges" data-square="true" data-class="ai ai-open-data-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-open-data-square&quot;" aria-label="Copy class ai ai-open-data-square">
             <span class="icon-preview"><i class="ai ai-open-data-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/open-data-square/" title="Open Data (Square) icon details">open-data-square</a>
+          <a class="icon-name" href="icons/open-data-square/" title="open-data-square — Open Data (Square)">open-data-square</a>
           <span class="icon-code">U+E967</span>
         </div>
-        <div class="icon-card" data-name="open-materials" data-category="Open Science &amp; Badges" data-class="ai ai-open-materials">
+        <div class="icon-card" data-name="open-materials" data-category="Open Science &amp; Badges" data-square="false" data-class="ai ai-open-materials">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-open-materials&quot;" aria-label="Copy class ai ai-open-materials">
             <span class="icon-preview"><i class="ai ai-open-materials" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/open-materials/" title="Open Materials icon details">open-materials</a>
+          <a class="icon-name" href="icons/open-materials/" title="open-materials — Open Materials">open-materials</a>
           <span class="icon-code">U+E968</span>
         </div>
-        <div class="icon-card" data-name="open-materials-square" data-category="Open Science &amp; Badges" data-class="ai ai-open-materials-square">
+        <div class="icon-card" data-name="open-materials-square" data-category="Open Science &amp; Badges" data-square="true" data-class="ai ai-open-materials-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-open-materials-square&quot;" aria-label="Copy class ai ai-open-materials-square">
             <span class="icon-preview"><i class="ai ai-open-materials-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/open-materials-square/" title="Open Materials (Square) icon details">open-materials-square</a>
+          <a class="icon-name" href="icons/open-materials-square/" title="open-materials-square — Open Materials (Square)">open-materials-square</a>
           <span class="icon-code">U+E969</span>
         </div>
-        <div class="icon-card" data-name="openalex" data-category="Identifiers &amp; Credentials" data-class="ai ai-openalex">
+        <div class="icon-card" data-name="openalex" data-category="Identifiers &amp; Credentials" data-square="false" data-class="ai ai-openalex">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-openalex&quot;" aria-label="Copy class ai ai-openalex">
             <span class="icon-preview"><i class="ai ai-openalex" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/openalex/" title="OpenAlex icon details">openalex</a>
+          <a class="icon-name" href="icons/openalex/" title="openalex — OpenAlex">openalex</a>
           <span class="icon-code">U+F10F</span>
         </div>
-        <div class="icon-card" data-name="openalex-square" data-category="Identifiers &amp; Credentials" data-class="ai ai-openalex-square">
+        <div class="icon-card" data-name="openalex-square" data-category="Identifiers &amp; Credentials" data-square="true" data-class="ai ai-openalex-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-openalex-square&quot;" aria-label="Copy class ai ai-openalex-square">
             <span class="icon-preview"><i class="ai ai-openalex-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/openalex-square/" title="OpenAlex (Square) icon details">openalex-square</a>
+          <a class="icon-name" href="icons/openalex-square/" title="openalex-square — OpenAlex (Square)">openalex-square</a>
           <span class="icon-code">U+F110</span>
         </div>
-        <div class="icon-card" data-name="openedition" data-category="Publishers &amp; Societies" data-class="ai ai-openedition">
+        <div class="icon-card" data-name="openedition" data-category="Publishers &amp; Societies" data-square="false" data-class="ai ai-openedition">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-openedition&quot;" aria-label="Copy class ai ai-openedition">
             <span class="icon-preview"><i class="ai ai-openedition" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/openedition/" title="OpenEdition icon details">openedition</a>
+          <a class="icon-name" href="icons/openedition/" title="openedition — OpenEdition">openedition</a>
           <span class="icon-code">U+E946</span>
         </div>
-        <div class="icon-card" data-name="openedition-square" data-category="Publishers &amp; Societies" data-class="ai ai-openedition-square">
+        <div class="icon-card" data-name="openedition-square" data-category="Publishers &amp; Societies" data-square="true" data-class="ai ai-openedition-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-openedition-square&quot;" aria-label="Copy class ai ai-openedition-square">
             <span class="icon-preview"><i class="ai ai-openedition-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/openedition-square/" title="OpenEdition (Square) icon details">openedition-square</a>
+          <a class="icon-name" href="icons/openedition-square/" title="openedition-square — OpenEdition (Square)">openedition-square</a>
           <span class="icon-code">U+E947</span>
         </div>
-        <div class="icon-card" data-name="orcid" data-category="Identifiers &amp; Credentials" data-class="ai ai-orcid">
+        <div class="icon-card" data-name="orcid" data-category="Identifiers &amp; Credentials" data-square="false" data-class="ai ai-orcid">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-orcid&quot;" aria-label="Copy class ai ai-orcid">
             <span class="icon-preview"><i class="ai ai-orcid" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/orcid/" title="ORCID icon details">orcid</a>
+          <a class="icon-name" href="icons/orcid/" title="orcid — ORCID">orcid</a>
           <span class="icon-code">U+E9D9</span>
         </div>
-        <div class="icon-card" data-name="orcid-square" data-category="Identifiers &amp; Credentials" data-class="ai ai-orcid-square">
+        <div class="icon-card" data-name="orcid-square" data-category="Identifiers &amp; Credentials" data-square="true" data-class="ai ai-orcid-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-orcid-square&quot;" aria-label="Copy class ai ai-orcid-square">
             <span class="icon-preview"><i class="ai ai-orcid-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/orcid-square/" title="ORCID (Square) icon details">orcid-square</a>
+          <a class="icon-name" href="icons/orcid-square/" title="orcid-square — ORCID (Square)">orcid-square</a>
           <span class="icon-code">U+E9C3</span>
         </div>
-        <div class="icon-card" data-name="osf" data-category="Preprints &amp; Repositories" data-class="ai ai-osf">
+        <div class="icon-card" data-name="osf" data-category="Preprints &amp; Repositories" data-square="false" data-class="ai ai-osf">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-osf&quot;" aria-label="Copy class ai ai-osf">
             <span class="icon-preview"><i class="ai ai-osf" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/osf/" title="OSF icon details">osf</a>
+          <a class="icon-name" href="icons/osf/" title="osf — OSF">osf</a>
           <span class="icon-code">U+E9EF</span>
         </div>
-        <div class="icon-card" data-name="osf-square" data-category="Preprints &amp; Repositories" data-class="ai ai-osf-square">
+        <div class="icon-card" data-name="osf-square" data-category="Preprints &amp; Repositories" data-square="true" data-class="ai ai-osf-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-osf-square&quot;" aria-label="Copy class ai ai-osf-square">
             <span class="icon-preview"><i class="ai ai-osf-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/osf-square/" title="OSF (Square) icon details">osf-square</a>
+          <a class="icon-name" href="icons/osf-square/" title="osf-square — OSF (Square)">osf-square</a>
           <span class="icon-code">U+E931</span>
         </div>
-        <div class="icon-card" data-name="overleaf" data-category="Tools &amp; Platforms" data-class="ai ai-overleaf">
+        <div class="icon-card" data-name="overleaf" data-category="Tools &amp; Platforms" data-square="false" data-class="ai ai-overleaf">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-overleaf&quot;" aria-label="Copy class ai ai-overleaf">
             <span class="icon-preview"><i class="ai ai-overleaf" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/overleaf/" title="Overleaf icon details">overleaf</a>
+          <a class="icon-name" href="icons/overleaf/" title="overleaf — Overleaf">overleaf</a>
           <span class="icon-code">U+E914</span>
         </div>
-        <div class="icon-card" data-name="overleaf-square" data-category="Tools &amp; Platforms" data-class="ai ai-overleaf-square">
+        <div class="icon-card" data-name="overleaf-square" data-category="Tools &amp; Platforms" data-square="true" data-class="ai ai-overleaf-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-overleaf-square&quot;" aria-label="Copy class ai ai-overleaf-square">
             <span class="icon-preview"><i class="ai ai-overleaf-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/overleaf-square/" title="Overleaf (Square) icon details">overleaf-square</a>
+          <a class="icon-name" href="icons/overleaf-square/" title="overleaf-square — Overleaf (Square)">overleaf-square</a>
           <span class="icon-code">U+E98D</span>
         </div>
-        <div class="icon-card" data-name="philpapers" data-category="Preprints &amp; Repositories" data-class="ai ai-philpapers">
+        <div class="icon-card" data-name="philpapers" data-category="Preprints &amp; Repositories" data-square="false" data-class="ai ai-philpapers">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-philpapers&quot;" aria-label="Copy class ai ai-philpapers">
             <span class="icon-preview"><i class="ai ai-philpapers" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/philpapers/" title="PhilPapers icon details">philpapers</a>
+          <a class="icon-name" href="icons/philpapers/" title="philpapers — PhilPapers">philpapers</a>
           <span class="icon-code">U+E98A</span>
         </div>
-        <div class="icon-card" data-name="philpapers-square" data-category="Preprints &amp; Repositories" data-class="ai ai-philpapers-square">
+        <div class="icon-card" data-name="philpapers-square" data-category="Preprints &amp; Repositories" data-square="true" data-class="ai ai-philpapers-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-philpapers-square&quot;" aria-label="Copy class ai ai-philpapers-square">
             <span class="icon-preview"><i class="ai ai-philpapers-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/philpapers-square/" title="PhilPapers (Square) icon details">philpapers-square</a>
+          <a class="icon-name" href="icons/philpapers-square/" title="philpapers-square — PhilPapers (Square)">philpapers-square</a>
           <span class="icon-code">U+E96F</span>
         </div>
-        <div class="icon-card" data-name="piazza" data-category="Tools &amp; Platforms" data-class="ai ai-piazza">
+        <div class="icon-card" data-name="piazza" data-category="Tools &amp; Platforms" data-square="false" data-class="ai ai-piazza">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-piazza&quot;" aria-label="Copy class ai ai-piazza">
             <span class="icon-preview"><i class="ai ai-piazza" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/piazza/" title="Piazza icon details">piazza</a>
+          <a class="icon-name" href="icons/piazza/" title="piazza — Piazza">piazza</a>
           <span class="icon-code">U+E99A</span>
         </div>
-        <div class="icon-card" data-name="piazza-square" data-category="Tools &amp; Platforms" data-class="ai ai-piazza-square">
+        <div class="icon-card" data-name="piazza-square" data-category="Tools &amp; Platforms" data-square="true" data-class="ai ai-piazza-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-piazza-square&quot;" aria-label="Copy class ai ai-piazza-square">
             <span class="icon-preview"><i class="ai ai-piazza-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/piazza-square/" title="Piazza (Square) icon details">piazza-square</a>
+          <a class="icon-name" href="icons/piazza-square/" title="piazza-square — Piazza (Square)">piazza-square</a>
           <span class="icon-code">U+E90C</span>
         </div>
-        <div class="icon-card" data-name="preregistered" data-category="Open Science &amp; Badges" data-class="ai ai-preregistered">
+        <div class="icon-card" data-name="preregistered" data-category="Open Science &amp; Badges" data-square="false" data-class="ai ai-preregistered">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-preregistered&quot;" aria-label="Copy class ai ai-preregistered">
             <span class="icon-preview"><i class="ai ai-preregistered" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/preregistered/" title="Preregistered icon details">preregistered</a>
+          <a class="icon-name" href="icons/preregistered/" title="preregistered — Preregistered">preregistered</a>
           <span class="icon-code">U+E906</span>
         </div>
-        <div class="icon-card" data-name="preregistered-de" data-category="Open Science &amp; Badges" data-class="ai ai-preregistered-de">
+        <div class="icon-card" data-name="preregistered-de" data-category="Open Science &amp; Badges" data-square="false" data-class="ai ai-preregistered-de">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-preregistered-de&quot;" aria-label="Copy class ai ai-preregistered-de">
             <span class="icon-preview"><i class="ai ai-preregistered-de" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/preregistered-de/" title="Preregistered (DE) icon details">preregistered-de</a>
+          <a class="icon-name" href="icons/preregistered-de/" title="preregistered-de — Preregistered (DE)">preregistered-de</a>
           <span class="icon-code">U+F108</span>
         </div>
-        <div class="icon-card" data-name="preregistered-de-plus" data-category="Open Science &amp; Badges" data-class="ai ai-preregistered-de-plus">
+        <div class="icon-card" data-name="preregistered-de-plus" data-category="Open Science &amp; Badges" data-square="false" data-class="ai ai-preregistered-de-plus">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-preregistered-de-plus&quot;" aria-label="Copy class ai ai-preregistered-de-plus">
             <span class="icon-preview"><i class="ai ai-preregistered-de-plus" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/preregistered-de-plus/" title="Preregistered+ (DE) icon details">preregistered-de-plus</a>
+          <a class="icon-name" href="icons/preregistered-de-plus/" title="preregistered-de-plus — Preregistered+ (DE)">preregistered-de-plus</a>
           <span class="icon-code">U+F102</span>
         </div>
-        <div class="icon-card" data-name="preregistered-de-plus-square" data-category="Open Science &amp; Badges" data-class="ai ai-preregistered-de-plus-square">
+        <div class="icon-card" data-name="preregistered-de-plus-square" data-category="Open Science &amp; Badges" data-square="true" data-class="ai ai-preregistered-de-plus-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-preregistered-de-plus-square&quot;" aria-label="Copy class ai ai-preregistered-de-plus-square">
             <span class="icon-preview"><i class="ai ai-preregistered-de-plus-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/preregistered-de-plus-square/" title="Preregistered+ (DE) (Square) icon details">preregistered-de-plus-square</a>
+          <a class="icon-name" href="icons/preregistered-de-plus-square/" title="preregistered-de-plus-square — Preregistered+ (DE) (Square)">preregistered-de-plus-square</a>
           <span class="icon-code">U+F101</span>
         </div>
-        <div class="icon-card" data-name="preregistered-de-square" data-category="Open Science &amp; Badges" data-class="ai ai-preregistered-de-square">
+        <div class="icon-card" data-name="preregistered-de-square" data-category="Open Science &amp; Badges" data-square="true" data-class="ai ai-preregistered-de-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-preregistered-de-square&quot;" aria-label="Copy class ai ai-preregistered-de-square">
             <span class="icon-preview"><i class="ai ai-preregistered-de-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/preregistered-de-square/" title="Preregistered (DE) (Square) icon details">preregistered-de-square</a>
+          <a class="icon-name" href="icons/preregistered-de-square/" title="preregistered-de-square — Preregistered (DE) (Square)">preregistered-de-square</a>
           <span class="icon-code">U+F103</span>
         </div>
-        <div class="icon-card" data-name="preregistered-de-tc" data-category="Open Science &amp; Badges" data-class="ai ai-preregistered-de-tc">
+        <div class="icon-card" data-name="preregistered-de-tc" data-category="Open Science &amp; Badges" data-square="false" data-class="ai ai-preregistered-de-tc">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-preregistered-de-tc&quot;" aria-label="Copy class ai ai-preregistered-de-tc">
             <span class="icon-preview"><i class="ai ai-preregistered-de-tc" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/preregistered-de-tc/" title="Preregistered TC (DE) icon details">preregistered-de-tc</a>
+          <a class="icon-name" href="icons/preregistered-de-tc/" title="preregistered-de-tc — Preregistered TC (DE)">preregistered-de-tc</a>
           <span class="icon-code">U+F107</span>
         </div>
-        <div class="icon-card" data-name="preregistered-de-tc-plus" data-category="Open Science &amp; Badges" data-class="ai ai-preregistered-de-tc-plus">
+        <div class="icon-card" data-name="preregistered-de-tc-plus" data-category="Open Science &amp; Badges" data-square="false" data-class="ai ai-preregistered-de-tc-plus">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-preregistered-de-tc-plus&quot;" aria-label="Copy class ai ai-preregistered-de-tc-plus">
             <span class="icon-preview"><i class="ai ai-preregistered-de-tc-plus" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/preregistered-de-tc-plus/" title="Preregistered+ TC (DE) icon details">preregistered-de-tc-plus</a>
+          <a class="icon-name" href="icons/preregistered-de-tc-plus/" title="preregistered-de-tc-plus — Preregistered+ TC (DE)">preregistered-de-tc-plus</a>
           <span class="icon-code">U+F105</span>
         </div>
-        <div class="icon-card" data-name="preregistered-de-tc-plus-square" data-category="Open Science &amp; Badges" data-class="ai ai-preregistered-de-tc-plus-square">
+        <div class="icon-card" data-name="preregistered-de-tc-plus-square" data-category="Open Science &amp; Badges" data-square="true" data-class="ai ai-preregistered-de-tc-plus-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-preregistered-de-tc-plus-square&quot;" aria-label="Copy class ai ai-preregistered-de-tc-plus-square">
             <span class="icon-preview"><i class="ai ai-preregistered-de-tc-plus-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/preregistered-de-tc-plus-square/" title="Preregistered+ TC (DE) (Square) icon details">preregistered-de-tc-plus-square</a>
+          <a class="icon-name" href="icons/preregistered-de-tc-plus-square/" title="preregistered-de-tc-plus-square — Preregistered+ TC (DE) (Square)">preregistered-de-tc-plus-square</a>
           <span class="icon-code">U+F104</span>
         </div>
-        <div class="icon-card" data-name="preregistered-de-tc-square" data-category="Open Science &amp; Badges" data-class="ai ai-preregistered-de-tc-square">
+        <div class="icon-card" data-name="preregistered-de-tc-square" data-category="Open Science &amp; Badges" data-square="true" data-class="ai ai-preregistered-de-tc-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-preregistered-de-tc-square&quot;" aria-label="Copy class ai ai-preregistered-de-tc-square">
             <span class="icon-preview"><i class="ai ai-preregistered-de-tc-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/preregistered-de-tc-square/" title="Preregistered TC (DE) (Square) icon details">preregistered-de-tc-square</a>
+          <a class="icon-name" href="icons/preregistered-de-tc-square/" title="preregistered-de-tc-square — Preregistered TC (DE) (Square)">preregistered-de-tc-square</a>
           <span class="icon-code">U+F106</span>
         </div>
-        <div class="icon-card" data-name="preregistered-square" data-category="Open Science &amp; Badges" data-class="ai ai-preregistered-square">
+        <div class="icon-card" data-name="preregistered-square" data-category="Open Science &amp; Badges" data-square="true" data-class="ai ai-preregistered-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-preregistered-square&quot;" aria-label="Copy class ai ai-preregistered-square">
             <span class="icon-preview"><i class="ai ai-preregistered-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/preregistered-square/" title="Preregistered (Square) icon details">preregistered-square</a>
+          <a class="icon-name" href="icons/preregistered-square/" title="preregistered-square — Preregistered (Square)">preregistered-square</a>
           <span class="icon-code">U+E96B</span>
         </div>
-        <div class="icon-card" data-name="preregistered-tc" data-category="Open Science &amp; Badges" data-class="ai ai-preregistered-tc">
+        <div class="icon-card" data-name="preregistered-tc" data-category="Open Science &amp; Badges" data-square="false" data-class="ai ai-preregistered-tc">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-preregistered-tc&quot;" aria-label="Copy class ai ai-preregistered-tc">
             <span class="icon-preview"><i class="ai ai-preregistered-tc" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/preregistered-tc/" title="Preregistered TC icon details">preregistered-tc</a>
+          <a class="icon-name" href="icons/preregistered-tc/" title="preregistered-tc — Preregistered TC">preregistered-tc</a>
           <span class="icon-code">U+F10C</span>
         </div>
-        <div class="icon-card" data-name="preregistered-tc-plus" data-category="Open Science &amp; Badges" data-class="ai ai-preregistered-tc-plus">
+        <div class="icon-card" data-name="preregistered-tc-plus" data-category="Open Science &amp; Badges" data-square="false" data-class="ai ai-preregistered-tc-plus">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-preregistered-tc-plus&quot;" aria-label="Copy class ai ai-preregistered-tc-plus">
             <span class="icon-preview"><i class="ai ai-preregistered-tc-plus" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/preregistered-tc-plus/" title="Preregistered+ TC icon details">preregistered-tc-plus</a>
+          <a class="icon-name" href="icons/preregistered-tc-plus/" title="preregistered-tc-plus — Preregistered+ TC">preregistered-tc-plus</a>
           <span class="icon-code">U+F10A</span>
         </div>
-        <div class="icon-card" data-name="preregistered-tc-plus-square" data-category="Open Science &amp; Badges" data-class="ai ai-preregistered-tc-plus-square">
+        <div class="icon-card" data-name="preregistered-tc-plus-square" data-category="Open Science &amp; Badges" data-square="true" data-class="ai ai-preregistered-tc-plus-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-preregistered-tc-plus-square&quot;" aria-label="Copy class ai ai-preregistered-tc-plus-square">
             <span class="icon-preview"><i class="ai ai-preregistered-tc-plus-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/preregistered-tc-plus-square/" title="Preregistered+ TC (Square) icon details">preregistered-tc-plus-square</a>
+          <a class="icon-name" href="icons/preregistered-tc-plus-square/" title="preregistered-tc-plus-square — Preregistered+ TC (Square)">preregistered-tc-plus-square</a>
           <span class="icon-code">U+F109</span>
         </div>
-        <div class="icon-card" data-name="preregistered-tc-square" data-category="Open Science &amp; Badges" data-class="ai ai-preregistered-tc-square">
+        <div class="icon-card" data-name="preregistered-tc-square" data-category="Open Science &amp; Badges" data-square="true" data-class="ai ai-preregistered-tc-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-preregistered-tc-square&quot;" aria-label="Copy class ai ai-preregistered-tc-square">
             <span class="icon-preview"><i class="ai ai-preregistered-tc-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/preregistered-tc-square/" title="Preregistered TC (Square) icon details">preregistered-tc-square</a>
+          <a class="icon-name" href="icons/preregistered-tc-square/" title="preregistered-tc-square — Preregistered TC (Square)">preregistered-tc-square</a>
           <span class="icon-code">U+F10B</span>
         </div>
-        <div class="icon-card" data-name="protocols" data-category="Tools &amp; Platforms" data-class="ai ai-protocols">
+        <div class="icon-card" data-name="protocols" data-category="Tools &amp; Platforms" data-square="false" data-class="ai ai-protocols">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-protocols&quot;" aria-label="Copy class ai ai-protocols">
             <span class="icon-preview"><i class="ai ai-protocols" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/protocols/" title="protocols.io icon details">protocols</a>
+          <a class="icon-name" href="icons/protocols/" title="protocols — protocols.io">protocols</a>
           <span class="icon-code">U+E952</span>
         </div>
-        <div class="icon-card" data-name="protocols-square" data-category="Tools &amp; Platforms" data-class="ai ai-protocols-square">
+        <div class="icon-card" data-name="protocols-square" data-category="Tools &amp; Platforms" data-square="true" data-class="ai ai-protocols-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-protocols-square&quot;" aria-label="Copy class ai ai-protocols-square">
             <span class="icon-preview"><i class="ai ai-protocols-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/protocols-square/" title="protocols.io (Square) icon details">protocols-square</a>
+          <a class="icon-name" href="icons/protocols-square/" title="protocols-square — protocols.io (Square)">protocols-square</a>
           <span class="icon-code">U+E953</span>
         </div>
-        <div class="icon-card" data-name="psyarxiv" data-category="Preprints &amp; Repositories" data-class="ai ai-psyarxiv">
+        <div class="icon-card" data-name="psyarxiv" data-category="Preprints &amp; Repositories" data-square="false" data-class="ai ai-psyarxiv">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-psyarxiv&quot;" aria-label="Copy class ai ai-psyarxiv">
             <span class="icon-preview"><i class="ai ai-psyarxiv" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/psyarxiv/" title="PsyArXiv icon details">psyarxiv</a>
+          <a class="icon-name" href="icons/psyarxiv/" title="psyarxiv — PsyArXiv">psyarxiv</a>
           <span class="icon-code">U+E90E</span>
         </div>
-        <div class="icon-card" data-name="psyarxiv-square" data-category="Preprints &amp; Repositories" data-class="ai ai-psyarxiv-square">
+        <div class="icon-card" data-name="psyarxiv-square" data-category="Preprints &amp; Repositories" data-square="true" data-class="ai ai-psyarxiv-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-psyarxiv-square&quot;" aria-label="Copy class ai ai-psyarxiv-square">
             <span class="icon-preview"><i class="ai ai-psyarxiv-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/psyarxiv-square/" title="PsyArXiv (Square) icon details">psyarxiv-square</a>
+          <a class="icon-name" href="icons/psyarxiv-square/" title="psyarxiv-square — PsyArXiv (Square)">psyarxiv-square</a>
           <span class="icon-code">U+E90F</span>
         </div>
-        <div class="icon-card" data-name="publons" data-category="Research Profiles" data-class="ai ai-publons">
+        <div class="icon-card" data-name="publons" data-category="Research Profiles" data-square="false" data-class="ai ai-publons">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-publons&quot;" aria-label="Copy class ai ai-publons">
             <span class="icon-preview"><i class="ai ai-publons" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/publons/" title="Publons icon details">publons</a>
+          <a class="icon-name" href="icons/publons/" title="publons — Publons">publons</a>
           <span class="icon-code">U+E937</span>
         </div>
-        <div class="icon-card" data-name="publons-square" data-category="Research Profiles" data-class="ai ai-publons-square">
+        <div class="icon-card" data-name="publons-square" data-category="Research Profiles" data-square="true" data-class="ai ai-publons-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-publons-square&quot;" aria-label="Copy class ai ai-publons-square">
             <span class="icon-preview"><i class="ai ai-publons-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/publons-square/" title="Publons (Square) icon details">publons-square</a>
+          <a class="icon-name" href="icons/publons-square/" title="publons-square — Publons (Square)">publons-square</a>
           <span class="icon-code">U+E94E</span>
         </div>
-        <div class="icon-card" data-name="pubmed" data-category="Publishers &amp; Societies" data-class="ai ai-pubmed">
+        <div class="icon-card" data-name="pubmed" data-category="Publishers &amp; Societies" data-square="false" data-class="ai ai-pubmed">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-pubmed&quot;" aria-label="Copy class ai ai-pubmed">
             <span class="icon-preview"><i class="ai ai-pubmed" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/pubmed/" title="PubMed icon details">pubmed</a>
+          <a class="icon-name" href="icons/pubmed/" title="pubmed — PubMed">pubmed</a>
           <span class="icon-code">U+E99F</span>
         </div>
-        <div class="icon-card" data-name="pubmed-square" data-category="Publishers &amp; Societies" data-class="ai ai-pubmed-square">
+        <div class="icon-card" data-name="pubmed-square" data-category="Publishers &amp; Societies" data-square="true" data-class="ai ai-pubmed-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-pubmed-square&quot;" aria-label="Copy class ai ai-pubmed-square">
             <span class="icon-preview"><i class="ai ai-pubmed-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/pubmed-square/" title="PubMed (Square) icon details">pubmed-square</a>
+          <a class="icon-name" href="icons/pubmed-square/" title="pubmed-square — PubMed (Square)">pubmed-square</a>
           <span class="icon-code">U+E97D</span>
         </div>
-        <div class="icon-card" data-name="pubpeer" data-category="Research Communities" data-class="ai ai-pubpeer">
+        <div class="icon-card" data-name="pubpeer" data-category="Research Communities" data-square="false" data-class="ai ai-pubpeer">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-pubpeer&quot;" aria-label="Copy class ai ai-pubpeer">
             <span class="icon-preview"><i class="ai ai-pubpeer" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/pubpeer/" title="PubPeer icon details">pubpeer</a>
+          <a class="icon-name" href="icons/pubpeer/" title="pubpeer — PubPeer">pubpeer</a>
           <span class="icon-code">U+E922</span>
         </div>
-        <div class="icon-card" data-name="pubpeer-square" data-category="Research Communities" data-class="ai ai-pubpeer-square">
+        <div class="icon-card" data-name="pubpeer-square" data-category="Research Communities" data-square="true" data-class="ai ai-pubpeer-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-pubpeer-square&quot;" aria-label="Copy class ai ai-pubpeer-square">
             <span class="icon-preview"><i class="ai ai-pubpeer-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/pubpeer-square/" title="PubPeer (Square) icon details">pubpeer-square</a>
+          <a class="icon-name" href="icons/pubpeer-square/" title="pubpeer-square — PubPeer (Square)">pubpeer-square</a>
           <span class="icon-code">U+E923</span>
         </div>
-        <div class="icon-card" data-name="researcherid" data-category="Identifiers &amp; Credentials" data-class="ai ai-researcherid">
+        <div class="icon-card" data-name="researcherid" data-category="Identifiers &amp; Credentials" data-square="false" data-class="ai ai-researcherid">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-researcherid&quot;" aria-label="Copy class ai ai-researcherid">
             <span class="icon-preview"><i class="ai ai-researcherid" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/researcherid/" title="ResearcherID icon details">researcherid</a>
+          <a class="icon-name" href="icons/researcherid/" title="researcherid — ResearcherID">researcherid</a>
           <span class="icon-code">U+E91A</span>
         </div>
-        <div class="icon-card" data-name="researcherid-square" data-category="Identifiers &amp; Credentials" data-class="ai ai-researcherid-square">
+        <div class="icon-card" data-name="researcherid-square" data-category="Identifiers &amp; Credentials" data-square="true" data-class="ai ai-researcherid-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-researcherid-square&quot;" aria-label="Copy class ai ai-researcherid-square">
             <span class="icon-preview"><i class="ai ai-researcherid-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/researcherid-square/" title="ResearcherID (Square) icon details">researcherid-square</a>
+          <a class="icon-name" href="icons/researcherid-square/" title="researcherid-square — ResearcherID (Square)">researcherid-square</a>
           <span class="icon-code">U+E95C</span>
         </div>
-        <div class="icon-card" data-name="researchgate" data-category="Research Profiles" data-class="ai ai-researchgate">
+        <div class="icon-card" data-name="researchgate" data-category="Research Profiles" data-square="false" data-class="ai ai-researchgate">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-researchgate&quot;" aria-label="Copy class ai ai-researchgate">
             <span class="icon-preview"><i class="ai ai-researchgate" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/researchgate/" title="ResearchGate icon details">researchgate</a>
+          <a class="icon-name" href="icons/researchgate/" title="researchgate — ResearchGate">researchgate</a>
           <span class="icon-code">U+E95E</span>
         </div>
-        <div class="icon-card" data-name="researchgate-square" data-category="Research Profiles" data-class="ai ai-researchgate-square">
+        <div class="icon-card" data-name="researchgate-square" data-category="Research Profiles" data-square="true" data-class="ai ai-researchgate-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-researchgate-square&quot;" aria-label="Copy class ai ai-researchgate-square">
             <span class="icon-preview"><i class="ai ai-researchgate-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/researchgate-square/" title="ResearchGate (Square) icon details">researchgate-square</a>
+          <a class="icon-name" href="icons/researchgate-square/" title="researchgate-square — ResearchGate (Square)">researchgate-square</a>
           <span class="icon-code">U+E99E</span>
         </div>
-        <div class="icon-card" data-name="ror" data-category="Identifiers &amp; Credentials" data-class="ai ai-ror">
+        <div class="icon-card" data-name="ror" data-category="Identifiers &amp; Credentials" data-square="false" data-class="ai ai-ror">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-ror&quot;" aria-label="Copy class ai ai-ror">
             <span class="icon-preview"><i class="ai ai-ror" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/ror/" title="ROR icon details">ror</a>
+          <a class="icon-name" href="icons/ror/" title="ror — ROR">ror</a>
           <span class="icon-code">U+E948</span>
         </div>
-        <div class="icon-card" data-name="ror-square" data-category="Identifiers &amp; Credentials" data-class="ai ai-ror-square">
+        <div class="icon-card" data-name="ror-square" data-category="Identifiers &amp; Credentials" data-square="true" data-class="ai ai-ror-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-ror-square&quot;" aria-label="Copy class ai ai-ror-square">
             <span class="icon-preview"><i class="ai ai-ror-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/ror-square/" title="ROR (Square) icon details">ror-square</a>
+          <a class="icon-name" href="icons/ror-square/" title="ror-square — ROR (Square)">ror-square</a>
           <span class="icon-code">U+E949</span>
         </div>
-        <div class="icon-card" data-name="sci-hub" data-category="Preprints &amp; Repositories" data-class="ai ai-sci-hub">
+        <div class="icon-card" data-name="sci-hub" data-category="Preprints &amp; Repositories" data-square="false" data-class="ai ai-sci-hub">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-sci-hub&quot;" aria-label="Copy class ai ai-sci-hub">
             <span class="icon-preview"><i class="ai ai-sci-hub" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/sci-hub/" title="Sci-Hub icon details">sci-hub</a>
+          <a class="icon-name" href="icons/sci-hub/" title="sci-hub — Sci-Hub">sci-hub</a>
           <span class="icon-code">U+E959</span>
         </div>
-        <div class="icon-card" data-name="sci-hub-square" data-category="Preprints &amp; Repositories" data-class="ai ai-sci-hub-square">
+        <div class="icon-card" data-name="sci-hub-square" data-category="Preprints &amp; Repositories" data-square="true" data-class="ai ai-sci-hub-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-sci-hub-square&quot;" aria-label="Copy class ai ai-sci-hub-square">
             <span class="icon-preview"><i class="ai ai-sci-hub-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/sci-hub-square/" title="Sci-Hub (Square) icon details">sci-hub-square</a>
+          <a class="icon-name" href="icons/sci-hub-square/" title="sci-hub-square — Sci-Hub (Square)">sci-hub-square</a>
           <span class="icon-code">U+E905</span>
         </div>
-        <div class="icon-card" data-name="scirate" data-category="Research Communities" data-class="ai ai-scirate">
+        <div class="icon-card" data-name="scirate" data-category="Research Communities" data-square="false" data-class="ai ai-scirate">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-scirate&quot;" aria-label="Copy class ai ai-scirate">
             <span class="icon-preview"><i class="ai ai-scirate" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/scirate/" title="SciRate icon details">scirate</a>
+          <a class="icon-name" href="icons/scirate/" title="scirate — SciRate">scirate</a>
           <span class="icon-code">U+E98E</span>
         </div>
-        <div class="icon-card" data-name="scirate-square" data-category="Research Communities" data-class="ai ai-scirate-square">
+        <div class="icon-card" data-name="scirate-square" data-category="Research Communities" data-square="true" data-class="ai ai-scirate-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-scirate-square&quot;" aria-label="Copy class ai ai-scirate-square">
             <span class="icon-preview"><i class="ai ai-scirate-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/scirate-square/" title="SciRate (Square) icon details">scirate-square</a>
+          <a class="icon-name" href="icons/scirate-square/" title="scirate-square — SciRate (Square)">scirate-square</a>
           <span class="icon-code">U+E99D</span>
         </div>
-        <div class="icon-card" data-name="scopus" data-category="Publishers &amp; Societies" data-class="ai ai-scopus">
+        <div class="icon-card" data-name="scopus" data-category="Publishers &amp; Societies" data-square="false" data-class="ai ai-scopus">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-scopus&quot;" aria-label="Copy class ai ai-scopus">
             <span class="icon-preview"><i class="ai ai-scopus" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/scopus/" title="Scopus icon details">scopus</a>
+          <a class="icon-name" href="icons/scopus/" title="scopus — Scopus">scopus</a>
           <span class="icon-code">U+E91E</span>
         </div>
-        <div class="icon-card" data-name="scopus-square" data-category="Publishers &amp; Societies" data-class="ai ai-scopus-square">
+        <div class="icon-card" data-name="scopus-square" data-category="Publishers &amp; Societies" data-square="true" data-class="ai ai-scopus-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-scopus-square&quot;" aria-label="Copy class ai ai-scopus-square">
             <span class="icon-preview"><i class="ai ai-scopus-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/scopus-square/" title="Scopus (Square) icon details">scopus-square</a>
+          <a class="icon-name" href="icons/scopus-square/" title="scopus-square — Scopus (Square)">scopus-square</a>
           <span class="icon-code">U+E91F</span>
         </div>
-        <div class="icon-card" data-name="semantic-scholar" data-category="Research Profiles" data-class="ai ai-semantic-scholar">
+        <div class="icon-card" data-name="semantic-scholar" data-category="Research Profiles" data-square="false" data-class="ai ai-semantic-scholar">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-semantic-scholar&quot;" aria-label="Copy class ai ai-semantic-scholar">
             <span class="icon-preview"><i class="ai ai-semantic-scholar" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/semantic-scholar/" title="Semantic Scholar icon details">semantic-scholar</a>
+          <a class="icon-name" href="icons/semantic-scholar/" title="semantic-scholar — Semantic Scholar">semantic-scholar</a>
           <span class="icon-code">U+E96E</span>
         </div>
-        <div class="icon-card" data-name="semantic-scholar-square" data-category="Research Profiles" data-class="ai ai-semantic-scholar-square">
+        <div class="icon-card" data-name="semantic-scholar-square" data-category="Research Profiles" data-square="true" data-class="ai ai-semantic-scholar-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-semantic-scholar-square&quot;" aria-label="Copy class ai ai-semantic-scholar-square">
             <span class="icon-preview"><i class="ai ai-semantic-scholar-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/semantic-scholar-square/" title="Semantic Scholar (Square) icon details">semantic-scholar-square</a>
+          <a class="icon-name" href="icons/semantic-scholar-square/" title="semantic-scholar-square — Semantic Scholar (Square)">semantic-scholar-square</a>
           <span class="icon-code">U+E96C</span>
         </div>
-        <div class="icon-card" data-name="software-heritage" data-category="Preprints &amp; Repositories" data-class="ai ai-software-heritage">
+        <div class="icon-card" data-name="software-heritage" data-category="Preprints &amp; Repositories" data-square="false" data-class="ai ai-software-heritage">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-software-heritage&quot;" aria-label="Copy class ai ai-software-heritage">
             <span class="icon-preview"><i class="ai ai-software-heritage" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/software-heritage/" title="Software Heritage icon details">software-heritage</a>
+          <a class="icon-name" href="icons/software-heritage/" title="software-heritage — Software Heritage">software-heritage</a>
           <span class="icon-code">U+F10D</span>
         </div>
-        <div class="icon-card" data-name="software-heritage-square" data-category="Preprints &amp; Repositories" data-class="ai ai-software-heritage-square">
+        <div class="icon-card" data-name="software-heritage-square" data-category="Preprints &amp; Repositories" data-square="true" data-class="ai ai-software-heritage-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-software-heritage-square&quot;" aria-label="Copy class ai ai-software-heritage-square">
             <span class="icon-preview"><i class="ai ai-software-heritage-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/software-heritage-square/" title="Software Heritage (Square) icon details">software-heritage-square</a>
+          <a class="icon-name" href="icons/software-heritage-square/" title="software-heritage-square — Software Heritage (Square)">software-heritage-square</a>
           <span class="icon-code">U+F10E</span>
         </div>
-        <div class="icon-card" data-name="springer" data-category="Publishers &amp; Societies" data-class="ai ai-springer">
+        <div class="icon-card" data-name="springer" data-category="Publishers &amp; Societies" data-square="false" data-class="ai ai-springer">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-springer&quot;" aria-label="Copy class ai ai-springer">
             <span class="icon-preview"><i class="ai ai-springer" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/springer/" title="Springer icon details">springer</a>
+          <a class="icon-name" href="icons/springer/" title="springer — Springer">springer</a>
           <span class="icon-code">U+E928</span>
         </div>
-        <div class="icon-card" data-name="springer-square" data-category="Publishers &amp; Societies" data-class="ai ai-springer-square">
+        <div class="icon-card" data-name="springer-square" data-category="Publishers &amp; Societies" data-square="true" data-class="ai ai-springer-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-springer-square&quot;" aria-label="Copy class ai ai-springer-square">
             <span class="icon-preview"><i class="ai ai-springer-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/springer-square/" title="Springer (Square) icon details">springer-square</a>
+          <a class="icon-name" href="icons/springer-square/" title="springer-square — Springer (Square)">springer-square</a>
           <span class="icon-code">U+E99B</span>
         </div>
-        <div class="icon-card" data-name="ssrn" data-category="Preprints &amp; Repositories" data-class="ai ai-ssrn">
+        <div class="icon-card" data-name="ssrn" data-category="Preprints &amp; Repositories" data-square="false" data-class="ai ai-ssrn">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-ssrn&quot;" aria-label="Copy class ai ai-ssrn">
             <span class="icon-preview"><i class="ai ai-ssrn" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/ssrn/" title="SSRN icon details">ssrn</a>
+          <a class="icon-name" href="icons/ssrn/" title="ssrn — SSRN">ssrn</a>
           <span class="icon-code">U+E916</span>
         </div>
-        <div class="icon-card" data-name="ssrn-square" data-category="Preprints &amp; Repositories" data-class="ai ai-ssrn-square">
+        <div class="icon-card" data-name="ssrn-square" data-category="Preprints &amp; Repositories" data-square="true" data-class="ai ai-ssrn-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-ssrn-square&quot;" aria-label="Copy class ai ai-ssrn-square">
             <span class="icon-preview"><i class="ai ai-ssrn-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/ssrn-square/" title="SSRN (Square) icon details">ssrn-square</a>
+          <a class="icon-name" href="icons/ssrn-square/" title="ssrn-square — SSRN (Square)">ssrn-square</a>
           <span class="icon-code">U+E917</span>
         </div>
-        <div class="icon-card" data-name="stackoverflow" data-category="Research Communities" data-class="ai ai-stackoverflow">
+        <div class="icon-card" data-name="stackoverflow" data-category="Research Communities" data-square="false" data-class="ai ai-stackoverflow">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-stackoverflow&quot;" aria-label="Copy class ai ai-stackoverflow">
             <span class="icon-preview"><i class="ai ai-stackoverflow" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/stackoverflow/" title="Stack Overflow icon details">stackoverflow</a>
+          <a class="icon-name" href="icons/stackoverflow/" title="stackoverflow — Stack Overflow">stackoverflow</a>
           <span class="icon-code">U+E920</span>
         </div>
-        <div class="icon-card" data-name="stackoverflow-square" data-category="Research Communities" data-class="ai ai-stackoverflow-square">
+        <div class="icon-card" data-name="stackoverflow-square" data-category="Research Communities" data-square="true" data-class="ai ai-stackoverflow-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-stackoverflow-square&quot;" aria-label="Copy class ai ai-stackoverflow-square">
             <span class="icon-preview"><i class="ai ai-stackoverflow-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/stackoverflow-square/" title="Stack Overflow (Square) icon details">stackoverflow-square</a>
+          <a class="icon-name" href="icons/stackoverflow-square/" title="stackoverflow-square — Stack Overflow (Square)">stackoverflow-square</a>
           <span class="icon-code">U+E921</span>
         </div>
-        <div class="icon-card" data-name="viaf" data-category="Identifiers &amp; Credentials" data-class="ai ai-viaf">
+        <div class="icon-card" data-name="viaf" data-category="Identifiers &amp; Credentials" data-square="false" data-class="ai ai-viaf">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-viaf&quot;" aria-label="Copy class ai ai-viaf">
             <span class="icon-preview"><i class="ai ai-viaf" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/viaf/" title="VIAF icon details">viaf</a>
+          <a class="icon-name" href="icons/viaf/" title="viaf — VIAF">viaf</a>
           <span class="icon-code">U+E933</span>
         </div>
-        <div class="icon-card" data-name="viaf-square" data-category="Identifiers &amp; Credentials" data-class="ai ai-viaf-square">
+        <div class="icon-card" data-name="viaf-square" data-category="Identifiers &amp; Credentials" data-square="true" data-class="ai ai-viaf-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-viaf-square&quot;" aria-label="Copy class ai ai-viaf-square">
             <span class="icon-preview"><i class="ai ai-viaf-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/viaf-square/" title="VIAF (Square) icon details">viaf-square</a>
+          <a class="icon-name" href="icons/viaf-square/" title="viaf-square — VIAF (Square)">viaf-square</a>
           <span class="icon-code">U+E934</span>
         </div>
-        <div class="icon-card" data-name="wikidata" data-category="Identifiers &amp; Credentials" data-class="ai ai-wikidata">
+        <div class="icon-card" data-name="wikidata" data-category="Identifiers &amp; Credentials" data-square="false" data-class="ai ai-wikidata">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-wikidata&quot;" aria-label="Copy class ai ai-wikidata">
             <span class="icon-preview"><i class="ai ai-wikidata" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/wikidata/" title="Wikidata icon details">wikidata</a>
+          <a class="icon-name" href="icons/wikidata/" title="wikidata — Wikidata">wikidata</a>
           <span class="icon-code">U+F111</span>
         </div>
-        <div class="icon-card" data-name="wikidata-square" data-category="Identifiers &amp; Credentials" data-class="ai ai-wikidata-square">
+        <div class="icon-card" data-name="wikidata-square" data-category="Identifiers &amp; Credentials" data-square="true" data-class="ai ai-wikidata-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-wikidata-square&quot;" aria-label="Copy class ai ai-wikidata-square">
             <span class="icon-preview"><i class="ai ai-wikidata-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/wikidata-square/" title="Wikidata (Square) icon details">wikidata-square</a>
+          <a class="icon-name" href="icons/wikidata-square/" title="wikidata-square — Wikidata (Square)">wikidata-square</a>
           <span class="icon-code">U+F112</span>
         </div>
-        <div class="icon-card" data-name="wiley" data-category="Publishers &amp; Societies" data-class="ai ai-wiley">
+        <div class="icon-card" data-name="wiley" data-category="Publishers &amp; Societies" data-square="false" data-class="ai ai-wiley">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-wiley&quot;" aria-label="Copy class ai ai-wiley">
             <span class="icon-preview"><i class="ai ai-wiley" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/wiley/" title="Wiley icon details">wiley</a>
+          <a class="icon-name" href="icons/wiley/" title="wiley — Wiley">wiley</a>
           <span class="icon-code">U+E926</span>
         </div>
-        <div class="icon-card" data-name="wiley-square" data-category="Publishers &amp; Societies" data-class="ai ai-wiley-square">
+        <div class="icon-card" data-name="wiley-square" data-category="Publishers &amp; Societies" data-square="true" data-class="ai ai-wiley-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-wiley-square&quot;" aria-label="Copy class ai ai-wiley-square">
             <span class="icon-preview"><i class="ai ai-wiley-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/wiley-square/" title="Wiley (Square) icon details">wiley-square</a>
+          <a class="icon-name" href="icons/wiley-square/" title="wiley-square — Wiley (Square)">wiley-square</a>
           <span class="icon-code">U+E927</span>
         </div>
-        <div class="icon-card" data-name="zenodo" data-category="Preprints &amp; Repositories" data-class="ai ai-zenodo">
+        <div class="icon-card" data-name="zenodo" data-category="Preprints &amp; Repositories" data-square="false" data-class="ai ai-zenodo">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-zenodo&quot;" aria-label="Copy class ai ai-zenodo">
             <span class="icon-preview"><i class="ai ai-zenodo" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/zenodo/" title="Zenodo icon details">zenodo</a>
+          <a class="icon-name" href="icons/zenodo/" title="zenodo — Zenodo">zenodo</a>
           <span class="icon-code">U+E911</span>
         </div>
-        <div class="icon-card" data-name="zenodo-square" data-category="Preprints &amp; Repositories" data-class="ai ai-zenodo-square">
+        <div class="icon-card" data-name="zenodo-square" data-category="Preprints &amp; Repositories" data-square="true" data-class="ai ai-zenodo-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-zenodo-square&quot;" aria-label="Copy class ai ai-zenodo-square">
             <span class="icon-preview"><i class="ai ai-zenodo-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/zenodo-square/" title="Zenodo (Square) icon details">zenodo-square</a>
+          <a class="icon-name" href="icons/zenodo-square/" title="zenodo-square — Zenodo (Square)">zenodo-square</a>
           <span class="icon-code">U+E904</span>
         </div>
-        <div class="icon-card" data-name="zotero" data-category="Tools &amp; Platforms" data-class="ai ai-zotero">
+        <div class="icon-card" data-name="zotero" data-category="Tools &amp; Platforms" data-square="false" data-class="ai ai-zotero">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-zotero&quot;" aria-label="Copy class ai ai-zotero">
             <span class="icon-preview"><i class="ai ai-zotero" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/zotero/" title="Zotero icon details">zotero</a>
+          <a class="icon-name" href="icons/zotero/" title="zotero — Zotero">zotero</a>
           <span class="icon-code">U+E962</span>
         </div>
-        <div class="icon-card" data-name="zotero-square" data-category="Tools &amp; Platforms" data-class="ai ai-zotero-square">
+        <div class="icon-card" data-name="zotero-square" data-category="Tools &amp; Platforms" data-square="true" data-class="ai ai-zotero-square">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-zotero-square&quot;" aria-label="Copy class ai ai-zotero-square">
             <span class="icon-preview"><i class="ai ai-zotero-square" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/zotero-square/" title="Zotero (Square) icon details">zotero-square</a>
+          <a class="icon-name" href="icons/zotero-square/" title="zotero-square — Zotero (Square)">zotero-square</a>
           <span class="icon-code">U+E932</span>
         </div>
       </div>
@@ -1883,47 +1997,49 @@ import { googleScholar } from '@scholaricons/icons/icons';</code></pre>
 
     <section class="prose-section" id="comparison" aria-labelledby="comparison-title">
       <h2 id="comparison-title">Academic icon sets compared</h2>
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Feature</th>
-            <th>Scholaricons</th>
-            <th>Academicons</th>
-            <th>Font Awesome</th>
-            <th>Simple Icons</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Maintenance status</td>
-            <td>Active (v1.0.1)</td>
-            <td>Inactive (Sept 2025)</td>
-            <td>Active</td>
-            <td>Active</td>
-          </tr>
-          <tr>
-            <td>Academic focus (ORCID, arXiv, Zenodo, OpenAlex)</td>
-            <td>Dedicated (164 icons)</td>
-            <td>Dedicated (frozen)</td>
-            <td>Partial (a few brands)</td>
-            <td>General brands only</td>
-          </tr>
-          <tr>
-            <td><code>ai ai-*</code> CSS compatibility</td>
-            <td>Yes (drop-in)</td>
-            <td>Yes</td>
-            <td>No</td>
-            <td>No</td>
-          </tr>
-          <tr>
-            <td>Tree-shakable ESM + Iconify JSON</td>
-            <td>Yes</td>
-            <td>No</td>
-            <td>Paid / Pro for full</td>
-            <td>Yes (SVG/ESM)</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th class="col-highlight">Scholaricons</th>
+              <th>Academicons</th>
+              <th>Font Awesome</th>
+              <th>Simple Icons</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Maintenance status</td>
+              <td class="col-highlight"><span class="chk">&#10003;</span>Active (v1.0.1)</td>
+              <td><span class="crs">&#10005;</span>Inactive (Sept 2025)</td>
+              <td><span class="chk">&#10003;</span>Active</td>
+              <td><span class="chk">&#10003;</span>Active</td>
+            </tr>
+            <tr>
+              <td>Academic focus (ORCID, arXiv, Zenodo, OpenAlex)</td>
+              <td class="col-highlight"><span class="chk">&#10003;</span>Dedicated (164 icons)</td>
+              <td><span class="chk">&#10003;</span>Dedicated (frozen)</td>
+              <td>Partial (a few brands)</td>
+              <td><span class="crs">&#10005;</span>General brands only</td>
+            </tr>
+            <tr>
+              <td><code>ai ai-*</code> CSS compatibility</td>
+              <td class="col-highlight"><span class="chk">&#10003;</span>Drop-in</td>
+              <td><span class="chk">&#10003;</span>Yes</td>
+              <td><span class="crs">&#10005;</span>No</td>
+              <td><span class="crs">&#10005;</span>No</td>
+            </tr>
+            <tr>
+              <td>Tree-shakable ESM + Iconify JSON</td>
+              <td class="col-highlight"><span class="chk">&#10003;</span>Included</td>
+              <td><span class="crs">&#10005;</span>No</td>
+              <td>Paid / Pro for full</td>
+              <td><span class="chk">&#10003;</span>SVG / ESM</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="prose-section" id="accessibility" aria-labelledby="a11y-title">
@@ -2067,12 +2183,38 @@ import { googleScholar } from '@scholaricons/icons/icons';</code></pre>
     const grid = document.getElementById('iconGrid');
     const count = document.getElementById('count');
     const search = document.getElementById('search');
+    const squareToggle = document.getElementById('squareToggle');
     const emptyState = document.getElementById('emptyState');
     const toast = document.getElementById('toast');
     const cards = Array.from(grid.querySelectorAll('.icon-card'));
     let copyFormat = 'class';
+    let activeCategory = 'all';
+    let showSquares = false;
     const svgCache = new Map();
     let toastTimer = null;
+
+    function applyFilters() {
+      const query = search.value.trim().toLowerCase();
+      const forceShowSquares = showSquares || query.includes('square');
+      grid.classList.toggle('hide-squares', !forceShowSquares);
+      let visible = 0;
+      for (const card of cards) {
+        const isSquare = card.dataset.square === 'true';
+        const matchCat = activeCategory === 'all' || card.dataset.category === activeCategory;
+        const matchQuery = !query || card.dataset.name.toLowerCase().includes(query) || card.dataset.category.toLowerCase().includes(query);
+        const matchSquare = forceShowSquares || !isSquare;
+        const show = matchCat && matchQuery;
+        card.hidden = !show;
+        if (show && matchSquare) visible += 1;
+      }
+      if (!query && activeCategory === 'all' && !forceShowSquares) {
+        count.textContent = visible + ' icons (' + cards.length + ' with square variants)';
+      } else {
+        count.textContent = visible === cards.length ? cards.length + ' icons' : visible + ' of ' + cards.length + ' icons';
+      }
+      grid.hidden = visible === 0;
+      emptyState.hidden = visible !== 0;
+    }
 
     function toCamelCase(name) {
       return name.replace(/-([a-z0-9])/g, (_, ch) => ch.toUpperCase());
@@ -2138,17 +2280,25 @@ import { googleScholar } from '@scholaricons/icons/icons';</code></pre>
       if (button) copyText(button.dataset.copy);
     });
 
-    search.addEventListener('input', () => {
-      const query = search.value.trim().toLowerCase();
-      let visible = 0;
-      for (const card of cards) {
-        const match = !query || card.dataset.name.toLowerCase().includes(query) || card.dataset.category.toLowerCase().includes(query);
-        card.hidden = !match;
-        if (match) visible += 1;
-      }
-      count.textContent = visible === cards.length ? cards.length + ' icons' : visible + ' of ' + cards.length + ' icons';
-      grid.hidden = visible === 0;
-      emptyState.hidden = visible !== 0;
+    search.addEventListener('input', applyFilters);
+
+    squareToggle.addEventListener('click', () => {
+      showSquares = !showSquares;
+      squareToggle.classList.toggle('active', showSquares);
+      squareToggle.setAttribute('aria-pressed', String(showSquares));
+      applyFilters();
+    });
+
+    document.querySelectorAll('.chip-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        activeCategory = button.dataset.cat;
+        document.querySelectorAll('.chip-btn').forEach((btn) => {
+          const active = btn === button;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        applyFilters();
+      });
     });
 
     document.querySelectorAll('.copy-control .copy-btn').forEach((button) => {
