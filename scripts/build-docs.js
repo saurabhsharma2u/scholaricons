@@ -274,11 +274,40 @@ const SHARED_STYLES = `
       font-size: 0.88rem;
       font-weight: 550;
     }
-    .top-links a:hover {
+    .top-links a:hover,
+    .top-links a.active {
       background: var(--surface-2);
       color: var(--text);
       text-decoration: none;
     }
+    .top-links a.active {
+      color: var(--accent);
+      font-weight: 650;
+    }
+    .back-to-top {
+      position: fixed;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 650;
+      box-shadow: var(--hover-shadow);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
     .container { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
     .btn {
       display: inline-flex;
@@ -475,10 +504,11 @@ function renderHeader(prefix, version) {
         </span>
       </a>
       <nav class="top-links" aria-label="Primary">
-        <a href="${prefix}index.html#icons">Icons</a>
-        <a href="${prefix}migrate-from-academicons/">Migrate</a>
-        <a href="${prefix}index.html#usage">Usage</a>
-        <a href="${prefix}index.html#faq">FAQ</a>
+        <a href="${prefix}index.html#icons" data-nav="icons">Icons</a>
+        <a href="${prefix}index.html#why" data-nav="why">Why</a>
+        <a href="${prefix}index.html#migrate" data-nav="migrate">Migrate</a>
+        <a href="${prefix}index.html#comparison" data-nav="comparison">Compare</a>
+        <a href="${prefix}index.html#faq" data-nav="faq">FAQ</a>
         <a href="${prefix}changelog/">Changelog</a>
         <a href="https://github.com/saurabhsharma2u/scholaricons" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.npmjs.com/package/@scholaricons/icons" target="_blank" rel="noopener">npm</a>
@@ -593,7 +623,7 @@ function buildHomePage(icons, version) {
     const safeSlug = escapeHtml(slug);
     const safeName = escapeHtml(meta.displayName);
     const cp = formatCodepoint(codepoint);
-    return `        <div class="icon-card" data-name="${safeSlug}" data-category="${escapeHtml(meta.category)}" data-square="${meta.isSquare}" data-class="ai ai-${safeSlug}">
+    return `        <div class="icon-card" id="${safeSlug}" data-name="${safeSlug}" data-category="${escapeHtml(meta.category)}" data-square="${meta.isSquare}" data-class="ai ai-${safeSlug}">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-${safeSlug}&quot;" aria-label="Copy class ai ai-${safeSlug}">
             <span class="icon-preview"><i class="ai ai-${safeSlug}" aria-hidden="true"></i></span>
           </button>
@@ -602,7 +632,7 @@ function buildHomePage(icons, version) {
         </div>`;
   }).join('\n');
 
-  const faqHtml = FAQ_ITEMS.map((item) => `        <details class="faq-item">
+  const faqHtml = FAQ_ITEMS.map((item, idx) => `        <details class="faq-item"${idx === 0 ? ' open' : ''}>
           <summary>${escapeHtml(item.q)}</summary>
           <p>${escapeHtml(item.a)}</p>
         </details>`).join('\n');
@@ -802,6 +832,12 @@ ${renderHead({
       text-align: center;
       content-visibility: auto;
       contain-intrinsic-size: 116px;
+      scroll-margin-top: 150px;
+    }
+    .icon-card:target,
+    .icon-card.is-target {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
     .icon-card:hover {
       transform: translateY(-2px);
@@ -906,10 +942,22 @@ ${renderHead({
       padding: 0.9rem 1.1rem;
     }
     .faq-item summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
       font-weight: 650;
       cursor: pointer;
       list-style: none;
     }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.1rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary::after { content: "−"; color: var(--accent); }
     .faq-item p { margin: 0.6rem 0 0; color: var(--text-soft); font-size: 0.94rem; }
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; gap: 2rem; padding-top: 2.5rem; }
@@ -1195,6 +1243,7 @@ ${faqHtml}
 ${renderFooter('', version)}
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top">&uarr; Top</a>
 
   <script>
     const grid = document.getElementById('iconGrid');
@@ -1289,8 +1338,51 @@ ${renderFooter('', version)}
       const hit = event.target.closest('.icon-copy-hit');
       if (!hit) return;
       const card = hit.closest('.icon-card');
-      if (card) copyIcon(card.dataset.name);
+      if (card) {
+        history.replaceState(null, '', '#' + card.dataset.name);
+        cards.forEach((c) => c.classList.toggle('is-target', c === card));
+        copyIcon(card.dataset.name);
+      }
     });
+
+    function focusHashIcon() {
+      const slug = location.hash.replace(/^#/, '');
+      if (!slug) return;
+      const card = document.getElementById(slug);
+      if (!card || !card.classList.contains('icon-card')) return;
+      if (card.dataset.square === 'true' && !showSquares) {
+        showSquares = true;
+        squareToggle.classList.add('active');
+        squareToggle.setAttribute('aria-pressed', 'true');
+        applyFilters();
+      }
+      cards.forEach((c) => c.classList.toggle('is-target', c === card));
+      card.scrollIntoView({ block: 'center' });
+    }
+    window.addEventListener('hashchange', focusHashIcon);
+    focusHashIcon();
+
+    const backToTop = document.getElementById('backToTop');
+    const navLinks = Array.from(document.querySelectorAll('.top-links a[data-nav]'));
+    const observedSections = navLinks
+      .map((a) => document.getElementById(a.dataset.nav))
+      .filter(Boolean);
+
+    function updateScrollUI() {
+      if (backToTop) backToTop.classList.toggle('show', window.scrollY > 400);
+      let currentId = observedSections[0] ? observedSections[0].id : '';
+      for (const sec of observedSections) {
+        if (sec.getBoundingClientRect().top <= 160) currentId = sec.id;
+      }
+      for (const link of navLinks) {
+        const active = link.dataset.nav === currentId;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    updateScrollUI();
 
     document.addEventListener('click', (event) => {
       const button = event.target.closest('[data-copy]');
@@ -1591,6 +1683,7 @@ ${relatedHtml}
 ${renderFooter('../../', version)}
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top">&uarr; Top</a>
   <script>
     const toast = document.getElementById('toast');
     let toastTimer = null;
