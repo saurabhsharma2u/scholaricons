@@ -124,7 +124,7 @@ const SHARED_STYLES = `
       --surface-3: #e2e8f0;
       --text: #0f172a;
       --text-soft: #334155;
-      --muted: #64748b;
+      --muted: #475569;
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
       --accent: #2563eb;
@@ -143,14 +143,14 @@ const SHARED_STYLES = `
       --header-bg: rgba(246, 248, 252, 0.85);
     }
     @media (prefers-color-scheme: dark) {
-      :root {
+      :root:not([data-theme="light"]) {
         --bg: #0b1120;
         --surface: #131c31;
         --surface-2: #1e293b;
         --surface-3: #334155;
         --text: #f8fafc;
         --text-soft: #cbd5e1;
-        --muted: #94a3b8;
+        --muted: #a8b8d0;
         --border: #223049;
         --border-strong: #334155;
         --accent: #60a5fa;
@@ -168,6 +168,31 @@ const SHARED_STYLES = `
         --toast-text: #0f172a;
         --header-bg: rgba(11, 17, 32, 0.85);
       }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1e293b;
+      --surface-3: #334155;
+      --text: #f8fafc;
+      --text-soft: #cbd5e1;
+      --muted: #a8b8d0;
+      --border: #223049;
+      --border-strong: #334155;
+      --accent: #60a5fa;
+      --accent-2: #a78bfa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-contrast: #0b1120;
+      --glow-1: rgba(59, 130, 246, 0.17);
+      --glow-2: rgba(139, 92, 246, 0.14);
+      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --hover-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.7);
+      --code-bg: #050b16;
+      --code-text: #e2e8f0;
+      --code-muted: #94a3b8;
+      --toast-bg: #f8fafc;
+      --toast-text: #0f172a;
+      --header-bg: rgba(11, 17, 32, 0.85);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -249,11 +274,40 @@ const SHARED_STYLES = `
       font-size: 0.88rem;
       font-weight: 550;
     }
-    .top-links a:hover {
+    .top-links a:hover,
+    .top-links a.active {
       background: var(--surface-2);
       color: var(--text);
       text-decoration: none;
     }
+    .top-links a.active {
+      color: var(--accent);
+      font-weight: 650;
+    }
+    .back-to-top {
+      position: fixed;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 650;
+      box-shadow: var(--hover-shadow);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
     .container { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
     .btn {
       display: inline-flex;
@@ -321,10 +375,10 @@ const SHARED_STYLES = `
     .site-footer {
       max-width: 1180px;
       margin: 4rem auto 0;
-      padding: 1.75rem 1.25rem 3rem;
+      padding: 2rem 1.25rem 3rem;
       border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.84rem;
+      color: var(--text-soft);
+      font-size: 0.94rem;
     }
     .footer-top {
       display: flex;
@@ -333,9 +387,30 @@ const SHARED_STYLES = `
       flex-wrap: wrap;
       margin-bottom: 1rem;
     }
-    .footer-brand { color: var(--text); font-weight: 750; font-size: 0.95rem; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; font-weight: 600; }
-    .credit { max-width: 900px; margin: 0.4rem 0 0; line-height: 1.7; }
+    .footer-brand { color: var(--text); font-weight: 750; font-size: 1rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 0.45rem 1.1rem; font-weight: 600; }
+    .credit { max-width: 920px; margin: 0.5rem 0 0; line-height: 1.7; color: var(--text-soft); }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    .table-wrap table.data-table { border: none; border-radius: 0; min-width: 600px; }
+    th.col-highlight, td.col-highlight {
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+    .chk { color: #16a34a; font-weight: 700; margin-right: 0.3rem; }
+    .crs { color: #dc2626; font-weight: 700; margin-right: 0.3rem; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .chk { color: #4ade80; }
+      :root:not([data-theme="light"]) .crs { color: #f87171; }
+    }
+    :root[data-theme="dark"] .chk { color: #4ade80; }
+    :root[data-theme="dark"] .crs { color: #f87171; }
     .toast {
       position: fixed;
       left: 50%;
@@ -429,10 +504,11 @@ function renderHeader(prefix, version) {
         </span>
       </a>
       <nav class="top-links" aria-label="Primary">
-        <a href="${prefix}index.html#icons">Icons</a>
-        <a href="${prefix}migrate-from-academicons/">Migrate</a>
-        <a href="${prefix}index.html#usage">Usage</a>
-        <a href="${prefix}index.html#faq">FAQ</a>
+        <a href="${prefix}index.html#icons" data-nav="icons">Icons</a>
+        <a href="${prefix}index.html#why" data-nav="why">Why</a>
+        <a href="${prefix}index.html#migrate" data-nav="migrate">Migrate</a>
+        <a href="${prefix}index.html#comparison" data-nav="comparison">Compare</a>
+        <a href="${prefix}index.html#faq" data-nav="faq">FAQ</a>
         <a href="${prefix}changelog/">Changelog</a>
         <a href="https://github.com/saurabhsharma2u/scholaricons" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.npmjs.com/package/@scholaricons/icons" target="_blank" rel="noopener">npm</a>
@@ -547,16 +623,16 @@ function buildHomePage(icons, version) {
     const safeSlug = escapeHtml(slug);
     const safeName = escapeHtml(meta.displayName);
     const cp = formatCodepoint(codepoint);
-    return `        <div class="icon-card" data-name="${safeSlug}" data-category="${escapeHtml(meta.category)}" data-class="ai ai-${safeSlug}">
+    return `        <div class="icon-card" id="${safeSlug}" data-name="${safeSlug}" data-category="${escapeHtml(meta.category)}" data-square="${meta.isSquare}" data-class="ai ai-${safeSlug}">
           <button type="button" class="icon-copy-hit" title="Copy &quot;ai ai-${safeSlug}&quot;" aria-label="Copy class ai ai-${safeSlug}">
             <span class="icon-preview"><i class="ai ai-${safeSlug}" aria-hidden="true"></i></span>
           </button>
-          <a class="icon-name" href="icons/${safeSlug}/" title="${safeName} icon details">${safeSlug}</a>
+          <a class="icon-name" href="icons/${safeSlug}/" title="${safeSlug} — ${safeName}">${safeSlug}</a>
           <span class="icon-code">${cp}</span>
         </div>`;
   }).join('\n');
 
-  const faqHtml = FAQ_ITEMS.map((item) => `        <details class="faq-item">
+  const faqHtml = FAQ_ITEMS.map((item, idx) => `        <details class="faq-item"${idx === 0 ? ' open' : ''}>
           <summary>${escapeHtml(item.q)}</summary>
           <p>${escapeHtml(item.a)}</p>
         </details>`).join('\n');
@@ -735,22 +811,33 @@ ${renderHead({
     .size-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
-      gap: 0.85rem;
+      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+      gap: 0.65rem;
+    }
+    .grid.hide-squares .icon-card[data-square="true"] {
+      display: none;
     }
     .icon-card {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      min-height: 158px;
-      padding: 0.9rem 0.65rem 0.8rem;
-      border-radius: 14px;
+      min-height: 116px;
+      padding: 0.7rem 0.5rem 0.6rem;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
       box-shadow: var(--card-shadow);
       transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
       text-align: center;
+      content-visibility: auto;
+      contain-intrinsic-size: 116px;
+      scroll-margin-top: 150px;
+    }
+    .icon-card:target,
+    .icon-card.is-target {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
     .icon-card:hover {
       transform: translateY(-2px);
@@ -767,24 +854,68 @@ ${renderHead({
       background: transparent;
       color: var(--text);
       cursor: pointer;
-      padding: 0.25rem 0;
+      padding: 0.15rem 0;
     }
     .icon-preview {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 76px;
-      font-size: var(--icon-size, 64px);
+      height: 52px;
+      font-size: var(--icon-size, 36px);
       line-height: 1;
     }
     .icon-name {
-      font-size: 0.8rem;
+      display: block;
+      max-width: 100%;
+      font-size: 0.78rem;
       font-weight: 650;
       color: var(--text);
-      word-break: break-word;
-      margin-top: 0.35rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 0.3rem;
     }
-    .icon-code { font-size: 0.72rem; color: var(--muted); font-family: ui-monospace, monospace; }
+    .icon-code { font-size: 0.72rem; color: var(--text-soft); font-family: ui-monospace, monospace; }
+    .migration-banner {
+      max-width: 1180px;
+      margin: 0 auto 0.5rem;
+      padding: 0 1.25rem;
+    }
+    .migration-banner-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      flex-wrap: wrap;
+      padding: 0.85rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      font-size: 0.92rem;
+    }
+    .migration-banner-inner a { font-weight: 700; white-space: nowrap; }
+    .chip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .chip-btn {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-soft);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn:hover { border-color: var(--accent); color: var(--text); }
+    .chip-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+    }
     .empty {
       max-width: 1180px;
       margin: 1rem auto 2rem;
@@ -811,10 +942,22 @@ ${renderHead({
       padding: 0.9rem 1.1rem;
     }
     .faq-item summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
       font-weight: 650;
       cursor: pointer;
       list-style: none;
     }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.1rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary::after { content: "−"; color: var(--accent); }
     .faq-item p { margin: 0.6rem 0 0; color: var(--text-soft); font-size: 0.94rem; }
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; gap: 2rem; padding-top: 2.5rem; }
@@ -882,13 +1025,31 @@ import { googleScholar } from '@scholaricons/icons/icons';</code></pre>
       </aside>
     </section>
 
+    <div class="migration-banner" role="region" aria-label="Academicons migration">
+      <div class="migration-banner-inner">
+        <span><strong>Coming from Academicons?</strong> Keep your <code>ai ai-*</code> classes and switch in one line.</span>
+        <a href="migrate-from-academicons/">Migration guide &rarr;</a>
+      </div>
+    </div>
+
     <section class="browser" id="icons" aria-labelledby="icons-title">
       <div class="browser-head">
         <div>
           <h2 id="icons-title">Browse all ${iconCount} icons</h2>
           <p>Click an icon to copy its class, Iconify name, ESM import or SVG. Click the icon name for its dedicated page.</p>
         </div>
-        <div class="count" id="count" aria-live="polite">${iconCount} icons</div>
+        <div class="count" id="count" aria-live="polite">${Math.round(iconCount / 2)} icons (${iconCount} with square variants)</div>
+      </div>
+
+      <div class="chip-bar" role="group" aria-label="Filter by category">
+        <button type="button" class="chip-btn active" data-cat="all" aria-pressed="true">All</button>
+        <button type="button" class="chip-btn" data-cat="Identifiers & Credentials" aria-pressed="false">Identity</button>
+        <button type="button" class="chip-btn" data-cat="Research Profiles" aria-pressed="false">Profiles</button>
+        <button type="button" class="chip-btn" data-cat="Preprints & Repositories" aria-pressed="false">Repositories</button>
+        <button type="button" class="chip-btn" data-cat="Publishers & Societies" aria-pressed="false">Publishers</button>
+        <button type="button" class="chip-btn" data-cat="Open Science & Badges" aria-pressed="false">Open Science</button>
+        <button type="button" class="chip-btn" data-cat="Research Communities" aria-pressed="false">Communities</button>
+        <button type="button" class="chip-btn" data-cat="Tools & Platforms" aria-pressed="false">Tools</button>
       </div>
 
       <div class="toolbar">
@@ -899,6 +1060,7 @@ import { googleScholar } from '@scholaricons/icons/icons';</code></pre>
           </svg>
           <input type="search" id="search" placeholder="Filter ${iconCount} icons by name… (press /)" autocomplete="off" spellcheck="false" aria-label="Filter icons by name">
         </div>
+        <button type="button" class="copy-btn" id="squareToggle" aria-pressed="false">Show square variants</button>
         <div class="copy-control" role="group" aria-label="Copy format">
           <span>Copy</span>
           <button type="button" class="copy-btn active" data-format="class" aria-pressed="true">Class</button>
@@ -907,17 +1069,17 @@ import { googleScholar } from '@scholaricons/icons/icons';</code></pre>
           <button type="button" class="copy-btn" data-format="svg" aria-pressed="false">SVG</button>
         </div>
         <div class="size-control" role="group" aria-label="Icon preview size">
-          <span>Preview size</span>
+          <span>Size</span>
           <button type="button" class="size-btn" data-size="24" aria-pressed="false">24</button>
-          <button type="button" class="size-btn" data-size="36" aria-pressed="false">36</button>
+          <button type="button" class="size-btn active" data-size="36" aria-pressed="true">36</button>
           <button type="button" class="size-btn" data-size="48" aria-pressed="false">48</button>
-          <button type="button" class="size-btn active" data-size="64" aria-pressed="true">64</button>
+          <button type="button" class="size-btn" data-size="64" aria-pressed="false">64</button>
         </div>
       </div>
 
       <noscript><p>JavaScript is disabled. All ${iconCount} icons are listed below; click any icon name to view copyable HTML, ESM, SVG and Iconify snippets.</p></noscript>
 
-      <div class="grid" id="iconGrid" style="--icon-size: 64px">
+      <div class="grid hide-squares" id="iconGrid" style="--icon-size: 36px">
 ${staticGridHtml}
       </div>
       <div class="empty" id="emptyState" hidden>
@@ -963,47 +1125,49 @@ ${staticGridHtml}
 
     <section class="prose-section" id="comparison" aria-labelledby="comparison-title">
       <h2 id="comparison-title">Academic icon sets compared</h2>
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Feature</th>
-            <th>Scholaricons</th>
-            <th>Academicons</th>
-            <th>Font Awesome</th>
-            <th>Simple Icons</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Maintenance status</td>
-            <td>Active (v${escapeHtml(version)})</td>
-            <td>Inactive (Sept 2025)</td>
-            <td>Active</td>
-            <td>Active</td>
-          </tr>
-          <tr>
-            <td>Academic focus (ORCID, arXiv, Zenodo, OpenAlex)</td>
-            <td>Dedicated (${iconCount} icons)</td>
-            <td>Dedicated (frozen)</td>
-            <td>Partial (a few brands)</td>
-            <td>General brands only</td>
-          </tr>
-          <tr>
-            <td><code>ai ai-*</code> CSS compatibility</td>
-            <td>Yes (drop-in)</td>
-            <td>Yes</td>
-            <td>No</td>
-            <td>No</td>
-          </tr>
-          <tr>
-            <td>Tree-shakable ESM + Iconify JSON</td>
-            <td>Yes</td>
-            <td>No</td>
-            <td>Paid / Pro for full</td>
-            <td>Yes (SVG/ESM)</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th class="col-highlight">Scholaricons</th>
+              <th>Academicons</th>
+              <th>Font Awesome</th>
+              <th>Simple Icons</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Maintenance status</td>
+              <td class="col-highlight"><span class="chk">&#10003;</span>Active (v${escapeHtml(version)})</td>
+              <td><span class="crs">&#10005;</span>Inactive (Sept 2025)</td>
+              <td><span class="chk">&#10003;</span>Active</td>
+              <td><span class="chk">&#10003;</span>Active</td>
+            </tr>
+            <tr>
+              <td>Academic focus (ORCID, arXiv, Zenodo, OpenAlex)</td>
+              <td class="col-highlight"><span class="chk">&#10003;</span>Dedicated (${iconCount} icons)</td>
+              <td><span class="chk">&#10003;</span>Dedicated (frozen)</td>
+              <td>Partial (a few brands)</td>
+              <td><span class="crs">&#10005;</span>General brands only</td>
+            </tr>
+            <tr>
+              <td><code>ai ai-*</code> CSS compatibility</td>
+              <td class="col-highlight"><span class="chk">&#10003;</span>Drop-in</td>
+              <td><span class="chk">&#10003;</span>Yes</td>
+              <td><span class="crs">&#10005;</span>No</td>
+              <td><span class="crs">&#10005;</span>No</td>
+            </tr>
+            <tr>
+              <td>Tree-shakable ESM + Iconify JSON</td>
+              <td class="col-highlight"><span class="chk">&#10003;</span>Included</td>
+              <td><span class="crs">&#10005;</span>No</td>
+              <td>Paid / Pro for full</td>
+              <td><span class="chk">&#10003;</span>SVG / ESM</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="prose-section" id="accessibility" aria-labelledby="a11y-title">
@@ -1079,17 +1243,44 @@ ${faqHtml}
 ${renderFooter('', version)}
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top">&uarr; Top</a>
 
   <script>
     const grid = document.getElementById('iconGrid');
     const count = document.getElementById('count');
     const search = document.getElementById('search');
+    const squareToggle = document.getElementById('squareToggle');
     const emptyState = document.getElementById('emptyState');
     const toast = document.getElementById('toast');
     const cards = Array.from(grid.querySelectorAll('.icon-card'));
     let copyFormat = 'class';
+    let activeCategory = 'all';
+    let showSquares = false;
     const svgCache = new Map();
     let toastTimer = null;
+
+    function applyFilters() {
+      const query = search.value.trim().toLowerCase();
+      const forceShowSquares = showSquares || query.includes('square');
+      grid.classList.toggle('hide-squares', !forceShowSquares);
+      let visible = 0;
+      for (const card of cards) {
+        const isSquare = card.dataset.square === 'true';
+        const matchCat = activeCategory === 'all' || card.dataset.category === activeCategory;
+        const matchQuery = !query || card.dataset.name.toLowerCase().includes(query) || card.dataset.category.toLowerCase().includes(query);
+        const matchSquare = forceShowSquares || !isSquare;
+        const show = matchCat && matchQuery;
+        card.hidden = !show;
+        if (show && matchSquare) visible += 1;
+      }
+      if (!query && activeCategory === 'all' && !forceShowSquares) {
+        count.textContent = visible + ' icons (' + cards.length + ' with square variants)';
+      } else {
+        count.textContent = visible === cards.length ? cards.length + ' icons' : visible + ' of ' + cards.length + ' icons';
+      }
+      grid.hidden = visible === 0;
+      emptyState.hidden = visible !== 0;
+    }
 
     function toCamelCase(name) {
       return name.replace(/-([a-z0-9])/g, (_, ch) => ch.toUpperCase());
@@ -1147,25 +1338,76 @@ ${renderFooter('', version)}
       const hit = event.target.closest('.icon-copy-hit');
       if (!hit) return;
       const card = hit.closest('.icon-card');
-      if (card) copyIcon(card.dataset.name);
+      if (card) {
+        history.replaceState(null, '', '#' + card.dataset.name);
+        cards.forEach((c) => c.classList.toggle('is-target', c === card));
+        copyIcon(card.dataset.name);
+      }
     });
+
+    function focusHashIcon() {
+      const slug = location.hash.replace(/^#/, '');
+      if (!slug) return;
+      const card = document.getElementById(slug);
+      if (!card || !card.classList.contains('icon-card')) return;
+      if (card.dataset.square === 'true' && !showSquares) {
+        showSquares = true;
+        squareToggle.classList.add('active');
+        squareToggle.setAttribute('aria-pressed', 'true');
+        applyFilters();
+      }
+      cards.forEach((c) => c.classList.toggle('is-target', c === card));
+      card.scrollIntoView({ block: 'center' });
+    }
+    window.addEventListener('hashchange', focusHashIcon);
+    focusHashIcon();
+
+    const backToTop = document.getElementById('backToTop');
+    const navLinks = Array.from(document.querySelectorAll('.top-links a[data-nav]'));
+    const observedSections = navLinks
+      .map((a) => document.getElementById(a.dataset.nav))
+      .filter(Boolean);
+
+    function updateScrollUI() {
+      if (backToTop) backToTop.classList.toggle('show', window.scrollY > 400);
+      let currentId = observedSections[0] ? observedSections[0].id : '';
+      for (const sec of observedSections) {
+        if (sec.getBoundingClientRect().top <= 160) currentId = sec.id;
+      }
+      for (const link of navLinks) {
+        const active = link.dataset.nav === currentId;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    updateScrollUI();
 
     document.addEventListener('click', (event) => {
       const button = event.target.closest('[data-copy]');
       if (button) copyText(button.dataset.copy);
     });
 
-    search.addEventListener('input', () => {
-      const query = search.value.trim().toLowerCase();
-      let visible = 0;
-      for (const card of cards) {
-        const match = !query || card.dataset.name.toLowerCase().includes(query) || card.dataset.category.toLowerCase().includes(query);
-        card.hidden = !match;
-        if (match) visible += 1;
-      }
-      count.textContent = visible === cards.length ? cards.length + ' icons' : visible + ' of ' + cards.length + ' icons';
-      grid.hidden = visible === 0;
-      emptyState.hidden = visible !== 0;
+    search.addEventListener('input', applyFilters);
+
+    squareToggle.addEventListener('click', () => {
+      showSquares = !showSquares;
+      squareToggle.classList.toggle('active', showSquares);
+      squareToggle.setAttribute('aria-pressed', String(showSquares));
+      applyFilters();
+    });
+
+    document.querySelectorAll('.chip-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        activeCategory = button.dataset.cat;
+        document.querySelectorAll('.chip-btn').forEach((btn) => {
+          const active = btn === button;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        applyFilters();
+      });
     });
 
     document.querySelectorAll('.copy-control .copy-btn').forEach((button) => {
@@ -1441,6 +1683,7 @@ ${relatedHtml}
 ${renderFooter('../../', version)}
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top">&uarr; Top</a>
   <script>
     const toast = document.getElementById('toast');
     let toastTimer = null;
