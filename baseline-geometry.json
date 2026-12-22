@@ -1403,6 +1403,24 @@
       416
     ]
   },
+  "readcube": {
+    "adv": 448,
+    "bounds": [
+      36,
+      0,
+      412,
+      384
+    ]
+  },
+  "readcube-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "researcherid": {
     "adv": 320,
     "bounds": [

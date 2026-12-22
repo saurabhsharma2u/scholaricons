@@ -1,4 +1,4 @@
-@font-face{font-family:'ScholarIcons';font-style:normal;font-weight:400;font-display:block;src:url("../fonts/scholaricons.ttf?e6cabc3deb706e50ee89e5a7c195a91b") format("truetype"),url("../fonts/scholaricons.woff?e6cabc3deb706e50ee89e5a7c195a91b") format("woff"),url("../fonts/scholaricons.woff2?e6cabc3deb706e50ee89e5a7c195a91b") format("woff2"),url("../fonts/scholaricons.eot?e6cabc3deb706e50ee89e5a7c195a91b#iefix") format("embedded-opentype"),url("../fonts/scholaricons.svg?e6cabc3deb706e50ee89e5a7c195a91b#scholaricons") format("svg")}
+@font-face{font-family:'ScholarIcons';font-style:normal;font-weight:400;font-display:block;src:url("../fonts/scholaricons.ttf?73346a4b6593b3d0b9c11cccbe8b58cf") format("truetype"),url("../fonts/scholaricons.woff?73346a4b6593b3d0b9c11cccbe8b58cf") format("woff"),url("../fonts/scholaricons.woff2?73346a4b6593b3d0b9c11cccbe8b58cf") format("woff2"),url("../fonts/scholaricons.eot?73346a4b6593b3d0b9c11cccbe8b58cf#iefix") format("embedded-opentype"),url("../fonts/scholaricons.svg?73346a4b6593b3d0b9c11cccbe8b58cf#scholaricons") format("svg")}
 .ai{font-family:'ScholarIcons';font-weight:400;-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased;display:inline-block;font-style:normal;font-variant:normal;text-rendering:auto;line-height:1}
 .ai-lg{font-size:1.33333em;line-height:0.75em;vertical-align:-.0667em}
 .ai-xs{font-size:.75em}
@@ -223,3 +223,5 @@
 .ai-usenix-square:before{content:"\f130"}
 .ai-erc:before{content:"\f131"}
 .ai-erc-square:before{content:"\f132"}
+.ai-readcube:before{content:"\f133"}
+.ai-readcube-square:before{content:"\f134"}

@@ -156,6 +156,8 @@ export { default as pubmedSquare } from "./pubmed-square.mjs";
 export { default as pubmed } from "./pubmed.mjs";
 export { default as pubpeerSquare } from "./pubpeer-square.mjs";
 export { default as pubpeer } from "./pubpeer.mjs";
+export { default as readcubeSquare } from "./readcube-square.mjs";
+export { default as readcube } from "./readcube.mjs";
 export { default as researcheridSquare } from "./researcherid-square.mjs";
 export { default as researcherid } from "./researcherid.mjs";
 export { default as researchgateSquare } from "./researchgate-square.mjs";
