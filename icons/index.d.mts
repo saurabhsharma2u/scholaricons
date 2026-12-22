@@ -58,6 +58,8 @@ export { default as elsevierSquare } from "./elsevier-square.mjs";
 export { default as elsevier } from "./elsevier.mjs";
 export { default as ercSquare } from "./erc-square.mjs";
 export { default as erc } from "./erc.mjs";
+export { default as etisSquare } from "./etis-square.mjs";
+export { default as etis } from "./etis.mjs";
 export { default as eurographicsSquare } from "./eurographics-square.mjs";
 export { default as eurographics } from "./eurographics.mjs";
 export { default as figshareSquare } from "./figshare-square.mjs";
