@@ -1439,6 +1439,24 @@
       416
     ]
   },
+  "quarto": {
+    "adv": 448,
+    "bounds": [
+      32,
+      0,
+      416,
+      384
+    ]
+  },
+  "quarto-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "readcube": {
     "adv": 448,
     "bounds": [
