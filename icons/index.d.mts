@@ -36,6 +36,8 @@ export { default as crossrefSquare } from "./crossref-square.mjs";
 export { default as crossref } from "./crossref.mjs";
 export { default as cvSquare } from "./cv-square.mjs";
 export { default as cv } from "./cv.mjs";
+export { default as dataStewardshipWizardSquare } from "./data-stewardship-wizard-square.mjs";
+export { default as dataStewardshipWizard } from "./data-stewardship-wizard.mjs";
 export { default as dataciteSquare } from "./datacite-square.mjs";
 export { default as datacite } from "./datacite.mjs";
 export { default as dataverseSquare } from "./dataverse-square.mjs";
