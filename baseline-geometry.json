@@ -197,24 +197,6 @@
       416
     ]
   },
-  "canvas": {
-    "adv": 448,
-    "bounds": [
-      32,
-      0,
-      416,
-      384
-    ]
-  },
-  "canvas-square": {
-    "adv": 448,
-    "bounds": [
-      0,
-      -32,
-      448,
-      416
-    ]
-  },
   "ceur": {
     "adv": 512,
     "bounds": [
@@ -580,7 +562,7 @@
     "bounds": [
       65,
       0,
-      384,
+      383,
       384
     ]
   },
@@ -801,6 +783,24 @@
     ]
   },
   "inspire-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "instructure": {
+    "adv": 448,
+    "bounds": [
+      32,
+      0,
+      416,
+      384
+    ]
+  },
+  "instructure-square": {
     "adv": 448,
     "bounds": [
       0,
