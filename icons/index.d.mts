@@ -108,6 +108,8 @@ export { default as openeditionSquare } from "./openedition-square.mjs";
 export { default as openedition } from "./openedition.mjs";
 export { default as orcidSquare } from "./orcid-square.mjs";
 export { default as orcid } from "./orcid.mjs";
+export { default as orkgSquare } from "./orkg-square.mjs";
+export { default as orkg } from "./orkg.mjs";
 export { default as osfSquare } from "./osf-square.mjs";
 export { default as osf } from "./osf.mjs";
 export { default as overleafSquare } from "./overleaf-square.mjs";
