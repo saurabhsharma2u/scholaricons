@@ -62,6 +62,8 @@ export { default as eurographicsSquare } from "./eurographics-square.mjs";
 export { default as eurographics } from "./eurographics.mjs";
 export { default as figshareSquare } from "./figshare-square.mjs";
 export { default as figshare } from "./figshare.mjs";
+export { default as frontiersSquare } from "./frontiers-square.mjs";
+export { default as frontiers } from "./frontiers.mjs";
 export { default as gbifSquare } from "./gbif-square.mjs";
 export { default as gbif } from "./gbif.mjs";
 export { default as gndSquare } from "./gnd-square.mjs";
