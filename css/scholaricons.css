@@ -7,11 +7,11 @@
     font-style: normal;
     font-weight: 400;
     font-display: block;
-    src: url("../fonts/scholaricons.ttf?4a0417bf342a89357ed1aaaf3a95ee94") format("truetype"),
-url("../fonts/scholaricons.woff?4a0417bf342a89357ed1aaaf3a95ee94") format("woff"),
-url("../fonts/scholaricons.woff2?4a0417bf342a89357ed1aaaf3a95ee94") format("woff2"),
-url("../fonts/scholaricons.eot?4a0417bf342a89357ed1aaaf3a95ee94#iefix") format("embedded-opentype"),
-url("../fonts/scholaricons.svg?4a0417bf342a89357ed1aaaf3a95ee94#scholaricons") format("svg");
+    src: url("../fonts/scholaricons.ttf?ad34fe5205a5fa1a51d13b4657f0c849") format("truetype"),
+url("../fonts/scholaricons.woff?ad34fe5205a5fa1a51d13b4657f0c849") format("woff"),
+url("../fonts/scholaricons.woff2?ad34fe5205a5fa1a51d13b4657f0c849") format("woff2"),
+url("../fonts/scholaricons.eot?ad34fe5205a5fa1a51d13b4657f0c849#iefix") format("embedded-opentype"),
+url("../fonts/scholaricons.svg?ad34fe5205a5fa1a51d13b4657f0c849#scholaricons") format("svg");
 }
 
 /*
@@ -649,5 +649,11 @@ border-radius: .1em;
 }
 .ai-gbif-square:before {
   content: "\f118";
+}
+.ai-vde:before {
+  content: "\f119";
+}
+.ai-vde-square:before {
+  content: "\f11a";
 }
 
