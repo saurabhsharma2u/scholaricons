@@ -56,6 +56,8 @@ export { default as ecoevorxivSquare } from "./ecoevorxiv-square.mjs";
 export { default as ecoevorxiv } from "./ecoevorxiv.mjs";
 export { default as elsevierSquare } from "./elsevier-square.mjs";
 export { default as elsevier } from "./elsevier.mjs";
+export { default as ercSquare } from "./erc-square.mjs";
+export { default as erc } from "./erc.mjs";
 export { default as figshareSquare } from "./figshare-square.mjs";
 export { default as figshare } from "./figshare.mjs";
 export { default as gbifSquare } from "./gbif-square.mjs";
