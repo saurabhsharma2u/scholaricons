@@ -216,5 +216,7 @@
   "idiv": 61765,
   "idiv-square": 61766,
   "etis": 61767,
-  "etis-square": 61768
+  "etis-square": 61768,
+  "aps": 61769,
+  "aps-square": 61770
 }
