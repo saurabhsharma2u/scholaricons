@@ -620,6 +620,24 @@
       384
     ]
   },
+  "frontiers-loop": {
+    "adv": 448,
+    "bounds": [
+      32,
+      109,
+      416,
+      275
+    ]
+  },
+  "frontiers-loop-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "frontiers-square": {
     "adv": 448,
     "bounds": [
