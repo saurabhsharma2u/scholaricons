@@ -575,6 +575,24 @@
       416
     ]
   },
+  "frontiers": {
+    "adv": 448,
+    "bounds": [
+      65,
+      0,
+      384,
+      384
+    ]
+  },
+  "frontiers-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "gbif": {
     "adv": 448,
     "bounds": [
