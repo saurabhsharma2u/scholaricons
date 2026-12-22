@@ -90,6 +90,8 @@ export { default as isidoreSquare } from "./isidore-square.mjs";
 export { default as isidore } from "./isidore.mjs";
 export { default as isniSquare } from "./isni-square.mjs";
 export { default as isni } from "./isni.mjs";
+export { default as issnSquare } from "./issn-square.mjs";
+export { default as issn } from "./issn.mjs";
 export { default as jamaNetworkSquare } from "./jama-network-square.mjs";
 export { default as jamaNetwork } from "./jama-network.mjs";
 export { default as jstorSquare } from "./jstor-square.mjs";
