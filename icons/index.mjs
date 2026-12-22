@@ -4,6 +4,8 @@ export { default as academiaSquare } from "./academia-square.mjs";
 export { default as academia } from "./academia.mjs";
 export { default as acclaimSquare } from "./acclaim-square.mjs";
 export { default as acclaim } from "./acclaim.mjs";
+export { default as aclAnthologySquare } from "./acl-anthology-square.mjs";
+export { default as aclAnthology } from "./acl-anthology.mjs";
 export { default as acmSquare } from "./acm-square.mjs";
 export { default as acm } from "./acm.mjs";
 export { default as acmdlSquare } from "./acmdl-square.mjs";

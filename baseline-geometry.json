@@ -35,6 +35,24 @@
       416
     ]
   },
+  "acl-anthology": {
+    "adv": 448,
+    "bounds": [
+      32,
+      62,
+      416,
+      322
+    ]
+  },
+  "acl-anthology-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "acm": {
     "adv": 512,
     "bounds": [
