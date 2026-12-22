@@ -162,6 +162,8 @@ export { default as sciHubSquare } from "./sci-hub-square.mjs";
 export { default as sciHub } from "./sci-hub.mjs";
 export { default as scirateSquare } from "./scirate-square.mjs";
 export { default as scirate } from "./scirate.mjs";
+export { default as sciteSquare } from "./scite-square.mjs";
+export { default as scite } from "./scite.mjs";
 export { default as scopusSquare } from "./scopus-square.mjs";
 export { default as scopus } from "./scopus.mjs";
 export { default as seamlessAccessSquare } from "./seamless-access-square.mjs";
