@@ -1187,6 +1187,24 @@
       416
     ]
   },
+  "plantnet": {
+    "adv": 448,
+    "bounds": [
+      32,
+      77,
+      416,
+      307
+    ]
+  },
+  "plantnet-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "preregistered": {
     "adv": 512,
     "bounds": [
