@@ -76,6 +76,8 @@ export { default as isniSquare } from "./isni-square.mjs";
 export { default as isni } from "./isni.mjs";
 export { default as jstorSquare } from "./jstor-square.mjs";
 export { default as jstor } from "./jstor.mjs";
+export { default as lacunaSquare } from "./lacuna-square.mjs";
+export { default as lacuna } from "./lacuna.mjs";
 export { default as lattesSquare } from "./lattes-square.mjs";
 export { default as lattes } from "./lattes.mjs";
 export { default as mathoverflowSquare } from "./mathoverflow-square.mjs";
