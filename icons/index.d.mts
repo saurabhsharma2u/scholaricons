@@ -16,6 +16,8 @@ export { default as adsSquare } from "./ads-square.mjs";
 export { default as ads } from "./ads.mjs";
 export { default as africarxivSquare } from "./africarxiv-square.mjs";
 export { default as africarxiv } from "./africarxiv.mjs";
+export { default as apsSquare } from "./aps-square.mjs";
+export { default as aps } from "./aps.mjs";
 export { default as archiveSquare } from "./archive-square.mjs";
 export { default as archive } from "./archive.mjs";
 export { default as arxivSquare } from "./arxiv-square.mjs";
