@@ -1025,6 +1025,24 @@
       416
     ]
   },
+  "perma-cc": {
+    "adv": 448,
+    "bounds": [
+      32,
+      104,
+      416,
+      280
+    ]
+  },
+  "perma-cc-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "philpapers": {
     "adv": 512,
     "bounds": [
