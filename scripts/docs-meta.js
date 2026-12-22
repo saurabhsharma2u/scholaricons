@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Metadata for all 82 base icons (164 including -square variants) in Scholaricons.
+ * Metadata for all 110 base icons (220 including -square variants) in Scholaricons.
  * Used by scripts/build-docs.js to generate crawlable HTML, per-icon pages,
  * related-icon links, and llms-full.txt.
  */
@@ -415,6 +415,146 @@ const BASE_META = {
     name: 'Zotero',
     category: 'Tools & Platforms',
     description: 'Zotero, a free and open-source reference management tool for collecting, organizing, and citing research sources.'
+  },
+  'acl-anthology': {
+    name: 'ACL Anthology',
+    category: 'Preprints & Repositories',
+    description: 'the ACL Anthology, the open-access digital archive of papers in computational linguistics and natural language processing.'
+  },
+  'acs': {
+    name: 'ACS',
+    category: 'Publishers & Societies',
+    description: 'the American Chemical Society (ACS), a major scientific society and publisher of peer-reviewed chemistry journals.'
+  },
+  'aps': {
+    name: 'IEEE APS',
+    category: 'Publishers & Societies',
+    description: 'the IEEE Antennas and Propagation Society (APS), a professional society advancing antenna theory, propagation, and wireless engineering.'
+  },
+  'data-stewardship-wizard': {
+    name: 'Data Stewardship Wizard',
+    category: 'Tools & Platforms',
+    description: 'Data Stewardship Wizard, an open-source tool for creating FAIR data management plans.'
+  },
+  'ecoevorxiv': {
+    name: 'EcoEvoRxiv',
+    category: 'Preprints & Repositories',
+    description: 'EcoEvoRxiv, a free preprint service for ecology, evolution, and conservation research.'
+  },
+  'erc': {
+    name: 'ERC',
+    category: 'Publishers & Societies',
+    description: 'the European Research Council (ERC), the premier European funding organization for frontier research.'
+  },
+  'etis': {
+    name: 'ETIS',
+    category: 'Research Profiles',
+    description: 'ETIS, the Estonian Research Information System for researchers, projects, and scholarly publications.'
+  },
+  'eurographics': {
+    name: 'Eurographics',
+    category: 'Publishers & Societies',
+    description: 'Eurographics, the European Association for Computer Graphics.'
+  },
+  'frontiers': {
+    name: 'Frontiers',
+    category: 'Publishers & Societies',
+    description: 'Frontiers, an open-access academic publisher of peer-reviewed scientific journals.'
+  },
+  'gbif': {
+    name: 'GBIF',
+    category: 'Preprints & Repositories',
+    description: 'the Global Biodiversity Information Facility (GBIF), an international open-data network providing biodiversity data.'
+  },
+  'gnd': {
+    name: 'GND',
+    category: 'Identifiers & Credentials',
+    description: 'the Integrated Authority File (GND), the German authority file for organizing bibliographic and scholarly entities.'
+  },
+  'idiv': {
+    name: 'iDiv',
+    category: 'Research Communities',
+    description: 'the German Centre for Integrative Biodiversity Research (iDiv), a collaborative research center studying biodiversity.'
+  },
+  'instructure': {
+    name: 'Instructure',
+    category: 'Tools & Platforms',
+    description: 'Instructure, the educational technology company behind the Canvas learning management system.'
+  },
+  'issn': {
+    name: 'ISSN',
+    category: 'Identifiers & Credentials',
+    description: 'the International Standard Serial Number (ISSN), a persistent identifier for serial publications and journals.'
+  },
+  'jama-network': {
+    name: 'JAMA Network',
+    category: 'Publishers & Societies',
+    description: 'the JAMA Network, the family of peer-reviewed medical journals published by the American Medical Association.'
+  },
+  'lacuna': {
+    name: 'Lacuna',
+    category: 'Preprints & Repositories',
+    description: 'Lacuna, a scholarly archive and research platform.'
+  },
+  'mathscinet': {
+    name: 'MathSciNet',
+    category: 'Research Profiles',
+    description: 'MathSciNet, the American Mathematical Society database of reviews, abstracts, and bibliographic data for mathematical research.'
+  },
+  'openreview': {
+    name: 'OpenReview',
+    category: 'Preprints & Repositories',
+    description: 'OpenReview, an open peer-review platform for scientific conferences and journals.'
+  },
+  'orkg': {
+    name: 'ORKG',
+    category: 'Tools & Platforms',
+    description: 'the Open Research Knowledge Graph (ORKG), a structured scholarly knowledge platform for comparing research contributions.'
+  },
+  'perma-cc': {
+    name: 'Perma.cc',
+    category: 'Tools & Platforms',
+    description: 'Perma.cc, a web archiving service developed by the Harvard Library Innovation Lab to prevent link rot in scholarly citations.'
+  },
+  'plantnet': {
+    name: 'Pl@ntNet',
+    category: 'Research Communities',
+    description: 'Pl@ntNet, a citizen-science platform for identifying plant species from photographs and collecting biodiversity observations.'
+  },
+  'quarto': {
+    name: 'Quarto',
+    category: 'Tools & Platforms',
+    description: 'Quarto, an open-source scientific and technical publishing system built on Pandoc.'
+  },
+  'readcube': {
+    name: 'ReadCube',
+    category: 'Tools & Platforms',
+    description: 'ReadCube, a reference manager and PDF reading platform for academic researchers.'
+  },
+  'sciprofiles': {
+    name: 'SciProfiles',
+    category: 'Research Profiles',
+    description: 'SciProfiles, an academic social network and researcher profile platform operated by MDPI.'
+  },
+  'scite': {
+    name: 'scite',
+    category: 'Tools & Platforms',
+    description: 'scite, a research platform providing smart citations that classify how scientific articles cite one another.'
+  },
+  'seamless-access': {
+    name: 'SeamlessAccess',
+    category: 'Identifiers & Credentials',
+    description: 'SeamlessAccess, a service enabling federated single sign-on access to scholarly resources and publisher platforms.'
+  },
+  'usenix': {
+    name: 'USENIX',
+    category: 'Publishers & Societies',
+    description: 'USENIX, the Advanced Computing Systems Association hosting open-access systems and security conferences.'
+  },
+  'vde': {
+    name: 'VDE',
+    category: 'Publishers & Societies',
+    description: 'VDE, the German Association for Electrical, Electronic & Information Technologies.'
   }
 };
 

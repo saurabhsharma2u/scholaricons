@@ -1,7 +1,7 @@
 {
   "name": "@scholaricons/icons",
-  "version": "1.0.1",
-  "description": "Open-source academic icon font and tree-shakable SVG set with 164 icons (ORCID, Google Scholar, arXiv, Zenodo, OSF). Maintained successor to Academicons.",
+  "version": "1.0.2",
+  "description": "Open-source academic icon font and tree-shakable SVG set with 220 icons (ORCID, Google Scholar, arXiv, Zenodo, OSF). Maintained successor to Academicons.",
   "main": "css/scholaricons.css",
   "exports": {
     ".": "./css/scholaricons.css",

@@ -6,7 +6,7 @@
 [![License: OFL-1.1 AND MIT](https://img.shields.io/badge/license-OFL--1.1%20%26%20MIT-blue.svg)](LICENSE)
 [![CI](https://github.com/saurabhsharma2u/scholaricons/actions/workflows/build-icons.yml/badge.svg)](https://github.com/saurabhsharma2u/scholaricons/actions/workflows/build-icons.yml)
 
-Open-source icon font and tree-shakable SVG set with 164 icons for academic and scholarly websites: ORCID, Google Scholar, arXiv, Zenodo, OSF, OpenAlex, Wikidata and more. A maintained successor to [Academicons](https://github.com/jpswalsh/academicons) (inactive since September 2025), keeping the same `ai ai-*` CSS class names for drop-in compatibility.
+Open-source icon font and tree-shakable SVG set with 220 icons for academic and scholarly websites: ORCID, Google Scholar, arXiv, Zenodo, OSF, OpenAlex, Wikidata and more. A maintained successor to [Academicons](https://github.com/jpswalsh/academicons) (inactive since September 2025), keeping the same `ai ai-*` CSS class names for drop-in compatibility.
 
 [Website & icon browser](https://saurabh.app/scholaricons/) · [Migration guide](https://saurabh.app/scholaricons/migrate-from-academicons/) · [Changelog](https://saurabh.app/scholaricons/changelog/) · [npm](https://www.npmjs.com/package/@scholaricons/icons) · [jsDelivr](https://www.jsdelivr.com/package/npm/@scholaricons/icons)
 
@@ -29,7 +29,7 @@ npm install @scholaricons/icons
 Load the stylesheet directly from [jsDelivr](https://www.jsdelivr.com/package/npm/@scholaricons/icons):
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@scholaricons/icons@1.0.1/css/scholaricons.min.css"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@scholaricons/icons@1.0.2/css/scholaricons.min.css"/>
 ```
 
 The font files resolve relative to the stylesheet, so no extra configuration is needed. Pin the version (as above) for stable builds, or use `@scholaricons/icons@latest` to follow the latest release.

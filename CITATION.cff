@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use Scholaricons, please cite it as below."
 title: "Scholaricons"
 type: software
-version: "1.0.1"
-date-released: "2026-12-17"
+version: "1.0.2"
+date-released: "2026-12-23"
 license:
   - OFL-1.1
   - MIT
