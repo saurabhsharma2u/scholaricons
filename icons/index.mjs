@@ -180,6 +180,8 @@ export { default as ssrnSquare } from "./ssrn-square.mjs";
 export { default as ssrn } from "./ssrn.mjs";
 export { default as stackoverflowSquare } from "./stackoverflow-square.mjs";
 export { default as stackoverflow } from "./stackoverflow.mjs";
+export { default as usenixSquare } from "./usenix-square.mjs";
+export { default as usenix } from "./usenix.mjs";
 export { default as vdeSquare } from "./vde-square.mjs";
 export { default as vde } from "./vde.mjs";
 export { default as viafSquare } from "./viaf-square.mjs";
