@@ -10,6 +10,8 @@ export { default as acmSquare } from "./acm-square.mjs";
 export { default as acm } from "./acm.mjs";
 export { default as acmdlSquare } from "./acmdl-square.mjs";
 export { default as acmdl } from "./acmdl.mjs";
+export { default as acsSquare } from "./acs-square.mjs";
+export { default as acs } from "./acs.mjs";
 export { default as adsSquare } from "./ads-square.mjs";
 export { default as ads } from "./ads.mjs";
 export { default as africarxivSquare } from "./africarxiv-square.mjs";
