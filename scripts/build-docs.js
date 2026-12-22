@@ -6,7 +6,7 @@ const { getIconMeta } = require('./docs-meta');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE_ORIGIN = 'https://saurabh.app/scholaricons';
-const LAST_MOD = '2026-12-17';
+const LAST_MOD = '2026-12-23';
 
 function parseArgs(argv) {
   const args = { out: path.join(ROOT, '_site'), homeOnly: false, copyAssets: false };
@@ -83,7 +83,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How do I install Scholaricons?',
-    a: 'Run pnpm add @scholaricons/icons (or npm install @scholaricons/icons), or load the stylesheet from jsDelivr: https://cdn.jsdelivr.net/npm/@scholaricons/icons@1.0.1/css/scholaricons.min.css.'
+    a: 'Run pnpm add @scholaricons/icons (or npm install @scholaricons/icons), or load the stylesheet from jsDelivr: https://cdn.jsdelivr.net/npm/@scholaricons/icons@1.0.2/css/scholaricons.min.css.'
   },
   {
     q: 'How do I use an ORCID icon on my website?',
@@ -99,7 +99,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How many icons does it include?',
-    a: 'Version 1.0.1 includes 164 icons (82 base icons and their -square variants).'
+    a: 'Version 1.0.2 includes 220 icons (110 base icons and their -square variants).'
   },
   {
     q: 'Is Scholaricons affiliated with Academicons?',
@@ -1228,7 +1228,7 @@ ${faqHtml}
       <div class="two-col">
         <div class="card-panel">
           <h3 style="margin-top:0">v${escapeHtml(version)} (${LAST_MOD})</h3>
-          <p>Credited Katja Bercic alongside James Walsh, shipped <code>LICENSE-MIT</code> in the npm package, and updated SVGO precision and build metadata.</p>
+          <p>Added 56 new icons (28 base icons and their <code>-square</code> variants, bringing the total to 220), clarified cross-origin sprite and Iconify usage, and bumped CI Python dependencies.</p>
           <p><a href="changelog/">View full changelog</a></p>
         </div>
         <div class="card-panel">
@@ -1839,6 +1839,16 @@ ${renderHeader('../', version)}
 
     <h1 style="font-size:2.1rem;letter-spacing:-0.03em;margin:0.5rem 0 0.75rem">Changelog</h1>
     <p style="color:var(--text-soft)">Release history for <code>@scholaricons/icons</code>.</p>
+
+    <article class="card-panel" id="v1.0.2" style="margin-top:1.5rem">
+      <h2 style="margin-top:0">v1.0.2 <span style="font-weight:400;color:var(--muted);font-size:0.95rem">— 2026-12-23</span></h2>
+      <ul>
+        <li>Added 56 new icons (28 base icons and their <code>-square</code> variants, bringing the total to 220 icons; codepoints <code>U+F113–U+F14A</code>): ACL Anthology, Lacuna, GBIF, VDE, SeamlessAccess, MathSciNet, ORKG, Perma.cc, EcoEvoRxiv, OpenReview, Data Stewardship Wizard, ACS, scite, GND, USENIX, ERC, ReadCube, Pl@ntNet, SciProfiles, Eurographics, Quarto, Instructure, JAMA Network, ISSN, Frontiers, iDiv, ETIS, and IEEE APS.</li>
+        <li>Clarified cross-origin <code>sprite.svg</code> and Iconify JSON usage notes in the README and refreshed workflow action pin comments.</li>
+        <li>Bumped CI Python parity dependencies (<code>fonttools</code> to <code>4.69.1</code>, <code>pillow</code> to <code>13.0.0</code>).</li>
+        <li>Updated docs metadata, icon counts, CDN examples, and citation metadata to <code>1.0.2</code>.</li>
+      </ul>
+    </article>
 
     <article class="card-panel" id="v1.0.1" style="margin-top:1.5rem">
       <h2 style="margin-top:0">v1.0.1 <span style="font-weight:400;color:var(--muted);font-size:0.95rem">— 2026-12-17</span></h2>
