@@ -52,6 +52,8 @@ export { default as elsevierSquare } from "./elsevier-square.mjs";
 export { default as elsevier } from "./elsevier.mjs";
 export { default as figshareSquare } from "./figshare-square.mjs";
 export { default as figshare } from "./figshare.mjs";
+export { default as gbifSquare } from "./gbif-square.mjs";
+export { default as gbif } from "./gbif.mjs";
 export { default as googleScholarSquare } from "./google-scholar-square.mjs";
 export { default as googleScholar } from "./google-scholar.mjs";
 export { default as halSquare } from "./hal-square.mjs";
