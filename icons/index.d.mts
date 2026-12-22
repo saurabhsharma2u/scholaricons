@@ -84,6 +84,8 @@ export { default as inpnSquare } from "./inpn-square.mjs";
 export { default as inpn } from "./inpn.mjs";
 export { default as inspireSquare } from "./inspire-square.mjs";
 export { default as inspire } from "./inspire.mjs";
+export { default as instructureSquare } from "./instructure-square.mjs";
+export { default as instructure } from "./instructure.mjs";
 export { default as isidoreSquare } from "./isidore-square.mjs";
 export { default as isidore } from "./isidore.mjs";
 export { default as isniSquare } from "./isni-square.mjs";

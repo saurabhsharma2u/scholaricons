@@ -755,6 +755,24 @@
       416
     ]
   },
+  "instructure": {
+    "adv": 448,
+    "bounds": [
+      32,
+      0,
+      416,
+      384
+    ]
+  },
+  "instructure-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "isidore": {
     "adv": 448,
     "bounds": [
