@@ -7,11 +7,11 @@
     font-style: normal;
     font-weight: 400;
     font-display: block;
-    src: url("../fonts/scholaricons.ttf?18453e02ea790fb4772e04323be28b8c") format("truetype"),
-url("../fonts/scholaricons.woff?18453e02ea790fb4772e04323be28b8c") format("woff"),
-url("../fonts/scholaricons.woff2?18453e02ea790fb4772e04323be28b8c") format("woff2"),
-url("../fonts/scholaricons.eot?18453e02ea790fb4772e04323be28b8c#iefix") format("embedded-opentype"),
-url("../fonts/scholaricons.svg?18453e02ea790fb4772e04323be28b8c#scholaricons") format("svg");
+    src: url("../fonts/scholaricons.ttf?48748f1b05b8c58486e3cee88dcb5aa6") format("truetype"),
+url("../fonts/scholaricons.woff?48748f1b05b8c58486e3cee88dcb5aa6") format("woff"),
+url("../fonts/scholaricons.woff2?48748f1b05b8c58486e3cee88dcb5aa6") format("woff2"),
+url("../fonts/scholaricons.eot?48748f1b05b8c58486e3cee88dcb5aa6#iefix") format("embedded-opentype"),
+url("../fonts/scholaricons.svg?48748f1b05b8c58486e3cee88dcb5aa6#scholaricons") format("svg");
 }
 
 /*
@@ -667,5 +667,11 @@ border-radius: .1em;
 }
 .ai-mathscinet-square:before {
   content: "\f11e";
+}
+.ai-orkg:before {
+  content: "\f11f";
+}
+.ai-orkg-square:before {
+  content: "\f120";
 }
 
