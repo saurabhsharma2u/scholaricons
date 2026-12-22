@@ -1349,6 +1349,24 @@
       416
     ]
   },
+  "seamless-access": {
+    "adv": 448,
+    "bounds": [
+      32,
+      5,
+      416,
+      378
+    ]
+  },
+  "seamless-access-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "semantic-scholar": {
     "adv": 512,
     "bounds": [
