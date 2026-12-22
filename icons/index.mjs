@@ -150,6 +150,8 @@ export { default as scirateSquare } from "./scirate-square.mjs";
 export { default as scirate } from "./scirate.mjs";
 export { default as scopusSquare } from "./scopus-square.mjs";
 export { default as scopus } from "./scopus.mjs";
+export { default as seamlessAccessSquare } from "./seamless-access-square.mjs";
+export { default as seamlessAccess } from "./seamless-access.mjs";
 export { default as semanticScholarSquare } from "./semantic-scholar-square.mjs";
 export { default as semanticScholar } from "./semantic-scholar.mjs";
 export { default as softwareHeritageSquare } from "./software-heritage-square.mjs";
