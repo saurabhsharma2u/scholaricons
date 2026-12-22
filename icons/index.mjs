@@ -114,6 +114,8 @@ export { default as osfSquare } from "./osf-square.mjs";
 export { default as osf } from "./osf.mjs";
 export { default as overleafSquare } from "./overleaf-square.mjs";
 export { default as overleaf } from "./overleaf.mjs";
+export { default as permaCcSquare } from "./perma-cc-square.mjs";
+export { default as permaCc } from "./perma-cc.mjs";
 export { default as philpapersSquare } from "./philpapers-square.mjs";
 export { default as philpapers } from "./philpapers.mjs";
 export { default as piazzaSquare } from "./piazza-square.mjs";
