@@ -87,7 +87,7 @@ TypeScript declarations ship alongside every module.
 
 ### Raw SVG / sprite
 
-Raw SVGs are available under `@scholaricons/icons/svg/<name>.svg`, and `sprite.svg` contains every icon as a `<symbol id="ai-<name>">`:
+Raw SVGs are available under `@scholaricons/icons/svg/<name>.svg`, and `sprite.svg` contains every icon as a `<symbol id="ai-<name>">`. Self-host `sprite.svg` on the same origin as your page:
 
 ```html
 <svg aria-hidden="true" width="24" height="24">
@@ -95,13 +95,7 @@ Raw SVGs are available under `@scholaricons/icons/svg/<name>.svg`, and `sprite.s
 </svg>
 ```
 
-Both the sprite and individual SVGs are also available from jsDelivr:
-
-```html
-<svg aria-hidden="true" width="24" height="24">
-  <use href="https://cdn.jsdelivr.net/npm/@scholaricons/icons@1.0.1/sprite.svg#ai-orcid"></use>
-</svg>
-```
+> **Important:** `<use>` cannot load a cross-origin sprite. Browsers enforce same-origin rules on `<use href="https://...">`, so referencing `sprite.svg` from jsDelivr will silently render nothing. Either self-host `sprite.svg`, or fetch it and inject it into the DOM. CDN users should use the [stylesheet](#cdn-jsdelivr) or an inline SVG (from the per-icon ESM/raw SVG API) instead.
 
 ### Iconify JSON
 
@@ -110,6 +104,20 @@ An Iconify JSON collection (`iconify.json`) is shipped with prefix `scholaricons
 ```js
 import scholaricons from '@scholaricons/icons/iconify.json' with { type: 'json' };
 ```
+
+> **Note:** Import attributes (`with { type: 'json' }`) still emit an `ExperimentalWarning` in some Node LTS versions and are not supported by every bundler. Use `readFileSync` + `JSON.parse`, or let your bundler import JSON natively:
+>
+> ```js
+> import { readFileSync } from 'node:fs';
+> const scholaricons = JSON.parse(
+>   readFileSync('node_modules/@scholaricons/icons/iconify.json', 'utf8')
+> );
+> ```
+>
+> ```js
+> // Bundler-native JSON import (e.g. Vite, webpack, esbuild)
+> import scholaricons from '@scholaricons/icons/iconify.json';
+> ```
 
 All generated surfaces (`css/`, `fonts/`, `icons/`, `sprite.svg`, `iconify.json`) are committed and verified against a fresh build in CI.
 
