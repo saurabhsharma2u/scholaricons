@@ -48,6 +48,8 @@ export { default as doiSquare } from "./doi-square.mjs";
 export { default as doi } from "./doi.mjs";
 export { default as dryadSquare } from "./dryad-square.mjs";
 export { default as dryad } from "./dryad.mjs";
+export { default as ecoevorxivSquare } from "./ecoevorxiv-square.mjs";
+export { default as ecoevorxiv } from "./ecoevorxiv.mjs";
 export { default as elsevierSquare } from "./elsevier-square.mjs";
 export { default as elsevier } from "./elsevier.mjs";
 export { default as figshareSquare } from "./figshare-square.mjs";
