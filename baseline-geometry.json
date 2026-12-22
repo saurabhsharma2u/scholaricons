@@ -809,6 +809,24 @@
       416
     ]
   },
+  "jama-network": {
+    "adv": 448,
+    "bounds": [
+      32,
+      170,
+      416,
+      214
+    ]
+  },
+  "jama-network-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "jstor": {
     "adv": 320,
     "bounds": [
