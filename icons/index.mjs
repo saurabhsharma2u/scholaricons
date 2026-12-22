@@ -22,6 +22,8 @@ export { default as arxivSquare } from "./arxiv-square.mjs";
 export { default as arxiv } from "./arxiv.mjs";
 export { default as biorxivSquare } from "./biorxiv-square.mjs";
 export { default as biorxiv } from "./biorxiv.mjs";
+export { default as canvasSquare } from "./canvas-square.mjs";
+export { default as canvas } from "./canvas.mjs";
 export { default as ceurSquare } from "./ceur-square.mjs";
 export { default as ceur } from "./ceur.mjs";
 export { default as cienciaVitaeSquare } from "./ciencia-vitae-square.mjs";
