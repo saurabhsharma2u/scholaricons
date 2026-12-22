@@ -971,6 +971,24 @@
       416
     ]
   },
+  "openreview": {
+    "adv": 448,
+    "bounds": [
+      32,
+      15,
+      416,
+      369
+    ]
+  },
+  "openreview-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "orcid": {
     "adv": 512,
     "bounds": [
