@@ -755,6 +755,24 @@
       416
     ]
   },
+  "mathscinet": {
+    "adv": 448,
+    "bounds": [
+      52,
+      0,
+      396,
+      383
+    ]
+  },
+  "mathscinet-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "mendeley": {
     "adv": 512,
     "bounds": [
