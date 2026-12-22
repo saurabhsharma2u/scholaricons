@@ -35,6 +35,24 @@
       416
     ]
   },
+  "acl-anthology": {
+    "adv": 448,
+    "bounds": [
+      32,
+      62,
+      416,
+      322
+    ]
+  },
+  "acl-anthology-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "acm": {
     "adv": 512,
     "bounds": [
@@ -71,6 +89,24 @@
       416
     ]
   },
+  "acs": {
+    "adv": 448,
+    "bounds": [
+      32,
+      0,
+      416,
+      384
+    ]
+  },
+  "acs-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "ads": {
     "adv": 512,
     "bounds": [
@@ -99,6 +135,24 @@
     ]
   },
   "africarxiv-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "aps": {
+    "adv": 448,
+    "bounds": [
+      32,
+      124,
+      416,
+      260
+    ]
+  },
+  "aps-square": {
     "adv": 448,
     "bounds": [
       0,
@@ -305,6 +359,24 @@
       416
     ]
   },
+  "data-stewardship-wizard": {
+    "adv": 448,
+    "bounds": [
+      32,
+      47,
+      416,
+      335
+    ]
+  },
+  "data-stewardship-wizard-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "datacite": {
     "adv": 512,
     "bounds": [
@@ -413,6 +485,24 @@
       416
     ]
   },
+  "ecoevorxiv": {
+    "adv": 448,
+    "bounds": [
+      32,
+      40,
+      408,
+      344
+    ]
+  },
+  "ecoevorxiv-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "elsevier": {
     "adv": 320,
     "bounds": [
@@ -431,6 +521,60 @@
       416
     ]
   },
+  "erc": {
+    "adv": 448,
+    "bounds": [
+      34,
+      0,
+      414,
+      384
+    ]
+  },
+  "erc-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "etis": {
+    "adv": 448,
+    "bounds": [
+      32,
+      123,
+      416,
+      261
+    ]
+  },
+  "etis-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "eurographics": {
+    "adv": 448,
+    "bounds": [
+      32,
+      73,
+      416,
+      311
+    ]
+  },
+  "eurographics-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "figshare": {
     "adv": 512,
     "bounds": [
@@ -441,6 +585,60 @@
     ]
   },
   "figshare-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "frontiers": {
+    "adv": 448,
+    "bounds": [
+      65,
+      0,
+      383,
+      384
+    ]
+  },
+  "frontiers-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "gbif": {
+    "adv": 448,
+    "bounds": [
+      32,
+      4,
+      416,
+      379
+    ]
+  },
+  "gbif-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "gnd": {
+    "adv": 448,
+    "bounds": [
+      58,
+      0,
+      390,
+      384
+    ]
+  },
+  "gnd-square": {
     "adv": 448,
     "bounds": [
       0,
@@ -513,6 +711,24 @@
     ]
   },
   "ideas-repec-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "idiv": {
+    "adv": 448,
+    "bounds": [
+      32,
+      128,
+      416,
+      256
+    ]
+  },
+  "idiv-square": {
     "adv": 448,
     "bounds": [
       0,
@@ -611,6 +827,24 @@
       416
     ]
   },
+  "instructure": {
+    "adv": 448,
+    "bounds": [
+      32,
+      0,
+      416,
+      384
+    ]
+  },
+  "instructure-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "isidore": {
     "adv": 448,
     "bounds": [
@@ -647,6 +881,42 @@
       416
     ]
   },
+  "issn": {
+    "adv": 448,
+    "bounds": [
+      32,
+      0,
+      416,
+      384
+    ]
+  },
+  "issn-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "jama-network": {
+    "adv": 448,
+    "bounds": [
+      32,
+      170,
+      416,
+      214
+    ]
+  },
+  "jama-network-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "jstor": {
     "adv": 320,
     "bounds": [
@@ -657,6 +927,24 @@
     ]
   },
   "jstor-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "lacuna": {
+    "adv": 448,
+    "bounds": [
+      73,
+      0,
+      375,
+      384
+    ]
+  },
+  "lacuna-square": {
     "adv": 448,
     "bounds": [
       0,
@@ -693,6 +981,24 @@
     ]
   },
   "mathoverflow-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "mathscinet": {
+    "adv": 448,
+    "bounds": [
+      52,
+      0,
+      396,
+      383
+    ]
+  },
+  "mathscinet-square": {
     "adv": 448,
     "bounds": [
       0,
@@ -881,6 +1187,24 @@
       416
     ]
   },
+  "openreview": {
+    "adv": 448,
+    "bounds": [
+      32,
+      15,
+      416,
+      369
+    ]
+  },
+  "openreview-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "orcid": {
     "adv": 512,
     "bounds": [
@@ -891,6 +1215,24 @@
     ]
   },
   "orcid-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "orkg": {
+    "adv": 448,
+    "bounds": [
+      53,
+      0,
+      394,
+      384
+    ]
+  },
+  "orkg-square": {
     "adv": 448,
     "bounds": [
       0,
@@ -935,6 +1277,24 @@
       416
     ]
   },
+  "perma-cc": {
+    "adv": 448,
+    "bounds": [
+      32,
+      104,
+      416,
+      280
+    ]
+  },
+  "perma-cc-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "philpapers": {
     "adv": 512,
     "bounds": [
@@ -963,6 +1323,24 @@
     ]
   },
   "piazza-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "plantnet": {
+    "adv": 448,
+    "bounds": [
+      32,
+      77,
+      416,
+      307
+    ]
+  },
+  "plantnet-square": {
     "adv": 448,
     "bounds": [
       0,
@@ -1187,6 +1565,42 @@
       416
     ]
   },
+  "quarto": {
+    "adv": 448,
+    "bounds": [
+      32,
+      0,
+      416,
+      384
+    ]
+  },
+  "quarto-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "readcube": {
+    "adv": 448,
+    "bounds": [
+      36,
+      0,
+      412,
+      384
+    ]
+  },
+  "readcube-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "researcherid": {
     "adv": 320,
     "bounds": [
@@ -1259,6 +1673,24 @@
       416
     ]
   },
+  "sciprofiles": {
+    "adv": 448,
+    "bounds": [
+      32,
+      120,
+      416,
+      265
+    ]
+  },
+  "sciprofiles-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "scirate": {
     "adv": 512,
     "bounds": [
@@ -1277,6 +1709,24 @@
       416
     ]
   },
+  "scite": {
+    "adv": 448,
+    "bounds": [
+      32,
+      132,
+      416,
+      252
+    ]
+  },
+  "scite-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "scopus": {
     "adv": 512,
     "bounds": [
@@ -1287,6 +1737,24 @@
     ]
   },
   "scopus-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "seamless-access": {
+    "adv": 448,
+    "bounds": [
+      32,
+      5,
+      416,
+      378
+    ]
+  },
+  "seamless-access-square": {
     "adv": 448,
     "bounds": [
       0,
@@ -1377,6 +1845,42 @@
     ]
   },
   "stackoverflow-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "usenix": {
+    "adv": 448,
+    "bounds": [
+      94,
+      0,
+      354,
+      384
+    ]
+  },
+  "usenix-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "vde": {
+    "adv": 448,
+    "bounds": [
+      32,
+      36,
+      416,
+      348
+    ]
+  },
+  "vde-square": {
     "adv": 448,
     "bounds": [
       0,
