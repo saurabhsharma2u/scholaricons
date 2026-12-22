@@ -521,6 +521,24 @@
       416
     ]
   },
+  "eurographics": {
+    "adv": 448,
+    "bounds": [
+      32,
+      73,
+      416,
+      311
+    ]
+  },
+  "eurographics-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "figshare": {
     "adv": 512,
     "bounds": [
