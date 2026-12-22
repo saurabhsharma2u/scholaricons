@@ -76,6 +76,8 @@ export { default as hypothesisSquare } from "./hypothesis-square.mjs";
 export { default as hypothesis } from "./hypothesis.mjs";
 export { default as ideasRepecSquare } from "./ideas-repec-square.mjs";
 export { default as ideasRepec } from "./ideas-repec.mjs";
+export { default as idivSquare } from "./idiv-square.mjs";
+export { default as idiv } from "./idiv.mjs";
 export { default as ieeeSquare } from "./ieee-square.mjs";
 export { default as ieee } from "./ieee.mjs";
 export { default as impactstorySquare } from "./impactstory-square.mjs";
