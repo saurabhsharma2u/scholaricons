@@ -539,6 +539,24 @@
       416
     ]
   },
+  "gnd": {
+    "adv": 448,
+    "bounds": [
+      58,
+      0,
+      390,
+      384
+    ]
+  },
+  "gnd-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "google-scholar": {
     "adv": 384,
     "bounds": [
