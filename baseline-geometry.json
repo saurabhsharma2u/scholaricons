@@ -467,6 +467,24 @@
       416
     ]
   },
+  "gbif": {
+    "adv": 448,
+    "bounds": [
+      32,
+      4,
+      416,
+      379
+    ]
+  },
+  "gbif-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "google-scholar": {
     "adv": 384,
     "bounds": [
