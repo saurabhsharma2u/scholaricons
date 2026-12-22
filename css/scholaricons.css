@@ -7,11 +7,11 @@
     font-style: normal;
     font-weight: 400;
     font-display: block;
-    src: url("../fonts/scholaricons.ttf?4a0417bf342a89357ed1aaaf3a95ee94") format("truetype"),
-url("../fonts/scholaricons.woff?4a0417bf342a89357ed1aaaf3a95ee94") format("woff"),
-url("../fonts/scholaricons.woff2?4a0417bf342a89357ed1aaaf3a95ee94") format("woff2"),
-url("../fonts/scholaricons.eot?4a0417bf342a89357ed1aaaf3a95ee94#iefix") format("embedded-opentype"),
-url("../fonts/scholaricons.svg?4a0417bf342a89357ed1aaaf3a95ee94#scholaricons") format("svg");
+    src: url("../fonts/scholaricons.ttf?426864646be901608eec33fb8b094d2d") format("truetype"),
+url("../fonts/scholaricons.woff?426864646be901608eec33fb8b094d2d") format("woff"),
+url("../fonts/scholaricons.woff2?426864646be901608eec33fb8b094d2d") format("woff2"),
+url("../fonts/scholaricons.eot?426864646be901608eec33fb8b094d2d#iefix") format("embedded-opentype"),
+url("../fonts/scholaricons.svg?426864646be901608eec33fb8b094d2d#scholaricons") format("svg");
 }
 
 /*
@@ -649,5 +649,119 @@ border-radius: .1em;
 }
 .ai-gbif-square:before {
   content: "\f118";
+}
+.ai-vde:before {
+  content: "\f119";
+}
+.ai-vde-square:before {
+  content: "\f11a";
+}
+.ai-seamless-access:before {
+  content: "\f11b";
+}
+.ai-seamless-access-square:before {
+  content: "\f11c";
+}
+.ai-mathscinet:before {
+  content: "\f11d";
+}
+.ai-mathscinet-square:before {
+  content: "\f11e";
+}
+.ai-orkg:before {
+  content: "\f11f";
+}
+.ai-orkg-square:before {
+  content: "\f120";
+}
+.ai-perma-cc:before {
+  content: "\f121";
+}
+.ai-perma-cc-square:before {
+  content: "\f122";
+}
+.ai-ecoevorxiv:before {
+  content: "\f123";
+}
+.ai-ecoevorxiv-square:before {
+  content: "\f124";
+}
+.ai-openreview:before {
+  content: "\f125";
+}
+.ai-openreview-square:before {
+  content: "\f126";
+}
+.ai-data-stewardship-wizard:before {
+  content: "\f127";
+}
+.ai-data-stewardship-wizard-square:before {
+  content: "\f128";
+}
+.ai-acs:before {
+  content: "\f129";
+}
+.ai-acs-square:before {
+  content: "\f12a";
+}
+.ai-scite:before {
+  content: "\f12b";
+}
+.ai-scite-square:before {
+  content: "\f12c";
+}
+.ai-gnd:before {
+  content: "\f12d";
+}
+.ai-gnd-square:before {
+  content: "\f12e";
+}
+.ai-usenix:before {
+  content: "\f12f";
+}
+.ai-usenix-square:before {
+  content: "\f130";
+}
+.ai-erc:before {
+  content: "\f131";
+}
+.ai-erc-square:before {
+  content: "\f132";
+}
+.ai-readcube:before {
+  content: "\f133";
+}
+.ai-readcube-square:before {
+  content: "\f134";
+}
+.ai-plantnet:before {
+  content: "\f135";
+}
+.ai-plantnet-square:before {
+  content: "\f136";
+}
+.ai-sciprofiles:before {
+  content: "\f137";
+}
+.ai-sciprofiles-square:before {
+  content: "\f138";
+}
+.ai-eurographics:before {
+  content: "\f139";
+}
+.ai-eurographics-square:before {
+  content: "\f13a";
+}
+.ai-quarto:before {
+  content: "\f13b";
+}
+.ai-quarto-square:before {
+  content: "\f13c";
+}
+.ai-instructure:before {
+  content: "\f13d";
+}
+.ai-instructure-square:before {
+  content: "\f13e";
 }
 

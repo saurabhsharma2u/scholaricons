@@ -24,7 +24,7 @@ Private Use Area (PUA). Codepoints are allocated in one of two ranges:
 
 ## Current high-water mark
 
-The highest codepoint allocated so far is **`U+F118`** *(decimal 61720)*,
+The highest codepoint allocated so far is **`U+F13E`** *(decimal 61758)*,
 assigned to the new icons added after the fantasticon pipeline migration:
 
 | Icon class | Codepoint |
@@ -53,9 +53,47 @@ assigned to the new icons added after the fantasticon pipeline migration:
 | `ai-lacuna-square`                    | `U+F116` |
 | `ai-gbif`                             | `U+F117` |
 | `ai-gbif-square`                      | `U+F118` |
+| `ai-vde`                              | `U+F119` |
+| `ai-vde-square`                       | `U+F11A` |
+| `ai-seamless-access`                  | `U+F11B` |
+| `ai-seamless-access-square`           | `U+F11C` |
+| `ai-mathscinet`                       | `U+F11D` |
+| `ai-mathscinet-square`                | `U+F11E` |
+| `ai-orkg`                             | `U+F11F` |
+| `ai-orkg-square`                      | `U+F120` |
+| `ai-perma-cc`                         | `U+F121` |
+| `ai-perma-cc-square`                  | `U+F122` |
+| `ai-ecoevorxiv`                       | `U+F123` |
+| `ai-ecoevorxiv-square`                | `U+F124` |
+| `ai-openreview`                       | `U+F125` |
+| `ai-openreview-square`                | `U+F126` |
+| `ai-data-stewardship-wizard`          | `U+F127` |
+| `ai-data-stewardship-wizard-square`   | `U+F128` |
+| `ai-acs`                              | `U+F129` |
+| `ai-acs-square`                       | `U+F12A` |
+| `ai-scite`                            | `U+F12B` |
+| `ai-scite-square`                     | `U+F12C` |
+| `ai-gnd`                              | `U+F12D` |
+| `ai-gnd-square`                       | `U+F12E` |
+| `ai-usenix`                           | `U+F12F` |
+| `ai-usenix-square`                    | `U+F130` |
+| `ai-erc`                              | `U+F131` |
+| `ai-erc-square`                       | `U+F132` |
+| `ai-readcube`                         | `U+F133` |
+| `ai-readcube-square`                  | `U+F134` |
+| `ai-plantnet`                         | `U+F135` |
+| `ai-plantnet-square`                  | `U+F136` |
+| `ai-sciprofiles`                      | `U+F137` |
+| `ai-sciprofiles-square`               | `U+F138` |
+| `ai-eurographics`                     | `U+F139` |
+| `ai-eurographics-square`              | `U+F13A` |
+| `ai-quarto`                           | `U+F13B` |
+| `ai-quarto-square`                    | `U+F13C` |
+| `ai-instructure`                      | `U+F13D` |
+| `ai-instructure-square`               | `U+F13E` |
 
 The next free codepoint for the **first** new icon added after this document
-is **`U+F119`**.
+is **`U+F13F`**.
 
 ## Contributing a new icon
 
