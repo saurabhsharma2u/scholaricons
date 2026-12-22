@@ -24,7 +24,7 @@ Private Use Area (PUA). Codepoints are allocated in one of two ranges:
 
 ## Current high-water mark
 
-The highest codepoint allocated so far is **`U+F112`** *(decimal 61714)*,
+The highest codepoint allocated so far is **`U+F14A`** *(decimal 61770)*,
 assigned to the new icons added after the fantasticon pipeline migration:
 
 | Icon class | Codepoint |
@@ -47,9 +47,65 @@ assigned to the new icons added after the fantasticon pipeline migration:
 | `ai-openalex-square`              | `U+F110` |
 | `ai-wikidata`                     | `U+F111` |
 | `ai-wikidata-square`              | `U+F112` |
+| `ai-acl-anthology`                | `U+F113` |
+| `ai-acl-anthology-square`         | `U+F114` |
+| `ai-lacuna`                           | `U+F115` |
+| `ai-lacuna-square`                    | `U+F116` |
+| `ai-gbif`                             | `U+F117` |
+| `ai-gbif-square`                      | `U+F118` |
+| `ai-vde`                              | `U+F119` |
+| `ai-vde-square`                       | `U+F11A` |
+| `ai-seamless-access`                  | `U+F11B` |
+| `ai-seamless-access-square`           | `U+F11C` |
+| `ai-mathscinet`                       | `U+F11D` |
+| `ai-mathscinet-square`                | `U+F11E` |
+| `ai-orkg`                             | `U+F11F` |
+| `ai-orkg-square`                      | `U+F120` |
+| `ai-perma-cc`                         | `U+F121` |
+| `ai-perma-cc-square`                  | `U+F122` |
+| `ai-ecoevorxiv`                       | `U+F123` |
+| `ai-ecoevorxiv-square`                | `U+F124` |
+| `ai-openreview`                       | `U+F125` |
+| `ai-openreview-square`                | `U+F126` |
+| `ai-data-stewardship-wizard`          | `U+F127` |
+| `ai-data-stewardship-wizard-square`   | `U+F128` |
+| `ai-acs`                              | `U+F129` |
+| `ai-acs-square`                       | `U+F12A` |
+| `ai-scite`                            | `U+F12B` |
+| `ai-scite-square`                     | `U+F12C` |
+| `ai-gnd`                              | `U+F12D` |
+| `ai-gnd-square`                       | `U+F12E` |
+| `ai-usenix`                           | `U+F12F` |
+| `ai-usenix-square`                    | `U+F130` |
+| `ai-erc`                              | `U+F131` |
+| `ai-erc-square`                       | `U+F132` |
+| `ai-readcube`                         | `U+F133` |
+| `ai-readcube-square`                  | `U+F134` |
+| `ai-plantnet`                         | `U+F135` |
+| `ai-plantnet-square`                  | `U+F136` |
+| `ai-sciprofiles`                      | `U+F137` |
+| `ai-sciprofiles-square`               | `U+F138` |
+| `ai-eurographics`                     | `U+F139` |
+| `ai-eurographics-square`              | `U+F13A` |
+| `ai-quarto`                           | `U+F13B` |
+| `ai-quarto-square`                    | `U+F13C` |
+| `ai-instructure`                      | `U+F13D` |
+| `ai-instructure-square`               | `U+F13E` |
+| `ai-jama-network`                     | `U+F13F` |
+| `ai-jama-network-square`              | `U+F140` |
+| `ai-issn`                             | `U+F141` |
+| `ai-issn-square`                      | `U+F142` |
+| `ai-frontiers`                        | `U+F143` |
+| `ai-frontiers-square`                 | `U+F144` |
+| `ai-idiv`                             | `U+F145` |
+| `ai-idiv-square`                      | `U+F146` |
+| `ai-etis`                             | `U+F147` |
+| `ai-etis-square`                      | `U+F148` |
+| `ai-aps`                              | `U+F149` |
+| `ai-aps-square`                       | `U+F14A` |
 
 The next free codepoint for the **first** new icon added after this document
-is **`U+F113`**.
+is **`U+F14B`**.
 
 ## Contributing a new icon
 
@@ -76,17 +132,19 @@ The `build-icons.yml` workflow runs on any PR/push touching `svg/**`,
   bounding box within tolerance (default ±2 em units); a reshaped existing
   icon fails the build. Brand-new icons pass freely and are snapshotted on
   merge via `pnpm run update-geometry-baseline`.
-- **Artifact freshness** (`scripts/verify-artifacts.js`): rebuilds `fonts-new/`
-  and asserts the committed `css/scholaricons.css`, `css/scholaricons.min.css`,
-  and `fonts/*` match byte-for-byte. PRs must run `pnpm run build && pnpm run
-  deploy` and commit regenerated artifacts with their source changes.
+- **Artifact freshness** (`scripts/verify-artifacts.js`): rebuilds `.build/fonts/`,
+  `.build/svg/`, and `.build/iconify/` and asserts the committed
+  `css/scholaricons.css`, `css/scholaricons.min.css`, `fonts/*`, `icons/*`,
+  `sprite.svg`, and `iconify.json` match byte-for-byte. PRs must run
+  `pnpm run build && pnpm run deploy` and commit regenerated artifacts with
+  their source changes.
 - **Visual shape diff** (`scripts/visual-diff.py`): renders every common glyph and
   outputs a **median / p95 shape-diff summary** plus any glyph over the 2%
   pixel-diff threshold. Exits non-zero if any common glyph exceeds the
   threshold; on PRs the summary is posted as a comment.
 - **On `master`**: if all checks pass, the docs site is deployed to the
-  `gh-pages` branch. Generated `css/` + `fonts/` are already committed in the
-  PR that changed the sources.
+  `gh-pages` branch. Generated `css/`, `fonts/`, `icons/`, `sprite.svg`, and
+  `iconify.json` are already committed in the PR that changed the sources.
 
 ## If the codepoint-parity check fails on your PR
 

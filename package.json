@@ -1,22 +1,60 @@
 {
-  "name": "scholaricons",
-  "version": "1.0.0",
-  "description": "ScholarIcons is a specialist icon font for academics. It contains icons for websites and organisations related to academia that are often missing from mainstream font packages.",
+  "name": "@scholaricons/icons",
+  "version": "1.0.1",
+  "description": "Open-source academic icon font and tree-shakable SVG set with 164 icons (ORCID, Google Scholar, arXiv, Zenodo, OSF). Maintained successor to Academicons.",
   "main": "css/scholaricons.css",
+  "exports": {
+    ".": "./css/scholaricons.css",
+    "./css/*": "./css/*",
+    "./fonts/*": "./fonts/*",
+    "./svg/*": "./svg/*",
+    "./icons": {
+      "types": "./icons/index.d.mts",
+      "default": "./icons/index.mjs"
+    },
+    "./icons/*.mjs": {
+      "types": "./icons/*.d.mts",
+      "default": "./icons/*.mjs"
+    },
+    "./icons/*": {
+      "types": "./icons/*.d.mts",
+      "default": "./icons/*.mjs"
+    },
+    "./sprite.svg": "./sprite.svg",
+    "./iconify.json": "./iconify.json",
+    "./codepoints.json": "./codepoints.json",
+    "./package.json": "./package.json",
+    "./*": {
+      "types": "./icons/*.d.mts",
+      "default": "./icons/*.mjs"
+    }
+  },
+  "sideEffects": [
+    "*.css",
+    "*.svg"
+  ],
   "files": [
     "css/",
     "fonts/",
+    "icons/",
     "svg/",
-    "README.md"
+    "sprite.svg",
+    "iconify.json",
+    "codepoints.json",
+    "README.md",
+    "LICENSE-MIT"
   ],
   "directories": {
     "doc": "docs"
   },
   "scripts": {
     "test": "pnpm run build && pnpm run verify",
-    "icons": "mkdir -p fonts-new && fantasticon",
+    "icons": "mkdir -p .build/fonts && fantasticon",
     "build:css": "pnpm run icons && node scripts/build-css.js",
-    "build": "pnpm run build:css",
+    "build:modern": "node scripts/build-modern.js",
+    "build:iconify": "node scripts/build-iconify.js",
+    "build:docs": "node scripts/build-docs.js --out _site --copy-assets",
+    "build": "pnpm run build:css && pnpm run build:modern && pnpm run build:iconify",
     "verify:codepoints": "node scripts/compare-classes.js",
     "verify:geometry": "python3 scripts/compare-geometry.py",
     "verify:visual": "python3 scripts/visual-diff.py",
@@ -31,9 +69,27 @@
     "type": "git",
     "url": "git+https://github.com/saurabhsharma2u/scholaricons.git"
   },
-  "keywords": [],
-  "author": "Saurabh Sharma",
-  "license": "OFL-1.1",
+  "keywords": [
+    "scholaricons",
+    "academicons",
+    "academic",
+    "scholarly",
+    "icons",
+    "icon-font",
+    "svg",
+    "iconify",
+    "orcid",
+    "google-scholar",
+    "arxiv",
+    "zenodo",
+    "research",
+    "open-science"
+  ],
+  "author": {
+    "name": "Saurabh Sharma",
+    "url": "https://saurabh.app/"
+  },
+  "license": "OFL-1.1 AND MIT",
   "publishConfig": {
     "access": "public",
     "provenance": true
@@ -42,7 +98,7 @@
   "bugs": {
     "url": "https://github.com/saurabhsharma2u/scholaricons/issues"
   },
-  "homepage": "https://github.com/saurabhsharma2u/scholaricons",
+  "homepage": "https://saurabh.app/scholaricons/",
   "devDependencies": {
     "@twbs/fantasticon": "^3.1.0",
     "svgo": "^4.1.0"

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use Scholaricons, please cite it as below."
+title: "Scholaricons"
+type: software
+version: "1.0.1"
+date-released: "2026-12-17"
+license:
+  - OFL-1.1
+  - MIT
+repository-code: "https://github.com/saurabhsharma2u/scholaricons"
+url: "https://saurabh.app/scholaricons/"
+authors:
+  - family-names: "Sharma"
+    given-names: "Saurabh"
+references:
+  - type: software
+    title: "Academicons"
+    authors:
+      - family-names: "Walsh"
+        given-names: "James"
+      - family-names: "Bercic"
+        given-names: "Katja"
+    repository-code: "https://github.com/jpswalsh/academicons"
