@@ -89,8 +89,8 @@ assigned to the new icons added after the fantasticon pipeline migration:
 | `ai-eurographics-square`              | `U+F13A` |
 | `ai-quarto`                           | `U+F13B` |
 | `ai-quarto-square`                    | `U+F13C` |
-| `ai-canvas`                           | `U+F13D` |
-| `ai-canvas-square`                    | `U+F13E` |
+| `ai-instructure`                      | `U+F13D` |
+| `ai-instructure-square`               | `U+F13E` |
 | `ai-jama-network`                     | `U+F13F` |
 | `ai-jama-network-square`              | `U+F140` |
 
