@@ -539,6 +539,24 @@
       416
     ]
   },
+  "etis": {
+    "adv": 448,
+    "bounds": [
+      32,
+      136,
+      416,
+      248
+    ]
+  },
+  "etis-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "eurographics": {
     "adv": 448,
     "bounds": [
