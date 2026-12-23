@@ -218,5 +218,7 @@
   "etis": 61767,
   "etis-square": 61768,
   "aps": 61769,
-  "aps-square": 61770
+  "aps-square": 61770,
+  "zbmath": 61781,
+  "zbmath-square": 61782
 }
