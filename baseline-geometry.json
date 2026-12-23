@@ -1673,6 +1673,24 @@
       416
     ]
   },
+  "science-explorer": {
+    "adv": 448,
+    "bounds": [
+      33,
+      0,
+      415,
+      382
+    ]
+  },
+  "science-explorer-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "sciprofiles": {
     "adv": 448,
     "bounds": [

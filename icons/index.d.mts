@@ -186,6 +186,8 @@ export { default as rorSquare } from "./ror-square.mjs";
 export { default as ror } from "./ror.mjs";
 export { default as sciHubSquare } from "./sci-hub-square.mjs";
 export { default as sciHub } from "./sci-hub.mjs";
+export { default as scienceExplorerSquare } from "./science-explorer-square.mjs";
+export { default as scienceExplorer } from "./science-explorer.mjs";
 export { default as sciprofilesSquare } from "./sciprofiles-square.mjs";
 export { default as sciprofiles } from "./sciprofiles.mjs";
 export { default as scirateSquare } from "./scirate-square.mjs";
