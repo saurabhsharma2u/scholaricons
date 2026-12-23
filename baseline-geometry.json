@@ -791,6 +791,24 @@
       416
     ]
   },
+  "harvard-catalyst": {
+    "adv": 448,
+    "bounds": [
+      32,
+      14,
+      416,
+      370
+    ]
+  },
+  "harvard-catalyst-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "hypothesis": {
     "adv": 512,
     "bounds": [
