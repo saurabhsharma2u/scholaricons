@@ -108,6 +108,8 @@ export { default as lacunaSquare } from "./lacuna-square.mjs";
 export { default as lacuna } from "./lacuna.mjs";
 export { default as lattesSquare } from "./lattes-square.mjs";
 export { default as lattes } from "./lattes.mjs";
+export { default as lawarxivSquare } from "./lawarxiv-square.mjs";
+export { default as lawarxiv } from "./lawarxiv.mjs";
 export { default as mathoverflowSquare } from "./mathoverflow-square.mjs";
 export { default as mathoverflow } from "./mathoverflow.mjs";
 export { default as mathscinetSquare } from "./mathscinet-square.mjs";

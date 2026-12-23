@@ -971,6 +971,24 @@
       416
     ]
   },
+  "lawarxiv": {
+    "adv": 448,
+    "bounds": [
+      32,
+      41,
+      407,
+      343
+    ]
+  },
+  "lawarxiv-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "mathoverflow": {
     "adv": 512,
     "bounds": [
