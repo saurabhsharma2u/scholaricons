@@ -112,6 +112,8 @@ export { default as mathoverflowSquare } from "./mathoverflow-square.mjs";
 export { default as mathoverflow } from "./mathoverflow.mjs";
 export { default as mathscinetSquare } from "./mathscinet-square.mjs";
 export { default as mathscinet } from "./mathscinet.mjs";
+export { default as medrxivSquare } from "./medrxiv-square.mjs";
+export { default as medrxiv } from "./medrxiv.mjs";
 export { default as mendeleySquare } from "./mendeley-square.mjs";
 export { default as mendeley } from "./mendeley.mjs";
 export { default as moodleSquare } from "./moodle-square.mjs";
