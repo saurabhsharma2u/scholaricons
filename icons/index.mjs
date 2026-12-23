@@ -196,6 +196,8 @@ export { default as researchgateSquare } from "./researchgate-square.mjs";
 export { default as researchgate } from "./researchgate.mjs";
 export { default as rorSquare } from "./ror-square.mjs";
 export { default as ror } from "./ror.mjs";
+export { default as scholiaSquare } from "./scholia-square.mjs";
+export { default as scholia } from "./scholia.mjs";
 export { default as sciHubSquare } from "./sci-hub-square.mjs";
 export { default as sciHub } from "./sci-hub.mjs";
 export { default as scienceExplorerSquare } from "./science-explorer-square.mjs";
