@@ -36,6 +36,8 @@ export { default as clarivateSquare } from "./clarivate-square.mjs";
 export { default as clarivate } from "./clarivate.mjs";
 export { default as closedAccessSquare } from "./closed-access-square.mjs";
 export { default as closedAccess } from "./closed-access.mjs";
+export { default as cochraneSquare } from "./cochrane-square.mjs";
+export { default as cochrane } from "./cochrane.mjs";
 export { default as conversationSquare } from "./conversation-square.mjs";
 export { default as conversation } from "./conversation.mjs";
 export { default as courseraSquare } from "./coursera-square.mjs";
