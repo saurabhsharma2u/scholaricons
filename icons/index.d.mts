@@ -52,6 +52,8 @@ export { default as dblpSquare } from "./dblp-square.mjs";
 export { default as dblp } from "./dblp.mjs";
 export { default as depsySquare } from "./depsy-square.mjs";
 export { default as depsy } from "./depsy.mjs";
+export { default as dialnetSquare } from "./dialnet-square.mjs";
+export { default as dialnet } from "./dialnet.mjs";
 export { default as doiSquare } from "./doi-square.mjs";
 export { default as doi } from "./doi.mjs";
 export { default as dryadSquare } from "./dryad-square.mjs";
