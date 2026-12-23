@@ -42,6 +42,8 @@ export { default as csauthorsSquare } from "./csauthors-square.mjs";
 export { default as csauthors } from "./csauthors.mjs";
 export { default as cvSquare } from "./cv-square.mjs";
 export { default as cv } from "./cv.mjs";
+export { default as cvlacSquare } from "./cvlac-square.mjs";
+export { default as cvlac } from "./cvlac.mjs";
 export { default as dataStewardshipWizardSquare } from "./data-stewardship-wizard-square.mjs";
 export { default as dataStewardshipWizard } from "./data-stewardship-wizard.mjs";
 export { default as dataciteSquare } from "./datacite-square.mjs";
