@@ -24,7 +24,7 @@ Private Use Area (PUA). Codepoints are allocated in one of two ranges:
 
 ## Current high-water mark
 
-The highest codepoint allocated so far is **`U+F14A`** *(decimal 61770)*,
+The highest codepoint allocated so far is **`U+F14E`** *(decimal 61774)*,
 assigned to the new icons added after the fantasticon pipeline migration:
 
 | Icon class | Codepoint |
@@ -103,9 +103,11 @@ assigned to the new icons added after the fantasticon pipeline migration:
 | `ai-etis-square`                      | `U+F148` |
 | `ai-aps`                              | `U+F149` |
 | `ai-aps-square`                       | `U+F14A` |
+| `ai-eartharxiv`                       | `U+F14D` |
+| `ai-eartharxiv-square`                | `U+F14E` |
 
 The next free codepoint for the **first** new icon added after this document
-is **`U+F14B`**.
+is **`U+F14F`**.
 
 ## Contributing a new icon
 
