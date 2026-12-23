@@ -1763,6 +1763,24 @@
       416
     ]
   },
+  "punctum-books": {
+    "adv": 448,
+    "bounds": [
+      37,
+      0,
+      411,
+      383
+    ]
+  },
+  "punctum-books-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "quarto": {
     "adv": 448,
     "bounds": [
