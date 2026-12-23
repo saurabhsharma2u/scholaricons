@@ -92,6 +92,8 @@ export { default as harvardCatalystSquare } from "./harvard-catalyst-square.mjs"
 export { default as harvardCatalyst } from "./harvard-catalyst.mjs";
 export { default as hypothesisSquare } from "./hypothesis-square.mjs";
 export { default as hypothesis } from "./hypothesis.mjs";
+export { default as iauSquare } from "./iau-square.mjs";
+export { default as iau } from "./iau.mjs";
 export { default as ideasRepecSquare } from "./ideas-repec-square.mjs";
 export { default as ideasRepec } from "./ideas-repec.mjs";
 export { default as idivSquare } from "./idiv-square.mjs";
