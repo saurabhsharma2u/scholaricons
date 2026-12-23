@@ -323,6 +323,24 @@
       416
     ]
   },
+  "cochrane": {
+    "adv": 448,
+    "bounds": [
+      32,
+      0,
+      416,
+      383
+    ]
+  },
+  "cochrane-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "conversation": {
     "adv": 484,
     "bounds": [
