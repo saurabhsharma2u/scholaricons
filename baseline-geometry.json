@@ -503,6 +503,24 @@
       416
     ]
   },
+  "eartharxiv": {
+    "adv": 448,
+    "bounds": [
+      103,
+      0,
+      350,
+      382
+    ]
+  },
+  "eartharxiv-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "ecoevorxiv": {
     "adv": 448,
     "bounds": [
@@ -1017,6 +1035,24 @@
     ]
   },
   "mathscinet-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "medrxiv": {
+    "adv": 448,
+    "bounds": [
+      31,
+      110,
+      414,
+      274
+    ]
+  },
+  "medrxiv-square": {
     "adv": 448,
     "bounds": [
       0,
@@ -1683,6 +1719,24 @@
     ]
   },
   "sci-hub-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "science-explorer": {
+    "adv": 448,
+    "bounds": [
+      33,
+      0,
+      415,
+      382
+    ]
+  },
+  "science-explorer-square": {
     "adv": 448,
     "bounds": [
       0,
