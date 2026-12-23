@@ -214,6 +214,8 @@ export { default as seamlessAccessSquare } from "./seamless-access-square.mjs";
 export { default as seamlessAccess } from "./seamless-access.mjs";
 export { default as semanticScholarSquare } from "./semantic-scholar-square.mjs";
 export { default as semanticScholar } from "./semantic-scholar.mjs";
+export { default as sintaSquare } from "./sinta-square.mjs";
+export { default as sinta } from "./sinta.mjs";
 export { default as softwareHeritageSquare } from "./software-heritage-square.mjs";
 export { default as softwareHeritage } from "./software-heritage.mjs";
 export { default as springerSquare } from "./springer-square.mjs";

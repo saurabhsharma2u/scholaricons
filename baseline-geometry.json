@@ -1925,6 +1925,24 @@
       416
     ]
   },
+  "sinta": {
+    "adv": 448,
+    "bounds": [
+      32,
+      0,
+      416,
+      384
+    ]
+  },
+  "sinta-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "software-heritage": {
     "adv": 448,
     "bounds": [
