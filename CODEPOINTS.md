@@ -103,6 +103,8 @@ assigned to the new icons added after the fantasticon pipeline migration:
 | `ai-etis-square`                      | `U+F148` |
 | `ai-aps`                              | `U+F149` |
 | `ai-aps-square`                       | `U+F14A` |
+| `ai-medrxiv`                          | `U+F14B` |
+| `ai-medrxiv-square`                   | `U+F14C` |
 | `ai-eartharxiv`                       | `U+F14D` |
 | `ai-eartharxiv-square`                | `U+F14E` |
 
