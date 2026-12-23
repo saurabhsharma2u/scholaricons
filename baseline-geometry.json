@@ -575,6 +575,24 @@
       416
     ]
   },
+  "ebird": {
+    "adv": 448,
+    "bounds": [
+      33,
+      124,
+      416,
+      258
+    ]
+  },
+  "ebird-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "ecoevorxiv": {
     "adv": 448,
     "bounds": [

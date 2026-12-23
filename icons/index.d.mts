@@ -64,6 +64,8 @@ export { default as dryadSquare } from "./dryad-square.mjs";
 export { default as dryad } from "./dryad.mjs";
 export { default as eartharxivSquare } from "./eartharxiv-square.mjs";
 export { default as eartharxiv } from "./eartharxiv.mjs";
+export { default as ebirdSquare } from "./ebird-square.mjs";
+export { default as ebird } from "./ebird.mjs";
 export { default as ecoevorxivSquare } from "./ecoevorxiv-square.mjs";
 export { default as ecoevorxiv } from "./ecoevorxiv.mjs";
 export { default as elsevierSquare } from "./elsevier-square.mjs";
