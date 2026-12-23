@@ -1,0 +1,27 @@
+# Scholaricons
+
+> Scholaricons is an open-source icon font and tree-shakable SVG set with 230 icons for academic and scholarly websites (ORCID, Google Scholar, arXiv, Zenodo, OSF, OpenAlex, Wikidata and more). It is a maintained fork and successor of Academicons and keeps the `ai ai-*` CSS class prefix for drop-in compatibility.
+
+Key facts:
+- Package: @scholaricons/icons (npm), current version 1.0.2
+- Formats: icon font (CSS), SVG, ESM modules, SVG sprite, Iconify JSON
+- Font & SVG licence: SIL OFL 1.1; CSS & build scripts: MIT
+- Not affiliated with the upstream Academicons project
+
+## Docs
+- [Home and icon browser](https://saurabh.app/scholaricons/): browse and copy icons
+- [Migrate from Academicons](https://saurabh.app/scholaricons/migrate-from-academicons/): step-by-step migration
+- [Changelog](https://saurabh.app/scholaricons/changelog/): release notes
+- [Full icon inventory](https://saurabh.app/scholaricons/llms-full.txt): all 230 icons in plain Markdown
+
+## Source and packages
+- [GitHub](https://github.com/saurabhsharma2u/scholaricons)
+- [npm](https://www.npmjs.com/package/@scholaricons/icons)
+- [jsDelivr](https://www.jsdelivr.com/package/npm/@scholaricons/icons)
+- [Iconify JSON](https://saurabh.app/scholaricons/iconify.json)
+- [SVG sprite](https://saurabh.app/scholaricons/sprite.svg)
+- [Codepoints](https://github.com/saurabhsharma2u/scholaricons/blob/master/CODEPOINTS.md)
+
+## Optional
+- [Contributing](https://github.com/saurabhsharma2u/scholaricons/blob/master/CONTRIBUTING.md)
+- [Licence](https://github.com/saurabhsharma2u/scholaricons/blob/master/LICENSE)
