@@ -103,8 +103,12 @@ assigned to the new icons added after the fantasticon pipeline migration:
 | `ai-etis-square`                      | `U+F148` |
 | `ai-aps`                              | `U+F149` |
 | `ai-aps-square`                       | `U+F14A` |
-| `ai-science-explorer`                 | `U+F151` |
-| `ai-science-explorer-square`          | `U+F152` |
+| `ai-medrxiv`                          | `U+F14B` |
+| `ai-medrxiv-square`                   | `U+F14C` |
+| `ai-eartharxiv`                       | `U+F14D` |
+| `ai-eartharxiv-square`                | `U+F14E` |
+| `ai-science-explorer`                  | `U+F151` |
+| `ai-science-explorer-square`           | `U+F152` |
 
 The next free codepoint for the **first** new icon added after this document
 is **`U+F153`**.
