@@ -7,11 +7,11 @@
     font-style: normal;
     font-weight: 400;
     font-display: block;
-    src: url("../fonts/scholaricons.ttf?f408d80f6b24f2e8903b1d917fb9dd7b") format("truetype"),
-url("../fonts/scholaricons.woff?f408d80f6b24f2e8903b1d917fb9dd7b") format("woff"),
-url("../fonts/scholaricons.woff2?f408d80f6b24f2e8903b1d917fb9dd7b") format("woff2"),
-url("../fonts/scholaricons.eot?f408d80f6b24f2e8903b1d917fb9dd7b#iefix") format("embedded-opentype"),
-url("../fonts/scholaricons.svg?f408d80f6b24f2e8903b1d917fb9dd7b#scholaricons") format("svg");
+    src: url("../fonts/scholaricons.ttf?c453a9318aef05d8cb541559587b0129") format("truetype"),
+url("../fonts/scholaricons.woff?c453a9318aef05d8cb541559587b0129") format("woff"),
+url("../fonts/scholaricons.woff2?c453a9318aef05d8cb541559587b0129") format("woff2"),
+url("../fonts/scholaricons.eot?c453a9318aef05d8cb541559587b0129#iefix") format("embedded-opentype"),
+url("../fonts/scholaricons.svg?c453a9318aef05d8cb541559587b0129#scholaricons") format("svg");
 }
 
 /*
@@ -817,5 +817,11 @@ border-radius: .1em;
 }
 .ai-science-explorer-square:before {
   content: "\f152";
+}
+.ai-csauthors:before {
+  content: "\f153";
+}
+.ai-csauthors-square:before {
+  content: "\f154";
 }
 
