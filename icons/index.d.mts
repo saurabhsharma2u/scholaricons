@@ -2,6 +2,8 @@
 // Do not edit directly; run `pnpm run build && pnpm run deploy`.
 export { default as academiaSquare } from "./academia-square.mjs";
 export { default as academia } from "./academia.mjs";
+export { default as academicInfluenceSquare } from "./academic-influence-square.mjs";
+export { default as academicInfluence } from "./academic-influence.mjs";
 export { default as acclaimSquare } from "./acclaim-square.mjs";
 export { default as acclaim } from "./acclaim.mjs";
 export { default as aclAnthologySquare } from "./acl-anthology-square.mjs";

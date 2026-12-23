@@ -17,6 +17,24 @@
       416
     ]
   },
+  "academic-influence": {
+    "adv": 448,
+    "bounds": [
+      79,
+      0,
+      369,
+      384
+    ]
+  },
+  "academic-influence-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "acclaim": {
     "adv": 384,
     "bounds": [
