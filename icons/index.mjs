@@ -144,6 +144,8 @@ export { default as lattesSquare } from "./lattes-square.mjs";
 export { default as lattes } from "./lattes.mjs";
 export { default as mathGenealogySquare } from "./math-genealogy-square.mjs";
 export { default as mathGenealogy } from "./math-genealogy.mjs";
+export { default as mathematicaSquare } from "./mathematica-square.mjs";
+export { default as mathematica } from "./mathematica.mjs";
 export { default as mathoverflowSquare } from "./mathoverflow-square.mjs";
 export { default as mathoverflow } from "./mathoverflow.mjs";
 export { default as mathscinetSquare } from "./mathscinet-square.mjs";
