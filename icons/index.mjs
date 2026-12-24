@@ -114,6 +114,8 @@ export { default as idivSquare } from "./idiv-square.mjs";
 export { default as idiv } from "./idiv.mjs";
 export { default as ieeeSquare } from "./ieee-square.mjs";
 export { default as ieee } from "./ieee.mjs";
+export { default as imageScSquare } from "./image-sc-square.mjs";
+export { default as imageSc } from "./image-sc.mjs";
 export { default as impactstorySquare } from "./impactstory-square.mjs";
 export { default as impactstory } from "./impactstory.mjs";
 export { default as inaturalistSquare } from "./inaturalist-square.mjs";

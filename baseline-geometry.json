@@ -1025,6 +1025,24 @@
       416
     ]
   },
+  "image-sc": {
+    "adv": 448,
+    "bounds": [
+      33,
+      13,
+      415,
+      371
+    ]
+  },
+  "image-sc-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "impactstory": {
     "adv": 512,
     "bounds": [
