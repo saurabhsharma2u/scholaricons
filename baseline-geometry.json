@@ -665,6 +665,24 @@
       416
     ]
   },
+  "era-commons": {
+    "adv": 448,
+    "bounds": [
+      34,
+      30,
+      416,
+      350
+    ]
+  },
+  "era-commons-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "erc": {
     "adv": 448,
     "bounds": [
