@@ -1313,6 +1313,24 @@
       416
     ]
   },
+  "math-stackexchange": {
+    "adv": 448,
+    "bounds": [
+      57,
+      0,
+      391,
+      384
+    ]
+  },
+  "math-stackexchange-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "mathematica": {
     "adv": 448,
     "bounds": [
