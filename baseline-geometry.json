@@ -179,6 +179,24 @@
       416
     ]
   },
+  "altmetric": {
+    "adv": 448,
+    "bounds": [
+      33,
+      0,
+      416,
+      386
+    ]
+  },
+  "altmetric-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "aps": {
     "adv": 448,
     "bounds": [
@@ -1197,6 +1215,24 @@
     ]
   },
   "jstor-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "kudos": {
+    "adv": 448,
+    "bounds": [
+      42,
+      0,
+      406,
+      384
+    ]
+  },
+  "kudos-square": {
     "adv": 448,
     "bounds": [
       0,
