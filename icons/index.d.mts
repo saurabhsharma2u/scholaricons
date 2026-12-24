@@ -66,6 +66,8 @@ export { default as dialnetSquare } from "./dialnet-square.mjs";
 export { default as dialnet } from "./dialnet.mjs";
 export { default as doiSquare } from "./doi-square.mjs";
 export { default as doi } from "./doi.mjs";
+export { default as doximitySquare } from "./doximity-square.mjs";
+export { default as doximity } from "./doximity.mjs";
 export { default as dryadSquare } from "./dryad-square.mjs";
 export { default as dryad } from "./dryad.mjs";
 export { default as eartharxivSquare } from "./eartharxiv-square.mjs";
