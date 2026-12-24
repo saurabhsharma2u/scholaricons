@@ -864,12 +864,12 @@
     ]
   },
   "google-scholar": {
-    "adv": 384,
+    "adv": 448,
     "bounds": [
-      20,
-      0,
-      364,
-      384
+      32,
+      1,
+      416,
+      383
     ]
   },
   "google-scholar-square": {
