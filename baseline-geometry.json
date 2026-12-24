@@ -899,6 +899,24 @@
       416
     ]
   },
+  "huggingface": {
+    "adv": 448,
+    "bounds": [
+      30,
+      7,
+      415,
+      372
+    ]
+  },
+  "huggingface-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "hypothesis": {
     "adv": 512,
     "bounds": [

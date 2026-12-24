@@ -264,5 +264,7 @@
   "jca": 61815,
   "jca-square": 61816,
   "endnote": 61817,
-  "endnote-square": 61818
+  "endnote-square": 61818,
+  "huggingface": 61819,
+  "huggingface-square": 61820
 }
