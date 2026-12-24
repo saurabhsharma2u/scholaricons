@@ -288,12 +288,12 @@
     ]
   },
   "ciencia-vitae": {
-    "adv": 512,
+    "adv": 448,
     "bounds": [
-      8,
-      71,
-      504,
-      313
+      51,
+      0,
+      397,
+      377
     ]
   },
   "ciencia-vitae-square": {
