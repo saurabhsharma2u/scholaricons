@@ -1763,6 +1763,24 @@
       416
     ]
   },
+  "scholia": {
+    "adv": 448,
+    "bounds": [
+      32,
+      60,
+      416,
+      324
+    ]
+  },
+  "scholia-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "sci-hub": {
     "adv": 320,
     "bounds": [
