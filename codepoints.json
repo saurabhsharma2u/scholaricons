@@ -250,5 +250,7 @@
   "iau": 61801,
   "iau-square": 61802,
   "aiaa": 61803,
-  "aiaa-square": 61804
+  "aiaa-square": 61804,
+  "punctum-books": 61805,
+  "punctum-books-square": 61806
 }

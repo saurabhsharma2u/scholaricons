@@ -196,6 +196,8 @@ export { default as pubmedSquare } from "./pubmed-square.mjs";
 export { default as pubmed } from "./pubmed.mjs";
 export { default as pubpeerSquare } from "./pubpeer-square.mjs";
 export { default as pubpeer } from "./pubpeer.mjs";
+export { default as punctumBooksSquare } from "./punctum-books-square.mjs";
+export { default as punctumBooks } from "./punctum-books.mjs";
 export { default as quartoSquare } from "./quarto-square.mjs";
 export { default as quarto } from "./quarto.mjs";
 export { default as readcubeSquare } from "./readcube-square.mjs";
