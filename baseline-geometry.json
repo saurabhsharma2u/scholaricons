@@ -323,6 +323,24 @@
       416
     ]
   },
+  "cochrane": {
+    "adv": 448,
+    "bounds": [
+      32,
+      0,
+      416,
+      383
+    ]
+  },
+  "cochrane-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "conversation": {
     "adv": 484,
     "bounds": [
@@ -819,6 +837,24 @@
     ]
   },
   "harvard-catalyst-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "hipeac": {
+    "adv": 448,
+    "bounds": [
+      32,
+      55,
+      416,
+      329
+    ]
+  },
+  "hipeac-square": {
     "adv": 448,
     "bounds": [
       0,
@@ -1521,6 +1557,24 @@
     ]
   },
   "piazza-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "pkp": {
+    "adv": 448,
+    "bounds": [
+      32,
+      113,
+      416,
+      271
+    ]
+  },
+  "pkp-square": {
     "adv": 448,
     "bounds": [
       0,
