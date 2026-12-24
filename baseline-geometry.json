@@ -2465,6 +2465,24 @@
       416
     ]
   },
+  "wikipedia-library": {
+    "adv": 448,
+    "bounds": [
+      103,
+      0,
+      345,
+      384
+    ]
+  },
+  "wikipedia-library-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "wiley": {
     "adv": 512,
     "bounds": [

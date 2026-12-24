@@ -274,6 +274,8 @@ export { default as viafSquare } from "./viaf-square.mjs";
 export { default as viaf } from "./viaf.mjs";
 export { default as wikidataSquare } from "./wikidata-square.mjs";
 export { default as wikidata } from "./wikidata.mjs";
+export { default as wikipediaLibrarySquare } from "./wikipedia-library-square.mjs";
+export { default as wikipediaLibrary } from "./wikipedia-library.mjs";
 export { default as wileySquare } from "./wiley-square.mjs";
 export { default as wiley } from "./wiley.mjs";
 export { default as zbmathSquare } from "./zbmath-square.mjs";
