@@ -935,6 +935,24 @@
       416
     ]
   },
+  "humanities-commons": {
+    "adv": 448,
+    "bounds": [
+      32,
+      4,
+      413,
+      381
+    ]
+  },
+  "humanities-commons-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "hypothesis": {
     "adv": 512,
     "bounds": [
