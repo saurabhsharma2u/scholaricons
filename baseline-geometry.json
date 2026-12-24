@@ -377,6 +377,24 @@
       416
     ]
   },
+  "cvlac": {
+    "adv": 448,
+    "bounds": [
+      33,
+      0,
+      417,
+      383
+    ]
+  },
+  "cvlac-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "data-stewardship-wizard": {
     "adv": 448,
     "bounds": [
@@ -459,6 +477,24 @@
     ]
   },
   "depsy-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "dialnet": {
+    "adv": 448,
+    "bounds": [
+      32,
+      1,
+      416,
+      384
+    ]
+  },
+  "dialnet-square": {
     "adv": 448,
     "bounds": [
       0,
@@ -999,6 +1035,24 @@
     ]
   },
   "lattes-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "math-genealogy": {
+    "adv": 448,
+    "bounds": [
+      67,
+      -1,
+      381,
+      384
+    ]
+  },
+  "math-genealogy-square": {
     "adv": 448,
     "bounds": [
       0,
@@ -1701,6 +1755,24 @@
     ]
   },
   "ror-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "scholia": {
+    "adv": 448,
+    "bounds": [
+      32,
+      60,
+      416,
+      324
+    ]
+  },
+  "scholia-square": {
     "adv": 448,
     "bounds": [
       0,
