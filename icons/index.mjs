@@ -20,6 +20,8 @@ export { default as africarxivSquare } from "./africarxiv-square.mjs";
 export { default as africarxiv } from "./africarxiv.mjs";
 export { default as aiaaSquare } from "./aiaa-square.mjs";
 export { default as aiaa } from "./aiaa.mjs";
+export { default as altmetricSquare } from "./altmetric-square.mjs";
+export { default as altmetric } from "./altmetric.mjs";
 export { default as apsSquare } from "./aps-square.mjs";
 export { default as aps } from "./aps.mjs";
 export { default as archiveSquare } from "./archive-square.mjs";
