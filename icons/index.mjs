@@ -74,6 +74,8 @@ export { default as ecoevorxivSquare } from "./ecoevorxiv-square.mjs";
 export { default as ecoevorxiv } from "./ecoevorxiv.mjs";
 export { default as elsevierSquare } from "./elsevier-square.mjs";
 export { default as elsevier } from "./elsevier.mjs";
+export { default as eraCommonsSquare } from "./era-commons-square.mjs";
+export { default as eraCommons } from "./era-commons.mjs";
 export { default as ercSquare } from "./erc-square.mjs";
 export { default as erc } from "./erc.mjs";
 export { default as etisSquare } from "./etis-square.mjs";
