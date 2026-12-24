@@ -134,6 +134,8 @@ export { default as jcaSquare } from "./jca-square.mjs";
 export { default as jca } from "./jca.mjs";
 export { default as jstorSquare } from "./jstor-square.mjs";
 export { default as jstor } from "./jstor.mjs";
+export { default as kudosSquare } from "./kudos-square.mjs";
+export { default as kudos } from "./kudos.mjs";
 export { default as lacunaSquare } from "./lacuna-square.mjs";
 export { default as lacuna } from "./lacuna.mjs";
 export { default as lattesSquare } from "./lattes-square.mjs";
