@@ -94,6 +94,8 @@ export { default as halSquare } from "./hal-square.mjs";
 export { default as hal } from "./hal.mjs";
 export { default as harvardCatalystSquare } from "./harvard-catalyst-square.mjs";
 export { default as harvardCatalyst } from "./harvard-catalyst.mjs";
+export { default as hipeacSquare } from "./hipeac-square.mjs";
+export { default as hipeac } from "./hipeac.mjs";
 export { default as hypothesisSquare } from "./hypothesis-square.mjs";
 export { default as hypothesis } from "./hypothesis.mjs";
 export { default as iauSquare } from "./iau-square.mjs";
