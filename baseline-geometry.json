@@ -377,6 +377,24 @@
       416
     ]
   },
+  "cvlac": {
+    "adv": 448,
+    "bounds": [
+      33,
+      0,
+      417,
+      383
+    ]
+  },
+  "cvlac-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "data-stewardship-wizard": {
     "adv": 448,
     "bounds": [
@@ -1737,6 +1755,24 @@
     ]
   },
   "ror-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "scholia": {
+    "adv": 448,
+    "bounds": [
+      32,
+      60,
+      416,
+      324
+    ]
+  },
+  "scholia-square": {
     "adv": 448,
     "bounds": [
       0,
