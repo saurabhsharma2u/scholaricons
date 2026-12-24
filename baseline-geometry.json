@@ -288,12 +288,12 @@
     ]
   },
   "ciencia-vitae": {
-    "adv": 512,
+    "adv": 448,
     "bounds": [
-      8,
-      71,
-      504,
-      313
+      51,
+      0,
+      397,
+      377
     ]
   },
   "ciencia-vitae-square": {
@@ -2457,6 +2457,24 @@
     ]
   },
   "wikidata-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
+  "wikipedia-library": {
+    "adv": 448,
+    "bounds": [
+      103,
+      0,
+      345,
+      384
+    ]
+  },
+  "wikipedia-library-square": {
     "adv": 448,
     "bounds": [
       0,
