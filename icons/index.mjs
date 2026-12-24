@@ -88,6 +88,8 @@ export { default as googleScholarSquare } from "./google-scholar-square.mjs";
 export { default as googleScholar } from "./google-scholar.mjs";
 export { default as halSquare } from "./hal-square.mjs";
 export { default as hal } from "./hal.mjs";
+export { default as harvardCatalystSquare } from "./harvard-catalyst-square.mjs";
+export { default as harvardCatalyst } from "./harvard-catalyst.mjs";
 export { default as hypothesisSquare } from "./hypothesis-square.mjs";
 export { default as hypothesis } from "./hypothesis.mjs";
 export { default as ideasRepecSquare } from "./ideas-repec-square.mjs";
