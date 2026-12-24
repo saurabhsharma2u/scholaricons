@@ -845,6 +845,24 @@
       416
     ]
   },
+  "hipeac": {
+    "adv": 448,
+    "bounds": [
+      32,
+      55,
+      416,
+      329
+    ]
+  },
+  "hipeac-square": {
+    "adv": 448,
+    "bounds": [
+      0,
+      -32,
+      448,
+      416
+    ]
+  },
   "hypothesis": {
     "adv": 512,
     "bounds": [
