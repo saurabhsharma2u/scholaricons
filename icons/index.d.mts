@@ -172,6 +172,8 @@ export { default as philpapersSquare } from "./philpapers-square.mjs";
 export { default as philpapers } from "./philpapers.mjs";
 export { default as piazzaSquare } from "./piazza-square.mjs";
 export { default as piazza } from "./piazza.mjs";
+export { default as pkpSquare } from "./pkp-square.mjs";
+export { default as pkp } from "./pkp.mjs";
 export { default as plantnetSquare } from "./plantnet-square.mjs";
 export { default as plantnet } from "./plantnet.mjs";
 export { default as preregisteredDePlusSquare } from "./preregistered-de-plus-square.mjs";
